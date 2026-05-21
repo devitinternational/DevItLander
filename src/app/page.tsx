@@ -8,6 +8,7 @@ import { StarsBackground } from "@/components/ui/stars-background";
 import BookingModal from "@/components/ui/booking-modal";
 import ScrollToTop from "@/components/scroll-to-top";
 
+
 const Services = dynamic(() => import("@/components/services"));
 const Portfolio = dynamic(() => import("@/components/portfolio"));
 const Process = dynamic(() => import("@/components/process"));
@@ -28,6 +29,7 @@ export default function Home() {
       <Services />
       <Portfolio />
       <Process />
+      <Testimonials />
       <FAQ onBookDemoClick={() => setBookingModalOpen(true)} />
       <Contact onBookDemoClick={() => setBookingModalOpen(true)} />
       <Footer />
