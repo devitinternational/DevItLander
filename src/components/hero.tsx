@@ -25,12 +25,7 @@ export default function Hero() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 pt-24 pb-20">
         <div className="flex flex-col items-center text-center">
-          <div className="mb-8">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-green-500/30 bg-green-500/10 backdrop-blur-sm">
-              <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-              <span className="text-sm text-green-500 font-medium tracking-wide uppercase">Available for new projects</span>
-            </div>
-          </div>
+          
 
           <div className="w-full flex flex-col items-center gap-4" data-testid="text-hero-title">
             <div className="w-full max-w-[90vw] md:max-w-3xl">
@@ -96,9 +91,9 @@ export default function Hero() {
             className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12"
           >
             {[
-              { value: "15", suffix: "+", label: "Projects Delivered" },
+              { value: "10", suffix: "+", label: "Projects Delivered" },
               { value: "98", suffix: "%", label: "Client Satisfaction" },
-              { value: "3", suffix: "+", label: "Years Experience" },
+              { value: "1", suffix: "+", label: "Years Experience" },
               { value: "24", suffix: "/7", label: "Support Available" },
             ].map((stat, i) => (
               <div
