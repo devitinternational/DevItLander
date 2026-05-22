@@ -1,15 +1,35 @@
 "use client";
 import { m as motion, useInView, AnimatePresence } from "framer-motion";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 import codeChoreo from "@/assets/images/CodeChoreo.jpeg"
 import gatePass from "@/assets/images/gatepass.jpeg"
-import analyzer from "@/assets/images/analyzer1.jpg"
 import cradle from "@/assets/images/cradle.png"
+import mediviron from "@/assets/images/project-healthsync.png"
 
-const projects = [
+type Project = {
+  title: string;
+  category: string;
+  description: string;
+  tags: string[];
+  image: StaticImageData;
+  link?: string;
+  imageClassName?: string;
+};
+
+const projects: Project[] = [
+  {
+    title: "Klinik Mediviron",
+    category: "Healthcare",
+    description: "Your health, our priority. General practice clinic in Taman Semarak, Nilai. Part of the Mediviron network.",
+    tags: ["React", "Node.js", "TailwindCSS"],
+    image: mediviron,
+    imageClassName: "object-contain object-center bg-[#072635]",
+    link: "https://klinikmediviron.my/",
+  },
   {
     title: "The Cradle",
     category: "Montessori School Website",
@@ -32,14 +52,6 @@ const projects = [
     description: "Tighter security, less paperwork — visitor management on mobile.",
     tags: ["Flutter", "Firebase", "Dart"],
     image: gatePass,
-  },
-  {
-    title: "AI Resume Analyzer",
-    category: "Resume Analysis Web App",
-    description: "Paste your CV. Know exactly what's holding it back.",
-    tags: ["React", "TailwindCSS", "Zustand", "Puter.js"],
-    image: analyzer,
-    link: "https://ai-resume-analyzer-six-nu.vercel.app/",
   },
 ];
 
@@ -204,7 +216,10 @@ export default function Portfolio() {
                   src={projects[activeIndex].image}
                   alt={projects[activeIndex].title}
                   placeholder="blur"
-                  className="w-full h-full object-cover object-top"
+                  className={cn(
+                    "w-full h-full object-cover object-top",
+                    projects[activeIndex].imageClassName
+                  )}
                   data-testid={`img-project-${activeIndex}`}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
@@ -236,7 +251,10 @@ export default function Portfolio() {
                 src={project.image}
                 alt={project.title}
                 placeholder="blur"
-                className="w-full aspect-video object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                className={cn(
+                  "w-full aspect-video object-cover object-top transition-transform duration-500 group-hover:scale-105",
+                  project.imageClassName
+                )}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent pointer-events-none" />
               <div className="absolute bottom-0 left-0 right-0 p-6 pointer-events-none">
