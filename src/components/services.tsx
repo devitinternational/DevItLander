@@ -2,10 +2,10 @@
 import { m as motion, useInView, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { useRef, useState } from "react";
-import serviceBranding from "@/assets/images/service-branding.png";
-import serviceDevelopment from "@/assets/images/service-development.png";
-import serviceApps from "@/assets/images/service-apps.png";
-import serviceAnalytics from "@/assets/images/service-analytics.png";
+import serviceBranding from "@/assets/images/branding.jpeg";
+import serviceDevelopment from "@/assets/images/web.jpeg";
+import serviceApps from "@/assets/images/mobile.jpeg";
+import serviceAnalytics from "@/assets/images/seo.jpeg";
 
 const services = [
   {
