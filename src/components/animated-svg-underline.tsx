@@ -44,6 +44,8 @@ interface AnimatedSVGUnderlineProps {
   duration?: number;
   className?: string;
   onClick?: () => void;
+  /** When set, renders a real anchor (<a>) instead of a button — good for SEO/navigation. */
+  href?: string;
   "data-testid"?: string;
 }
 
@@ -55,6 +57,7 @@ export default function AnimatedSVGUnderline({
   duration = 0.5,
   className = "",
   onClick,
+  href,
   "data-testid": testId,
 }: AnimatedSVGUnderlineProps) {
   const [isHovered, setIsHovered] = useState(false);
@@ -141,12 +144,17 @@ export default function AnimatedSVGUnderline({
     [duration]
   );
 
+  // Render a real <a> when an href is provided (better for SEO/crawlers),
+  // otherwise fall back to a <button> for click-only actions (e.g. dialogs).
+  const Tag: any = href ? motion.a : motion.button;
+
   return (
-    <motion.button
+    <Tag
       className={`relative inline-flex flex-col items-center cursor-pointer bg-transparent border-0 ${className}`}
       onHoverStart={handleHoverStart}
       onHoverEnd={handleHoverEnd}
       onClick={onClick}
+      href={href}
       data-testid={testId}
     >
       <span ref={textRef}>{children}</span>
@@ -199,7 +207,7 @@ export default function AnimatedSVGUnderline({
           )}
         </AnimatePresence>
       </div>
-    </motion.button>
+    </Tag>
   );
 }
 

@@ -27,19 +27,34 @@ const socialLinks = [
   },
 ];
 
-const footerLinks = [
+type FooterLink = { label: string; href?: string };
+
+const footerLinks: { title: string; links: FooterLink[] }[] = [
   {
     title: "Services",
     links: [
-      "Branding & Marketing",
-      "Web Development",
-      "Mobile Apps",
-      "SEO & Analytics",
+      { label: "Branding & Marketing", href: "#services" },
+      { label: "Web Development", href: "#services" },
+      { label: "Mobile Apps", href: "#services" },
+      { label: "SEO & Analytics", href: "#services" },
+    ],
+  },
+  {
+    title: "Explore",
+    links: [
+      { label: "Our Work", href: "#work" },
+      { label: "Our Process", href: "#process" },
+      { label: "FAQ", href: "#faq" },
+      { label: "Get in Touch", href: "#contact" },
     ],
   },
   {
     title: "Legal",
-    links: ["Privacy Policy", "Terms of Service", "Cookie Policy"],
+    links: [
+      { label: "Privacy Policy" },
+      { label: "Terms of Service" },
+      { label: "Cookie Policy" },
+    ],
   },
 ];
 
@@ -59,7 +74,7 @@ export default function Footer() {
         {/* Top glow rule */}
         <div className="absolute top-0 left-0 right-0 h-px glow-line" />
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-6 mb-2">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-2">
             <div className="col-span-2 md:col-span-1 flex flex-col items-center justify-center gap-9">
               <div className="flex flex-col items-center text-center gap-[0.5px]">
                 <Image
@@ -83,40 +98,46 @@ export default function Footer() {
                   <a
                     key={social.label}
                     href={social.href}
-                    aria-label={social.label}
+                    aria-label={`DevIt on ${social.label}`}
+                    target="_blank"
+                    rel="noopener noreferrer me"
                     className="w-8 h-8 rounded-md bg-card border border-border/30 flex items-center justify-center text-muted-foreground hover-elevate hover:text-foreground transition-colors"
                     data-testid={`link-social-${social.label.toLowerCase()}`}
                     suppressHydrationWarning
                   >
                     <social.icon className="w-3.5 h-3.5" />
+                    <span className="sr-only">DevIt on {social.label}</span>
                   </a>
                 ))}
               </div>
             </div>
 
-            {footerLinks.map((group, index) => (
+            {footerLinks.map((group) => (
               <div
                 key={group.title}
-                className={`flex flex-col items-center text-center md:items-start md:text-left ${
-                  group.title === "Legal" ? "md:-ml-20 lg:-ml-32" : ""
-                }`}
+                className="flex flex-col items-center text-center md:items-start md:text-left"
               >
                 <h4 className="font-display font-semibold text-lg text-foreground mb-3">
                   {group.title}
                 </h4>
                 <ul className="flex flex-col justify-start gap-3 flex-1 pb-1">
                   {group.links.map((link) => (
-                    <li key={link}>
+                    <li key={link.label}>
                       <AnimatedSVGUnderline
-                        onClick={() => handleLinkClick(null, group.title, link)}
+                        href={link.href}
+                        onClick={
+                          link.href
+                            ? undefined
+                            : () => handleLinkClick(null, group.title, link.label)
+                        }
                         underlineColor="#fcbd1c"
                         strokeWidth={2}
                         gap={2}
                         duration={0.45}
                         className="text-base text-[#ECECEC] hover:text-[#fcbd1c] transition-colors cursor-pointer inline-block"
-                        data-testid={`link-footer-${link.toLowerCase().replace(/\s+/g, "-")}`}
+                        data-testid={`link-footer-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
                       >
-                        {link}
+                        {link.label}
                       </AnimatedSVGUnderline>
                     </li>
                   ))}
