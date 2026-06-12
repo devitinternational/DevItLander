@@ -27,6 +27,9 @@ const silkscreen = Silkscreen({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.devitinternational.com"), // Base URL for relative image paths
+  alternates: {
+    canonical: "/", // Resolves against metadataBase to the canonical home URL
+  },
   title: {
     default: "DevIt | Premium Web & Mobile App Development Studio",
     template: "%s | DevIt",

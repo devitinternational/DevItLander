@@ -61,6 +61,8 @@ export default function Contact({ onBookDemoClick }: ContactProps) {
         .value,
       message: (form.elements.namedItem("message") as HTMLTextAreaElement)
         .value,
+      // Honeypot — left empty by real users; bots that auto-fill it get rejected.
+      company: (form.elements.namedItem("company") as HTMLInputElement)?.value,
     };
 
     try {
@@ -184,6 +186,15 @@ export default function Contact({ onBookDemoClick }: ContactProps) {
                 className="space-y-5 p-6 md:p-8"
                 data-testid="form-contact"
               >
+                {/* Honeypot: hidden from users, attractive to bots. Must stay empty. */}
+                <input
+                  type="text"
+                  name="company"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label className="text-base text-[#ECECEC] mb-2 block">
