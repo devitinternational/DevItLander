@@ -13,7 +13,6 @@ const Services = dynamic(() => import("@/components/services"));
 const Portfolio = dynamic(() => import("@/components/portfolio"));
 const Process = dynamic(() => import("@/components/process"));
 const FAQ = dynamic(() => import("@/components/ui/faq"));
-const Testimonials = dynamic(() => import("@/components/testimonials"));
 const Contact = dynamic(() => import("@/components/contact"));
 const Footer = dynamic(() => import("@/components/footer"));
 
@@ -29,7 +28,6 @@ export default function Home() {
       <Services />
       <Portfolio />
       <Process />
-      {/* <Testimonials /> */}
       <FAQ onBookDemoClick={() => setBookingModalOpen(true)} />
       <Contact onBookDemoClick={() => setBookingModalOpen(true)} />
       <Footer />
