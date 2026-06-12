@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     default: "DevIt | Premium Web & Mobile App Development Studio",
     template: "%s | DevIt",
   },
-  description: "DevIt is a premium software development studio specializing in branding, web development, mobile apps, and SEO. We turn ideas into products people actually use.",
+  description: "DevIt is a premium software studio for branding, web, mobile apps, and SEO. We turn ideas into products people actually use.",
   keywords: [
     "web development studio",
     "mobile app development",
@@ -88,11 +88,36 @@ export const metadata: Metadata = {
   },
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "DevIt",
+  legalName: "DevIt International",
+  url: "https://www.devitinternational.com",
+  logo: "https://www.devitinternational.com/og-image.png",
+  description:
+    "DevIt is a premium software development studio offering branding, web development, mobile apps, and SEO.",
+  email: "tech@devitinternational.com",
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "MY",
+  },
+  sameAs: [
+    "https://instagram.com/devitintl",
+    "https://x.com/devitintl",
+    "https://www.linkedin.com/company/devitintl/",
+  ],
+};
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
 
       <body suppressHydrationWarning className={`${pressStart2P.variable} ${vt323.variable} ${silkscreen.variable} font-sans antialiased`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <Providers>
           {children}
         </Providers>

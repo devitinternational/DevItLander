@@ -149,7 +149,7 @@ function BookingForm({ onClose }: { onClose: () => void }) {
         </label>
         <Textarea
           name="about"
-          placeholder="Give us a quick overview — we'll come prepared."
+          placeholder="Give us a quick overview and we'll come prepared."
           rows={3}
           required
           className="bg-background/60 border-border/40 resize-none text-sm"
@@ -239,7 +239,7 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
                   <span className="text-[#fcbd1c]">project</span>
                 </h2>
                 <p className="text-sm text-[#ECECEC] mt-1.5">
-                  Book a free 30-minute call. No sales pitch — just honest
+                  Book a free 30-minute call. No sales pitch, just honest
                   advice.
                 </p>
 

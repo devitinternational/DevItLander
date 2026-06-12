@@ -91,6 +91,7 @@ export default {
         serif: ["var(--font-vt323)", "monospace"],
         mono: ["var(--font-silkscreen)", "monospace"],
         display: ["var(--font-press-start)", "cursive"],
+        body: ["var(--font-vt323)", "monospace"],
       },
       keyframes: {
         "accordion-down": {

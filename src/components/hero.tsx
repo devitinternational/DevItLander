@@ -27,9 +27,15 @@ export default function Hero() {
         <div className="flex flex-col items-center text-center">
           
 
-          <div className="w-full flex flex-col items-center gap-4" data-testid="text-hero-title">
-            <div className="w-full max-w-[90vw] md:max-w-3xl">
+          <h1 className="w-full flex flex-col items-center gap-4" data-testid="text-hero-title">
+            {/* Single, descriptive H1 for search engines and screen readers.
+                The animated graphic below is purely decorative. */}
+            <span className="sr-only">
+              Software Without Limits. DevIt is a premium web, mobile app, and software development studio.
+            </span>
+            <div className="w-full max-w-[90vw] md:max-w-3xl" aria-hidden="true">
               <TextPressure
+                as="div"
                 text="SOFTWARE"
                 textColor="#fcbd1c"
                 strokeColor="#fcbd1c"
@@ -42,8 +48,9 @@ export default function Hero() {
               />
             </div>
 
-            <div className="w-full max-w-[95vw] md:max-w-4xl -mt-2 md:mt-0">
+            <div className="w-full max-w-[95vw] md:max-w-4xl -mt-2 md:mt-0" aria-hidden="true">
               <TextPressure
+                as="div"
                 text="WITHOUT LIMITS"
                 textColor="#fcbd1c"
                 strokeColor="#fcbd1c"
@@ -55,13 +62,18 @@ export default function Hero() {
                 disableAnimation={true}
               />
             </div>
-          </div>
+          </h1>
 
           <p
             className="mt-8 text-lg md:text-xl text-[#ECECEC] max-w-2xl leading-relaxed"
             data-testid="text-hero-description"
           >
             Turning ideas into products people actually use.
+          </p>
+
+          <p className="mt-4 text-base md:text-lg text-muted-foreground max-w-2xl leading-relaxed">
+            DevIt is a premium software development studio crafting branding, web platforms,
+            mobile apps, and SEO that help ambitious teams launch faster and grow with confidence.
           </p>
 
           <div

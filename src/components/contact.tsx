@@ -111,7 +111,8 @@ export default function Contact({ onBookDemoClick }: ContactProps) {
             Ready When <span className="text-[#fcbd1c]">You Are</span>
           </h2>
           <p className="mt-6 text-[16px] lg:text-[18px] text-[#ECECEC] max-w-2xl mx-auto">
-            Drop us a message. We reply within 24 hours.
+            Drop us a message and we reply within 24 hours. Tell us about your idea, your timeline,
+            and what success looks like, and we will get back to you with clear next steps.
           </p>
         </motion.div>
 
