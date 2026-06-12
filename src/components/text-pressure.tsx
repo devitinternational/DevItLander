@@ -20,6 +20,11 @@ interface TextPressureProps {
   disableAnimation?: boolean;
   justify?: "center" | "space-between";
   initialWeight?: number;
+  /**
+   * Element used for the visual text. Defaults to a non-heading `div` so this
+   * decorative effect never injects extra <h1>/<h2> tags into the page outline.
+   */
+  as?: "div" | "p" | "span" | "h1" | "h2" | "h3";
 }
 
 export default function TextPressure({
@@ -41,7 +46,10 @@ export default function TextPressure({
   disableAnimation = false,
   justify = "space-between",
   initialWeight = 400,
+  as = "div",
 }: TextPressureProps) {
+  // Typed as `any` so the dynamic tag doesn't blow up into an oversized union (TS2590).
+  const Tag: any = as;
   const containerRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const spansRef = useRef<(HTMLSpanElement | null)[]>([]);
@@ -199,8 +207,8 @@ export default function TextPressure({
           -webkit-text-stroke-color: ${strokeColor};
         }
       `}</style>
-      <h1
-        ref={titleRef}
+      <Tag
+        ref={titleRef as any}
         className={dynamicClassName}
         style={{
           fontFamily,
@@ -231,7 +239,7 @@ export default function TextPressure({
             {char === " " ? "\u00A0" : char}
           </span>
         ))}
-      </h1>
+      </Tag>
     </div>
   );
 }

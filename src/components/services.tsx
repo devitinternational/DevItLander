@@ -11,25 +11,25 @@ const services = [
   {
     number: "01",
     title: "Branding & Marketing",
-    description: "Brands that stick. Identities that speak.",
+    description: "Brands that stick and identities that speak. We craft visual systems, messaging, and marketing that make your company impossible to ignore.",
     image: serviceBranding,
   },
   {
     number: "02",
     title: "Web Development",
-    description: "Clean code. Seamless experience.",
+    description: "Clean code and a seamless experience. We build fast, responsive websites and web apps that are engineered to scale as your business grows.",
     image: serviceDevelopment,
   },
   {
     number: "03",
     title: "Mobile Apps",
-    description: "Mobile-first, user-obsessed.",
+    description: "Mobile-first and user-obsessed. We design and develop native and cross-platform apps that people genuinely love to open every day.",
     image: serviceApps,
   },
   {
     number: "04",
     title: "SEO & Analytics",
-    description: "Less guessing. More knowing.",
+    description: "Less guessing and more knowing. We improve your search rankings and turn analytics into clear decisions that drive measurable growth.",
     image: serviceAnalytics,
   },
 ];
@@ -57,7 +57,9 @@ export default function Services() {
             From Ideas To <br className="sm:hidden" /> <span className="text-[#fcbd1c]">Impact</span>
           </h2>
           <p className="mt-6 text-[16px] lg:text-[18px] text-[#ECECEC] max-w-2xl mx-auto">
-            Four services. One studio. Zero compromises.
+            Four services, one studio, zero compromises. From the first sketch to the final
+            deploy, our team designs, builds, and ships digital products that are fast,
+            reliable, and genuinely enjoyable to use.
           </p>
         </motion.div>
 
@@ -154,7 +156,9 @@ export default function Services() {
               />
               <div className="absolute bottom-0 left-0 right-0 p-6">
                 <span className="font-mono text-xs text-[#fcbd1c] tracking-wider" data-testid={`text-service-mobile-number-${i}`}>{`{${service.number}}`}</span>
-                <h3 className="font-display font-bold text-3xl text-white mt-1" data-testid={`text-service-mobile-title-${i}`}>{service.title}</h3>
+                {/* Visual title only. Desktop layout already renders the semantic <h3>,
+                    so this responsive duplicate stays a non-heading to keep one clean outline. */}
+                <div className="font-display font-bold text-3xl text-white mt-1" data-testid={`text-service-mobile-title-${i}`}>{service.title}</div>
                 <p className="text-white/70 text-sm mt-2">{service.description}</p>
               </div>
             </motion.div>

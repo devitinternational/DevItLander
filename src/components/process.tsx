@@ -8,25 +8,25 @@ const steps = [
     icon: MessageSquare,
     step: "01",
     title: "Discovery",
-    description: "Before we build anything, we make sure we understand everything.",
+    description: "Before we build anything, we make sure we understand everything. We dig into your goals, your users, and your constraints so the plan is right from day one.",
   },
   {
     icon: PenTool,
     step: "02",
     title: "Design",
-    description: "Nothing moves forward until every detail is signed off by you.",
+    description: "Nothing moves forward until every detail is signed off by you. You see the interface, the flows, and the look and feel long before a single line of production code is written.",
   },
   {
     icon: Code2,
     step: "03",
     title: "Develop",
-    description: "Clean code, no shortcuts. Built to scale and easy to maintain.",
+    description: "Clean code with no shortcuts, built to scale and easy to maintain. We test as we go so that everything we ship is stable, secure, and ready for real users.",
   },
   {
     icon: Rocket,
     step: "04",
     title: "Deploy",
-    description: "Launch day is only the start. We stay involved after you go live.",
+    description: "Launch day is only the start, and we stay involved after you go live. We monitor performance, fix issues quickly, and keep improving the product over time.",
   },
 ];
 
@@ -50,7 +50,8 @@ export default function Process() {
             The <span className="text-[#fcbd1c]">Playbook</span>
           </h2>
           <p className="mt-6 text-lg text-[#ECECEC] max-w-2xl mx-auto">
-            No surprises. Just results.
+            No surprises, just results. Every project follows a clear, proven process, so you
+            always know exactly what is happening and what comes next.
           </p>
         </motion.div>
 

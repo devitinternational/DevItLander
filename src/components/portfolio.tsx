@@ -49,7 +49,7 @@ const projects: Project[] = [
   {
     title: "GatePass",
     category: "Visitor Management Mobile App",
-    description: "Tighter security, less paperwork — visitor management on mobile.",
+    description: "Tighter security and less paperwork for visitor management on mobile.",
     tags: ["Flutter", "Firebase", "Dart"],
     image: gatePass,
   },
@@ -75,7 +75,9 @@ export default function Portfolio() {
             Things We've <span className="text-[#fcbd1c]">Shipped</span>
           </h2>
           <p className="mt-6 text-[16px] lg:text-[18px] text-[#ECECEC] max-w-2xl mx-auto">
-            A few projects we're proud of.
+            A few projects we're proud of. From healthcare platforms to real-time collaboration
+            tools, here is a small selection of the work we have designed, built, and shipped for
+            clients around the world.
           </p>
         </motion.div>
 
@@ -227,9 +229,11 @@ export default function Portfolio() {
                   <span className="text-xs font-mono text-[#fcbd1c] tracking-wider uppercase">
                     {projects[activeIndex].category}
                   </span>
-                  <h4 className="font-display font-bold text-xl text-white mt-1">
+                  {/* Decorative preview caption. The project list already renders the
+                      semantic <h3> for each title, so this mirror stays a non-heading. */}
+                  <div className="font-display font-bold text-xl text-white mt-1">
                     {projects[activeIndex].title}
-                  </h4>
+                  </div>
                 </div>
               </motion.div>
             </AnimatePresence>
@@ -261,10 +265,12 @@ export default function Portfolio() {
                 <span className="text-xs font-mono text-[#fcbd1c] tracking-wider uppercase">
                   {project.category}
                 </span>
-                <h3 className="font-display font-bold text-2xl text-white mt-1 flex items-center gap-2">
+                {/* Mobile duplicate of the desktop project <h3>, kept as a non-heading
+                    so the responsive layout doesn't double every title in the outline. */}
+                <div className="font-display font-bold text-2xl text-white mt-1 flex items-center gap-2">
                   {project.title}
                   {project.link && <ArrowUpRight className="w-5 h-5 text-[#fcbd1c]" />}
-                </h3>
+                </div>
 
               </div>
             </motion.div>

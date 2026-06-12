@@ -20,7 +20,7 @@ const faqs = [
         category: "Ownership",
         question: "Will I own the code and design after the project?",
         answer:
-            "Yes — fully. Once the project is paid and delivered, everything is yours. No lock-ins, no licensing fees.",
+            "Yes, fully. Once the project is paid and delivered, everything is yours. No lock-ins, no licensing fees.",
     },
     {
         category: "Location",
@@ -63,7 +63,7 @@ function FAQItem({
                 id={`faq-btn-${index}`}
                 suppressHydrationWarning
             >
-                {/* Category pill — centered on mobile, fixed width on PC */}
+                {/* Category pill, centered on mobile, fixed width on PC */}
                 <span className="shrink-0 inline-flex items-center justify-center w-24 px-2 py-1 rounded-md text-[9px] font-mono tracking-widest uppercase bg-[#fcbd1c]/10 text-[#fcbd1c] border border-[#fcbd1c]/15 truncate">
                     {faq.category}
                 </span>

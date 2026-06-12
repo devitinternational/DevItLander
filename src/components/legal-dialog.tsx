@@ -138,19 +138,19 @@ function CookiePolicyContent() {
             <tr>
               <td className="p-3 border-b border-border/20 font-mono">_ga</td>
               <td className="p-3 border-b border-border/20">Analytics</td>
-              <td className="p-3 border-b border-border/20">Google Analytics — distinguishes users</td>
+              <td className="p-3 border-b border-border/20">Google Analytics: distinguishes users</td>
               <td className="p-3 border-b border-border/20">2 years</td>
             </tr>
             <tr>
               <td className="p-3 border-b border-border/20 font-mono">_gid</td>
               <td className="p-3 border-b border-border/20">Analytics</td>
-              <td className="p-3 border-b border-border/20">Google Analytics — distinguishes users</td>
+              <td className="p-3 border-b border-border/20">Google Analytics: distinguishes users</td>
               <td className="p-3 border-b border-border/20">24 hours</td>
             </tr>
             <tr>
               <td className="p-3 border-b border-border/20 font-mono">_gat</td>
               <td className="p-3 border-b border-border/20">Analytics</td>
-              <td className="p-3 border-b border-border/20">Google Analytics — throttles request rate</td>
+              <td className="p-3 border-b border-border/20">Google Analytics: throttles request rate</td>
               <td className="p-3 border-b border-border/20">1 minute</td>
             </tr>
             <tr>
@@ -173,8 +173,8 @@ function CookiePolicyContent() {
       <SectionTitle>4. Third-Party Cookies</SectionTitle>
       <SectionText>Some cookies on our Website are set by third-party services. These include:</SectionText>
       <List>
-        <ListItem><strong className="text-foreground">Google Analytics</strong> — for website usage analytics. Google's privacy policy is available at policies.google.com/privacy</ListItem>
-        <ListItem><strong className="text-foreground">Payment processors</strong> — if you make a payment through our Website, the payment gateway may set cookies to facilitate secure transactions</ListItem>
+        <ListItem><strong className="text-foreground">Google Analytics</strong>: for website usage analytics. Google's privacy policy is available at policies.google.com/privacy</ListItem>
+        <ListItem><strong className="text-foreground">Payment processors</strong>: if you make a payment through our Website, the payment gateway may set cookies to facilitate secure transactions</ListItem>
       </List>
       <SectionText>We do not control third-party cookies and recommend reviewing the respective third-party privacy and cookie policies for more information.</SectionText>
 
@@ -239,7 +239,7 @@ function TermsPolicyContent() {
 
       <h4 className="font-medium text-foreground mt-4 mb-2">2.2 Intellectual Property</h4>
       <SectionText>
-        All content on the Website — including text, graphics, logos, images, and software — is the property of DevIt International or its content suppliers and is protected by Malaysian and international intellectual property laws.
+        All content on the Website, including text, graphics, logos, images, and software, is the property of DevIt International or its content suppliers and is protected by Malaysian and international intellectual property laws.
       </SectionText>
       <SectionText>
         You may not reproduce, distribute, modify, or create derivative works from any Website content without our prior written consent.
@@ -352,7 +352,7 @@ function PrivacyPolicyContent() {
   return (
     <div className="animate-in fade-in duration-500">
       <SectionText>
-        DevIt International ("we", "us", or "our") is committed to protecting the personal data of everyone who visits devitinternational.com (the "Website"). This Privacy Policy explains what information we collect, how we use it, and your rights under applicable law — including Malaysia's Personal Data Protection Act 2010 (PDPA).
+        DevIt International ("we", "us", or "our") is committed to protecting the personal data of everyone who visits devitinternational.com (the "Website"). This Privacy Policy explains what information we collect, how we use it, and your rights under applicable law, including Malaysia's Personal Data Protection Act 2010 (PDPA).
       </SectionText>
       <SectionText>
         By using our Website, you agree to the collection and use of information in accordance with this policy. If you do not agree, please discontinue use of the Website.
@@ -406,10 +406,10 @@ function PrivacyPolicyContent() {
       <SectionTitle>3. Legal Basis for Processing</SectionTitle>
       <SectionText>We process your personal data on the following legal grounds:</SectionText>
       <List>
-        <ListItem><strong>Consent</strong> — where you have provided explicit consent (e.g. contact form submissions, marketing emails)</ListItem>
-        <ListItem><strong>Contractual necessity</strong> — where processing is required to deliver services you have engaged us for</ListItem>
-        <ListItem><strong>Legal obligation</strong> — where we are required to process data to comply with applicable law</ListItem>
-        <ListItem><strong>Legitimate interests</strong> — for analytics and Website security, balanced against your rights</ListItem>
+        <ListItem><strong>Consent</strong>: where you have provided explicit consent (e.g. contact form submissions, marketing emails)</ListItem>
+        <ListItem><strong>Contractual necessity</strong>: where processing is required to deliver services you have engaged us for</ListItem>
+        <ListItem><strong>Legal obligation</strong>: where we are required to process data to comply with applicable law</ListItem>
+        <ListItem><strong>Legitimate interests</strong>: for analytics and Website security, balanced against your rights</ListItem>
       </List>
 
       <SectionTitle>4. Sharing of Your Information</SectionTitle>

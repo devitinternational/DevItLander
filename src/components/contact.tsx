@@ -61,6 +61,8 @@ export default function Contact({ onBookDemoClick }: ContactProps) {
         .value,
       message: (form.elements.namedItem("message") as HTMLTextAreaElement)
         .value,
+      // Honeypot — left empty by real users; bots that auto-fill it get rejected.
+      company: (form.elements.namedItem("company") as HTMLInputElement)?.value,
     };
 
     try {
@@ -111,7 +113,8 @@ export default function Contact({ onBookDemoClick }: ContactProps) {
             Ready When <span className="text-[#fcbd1c]">You Are</span>
           </h2>
           <p className="mt-6 text-[16px] lg:text-[18px] text-[#ECECEC] max-w-2xl mx-auto">
-            Drop us a message. We reply within 24 hours.
+            Drop us a message and we reply within 24 hours. Tell us about your idea, your timeline,
+            and what success looks like, and we will get back to you with clear next steps.
           </p>
         </motion.div>
 
@@ -183,6 +186,15 @@ export default function Contact({ onBookDemoClick }: ContactProps) {
                 className="space-y-5 p-6 md:p-8"
                 data-testid="form-contact"
               >
+                {/* Honeypot: hidden from users, attractive to bots. Must stay empty. */}
+                <input
+                  type="text"
+                  name="company"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label className="text-base text-[#ECECEC] mb-2 block">

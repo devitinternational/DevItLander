@@ -70,6 +70,8 @@ function BookingForm({ onClose }: { onClose: () => void }) {
       slot: (form.elements.namedItem("slot") as HTMLSelectElement).value,
       about: (form.elements.namedItem("about") as HTMLTextAreaElement).value,
       type: "consultation",
+      // Honeypot — left empty by real users; bots that auto-fill it get rejected.
+      company: (form.elements.namedItem("company") as HTMLInputElement)?.value,
     };
 
     try {
@@ -96,6 +98,15 @@ function BookingForm({ onClose }: { onClose: () => void }) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4 mt-2">
+      {/* Honeypot: hidden from users, attractive to bots. Must stay empty. */}
+      <input
+        type="text"
+        name="company"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="hidden"
+      />
       <div className="grid grid-cols-2 gap-3">
         <div>
           <label className="text-sm font-medium text-[#ECECEC] mb-1.5 block">
@@ -149,7 +160,7 @@ function BookingForm({ onClose }: { onClose: () => void }) {
         </label>
         <Textarea
           name="about"
-          placeholder="Give us a quick overview — we'll come prepared."
+          placeholder="Give us a quick overview and we'll come prepared."
           rows={3}
           required
           className="bg-background/60 border-border/40 resize-none text-sm"
@@ -239,7 +250,7 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
                   <span className="text-[#fcbd1c]">project</span>
                 </h2>
                 <p className="text-sm text-[#ECECEC] mt-1.5">
-                  Book a free 30-minute call. No sales pitch — just honest
+                  Book a free 30-minute call. No sales pitch, just honest
                   advice.
                 </p>
 
