@@ -76,7 +76,7 @@ export default function Services() {
                     transition={transition}
                     className="absolute inset-0"
                   >
-                    <Image src={services[activeIndex].image} alt={services[activeIndex].title} placeholder="blur" className="w-full h-full object-cover"
+                    <Image src={services[activeIndex].image} alt={services[activeIndex].title} placeholder="blur" sizes="(min-width: 1024px) 45vw, 90vw" className="w-full h-full object-cover"
                       data-testid={`img-service-${activeIndex}`}
                     />
                     <div
@@ -147,7 +147,7 @@ export default function Services() {
               className="relative overflow-hidden rounded-md"
               data-testid={`card-service-mobile-${i}`}
             >
-              <Image src={service.image} alt={service.title} placeholder="blur" className="w-full h-64 object-cover" />
+              <Image src={service.image} alt={service.title} placeholder="blur" sizes="(max-width: 1023px) 92vw, 45vw" className="w-full h-64 object-cover" />
               <div
                 className="absolute inset-0"
                 style={{

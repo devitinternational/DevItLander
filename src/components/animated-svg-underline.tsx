@@ -43,7 +43,7 @@ interface AnimatedSVGUnderlineProps {
   gap?: number;
   duration?: number;
   className?: string;
-  onClick?: () => void;
+  onClick?: (e: React.MouseEvent) => void;
   /** When set, renders a real anchor (<a>) instead of a button — good for SEO/navigation. */
   href?: string;
   "data-testid"?: string;

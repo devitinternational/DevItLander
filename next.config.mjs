@@ -22,6 +22,14 @@ const securityHeaders = [
 
 const nextConfig = {
   reactStrictMode: true,
+  images: {
+    // Serve modern formats; AVIF first, WebP fallback. Both are far smaller
+    // than the source JPEG/PNG assets.
+    formats: ["image/avif", "image/webp"],
+    // Cache optimized images for 31 days so they aren't re-generated on every
+    // request after the first hit.
+    minimumCacheTTL: 60 * 60 * 24 * 31,
+  },
   async headers() {
     return [
       {

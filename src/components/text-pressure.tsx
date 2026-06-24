@@ -183,11 +183,11 @@ export default function TextPressure({
       style={{ position: "relative", width: "100%", background: "transparent" }}
     >
       <style>{`
-        @font-face {
+        ${fontUrl ? `@font-face {
           font-family: '${fontFamily}';
           src: url('${fontUrl}');
           font-style: normal;
-        }
+        }` : ""}
         .tp-flex {
           display: flex;
           justify-content: ${justify};

@@ -2,6 +2,7 @@
 import { m as motion, useInView, AnimatePresence } from "framer-motion";
 import { useRef, useState } from "react";
 import { Plus } from "lucide-react";
+import { useBooking } from "@/components/booking-provider";
 
 const faqs = [
     {
@@ -118,14 +119,11 @@ function FAQItem({
     );
 }
 
-interface FAQProps {
-    onBookDemoClick?: () => void;
-}
-
-export default function FAQ({ onBookDemoClick }: FAQProps) {
+export default function FAQ() {
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true, margin: "-100px" });
     const [openIndex, setOpenIndex] = useState<number | null>(null);
+    const { open: onBookDemoClick } = useBooking();
 
     const toggle = (i: number) => setOpenIndex(openIndex === i ? null : i);
 

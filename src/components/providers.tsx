@@ -5,6 +5,7 @@ import { queryClient } from "@/lib/queryClient";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { LazyMotion, domAnimation } from "framer-motion";
+import { BookingProvider } from "@/components/booking-provider";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
@@ -12,7 +13,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       <TooltipProvider>
         <LazyMotion features={domAnimation}>
           <Toaster />
-          {children}
+          <BookingProvider>{children}</BookingProvider>
         </LazyMotion>
       </TooltipProvider>
     </QueryClientProvider>

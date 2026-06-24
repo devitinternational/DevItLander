@@ -4,10 +4,10 @@ import { m as motion } from "framer-motion";
 import {
   SiGithub,
   SiX,
-  SiLinkedin,
   SiDribbble,
   SiInstagram,
 } from "react-icons/si";
+import { FaLinkedin } from "react-icons/fa6";
 import Image from "next/image";
 import logo from "@/assets/images/DevItLHMMSquareTransparentYellow.png";
 import { LegalDialog, type PolicyType } from "@/components/legal-dialog";
@@ -21,7 +21,7 @@ const socialLinks = [
   },
   { icon: SiX, href: "https://x.com/devitintl", label: "Twitter" },
   {
-    icon: SiLinkedin,
+    icon: FaLinkedin,
     href: "https://www.linkedin.com/company/devitintl/",
     label: "LinkedIn",
   },

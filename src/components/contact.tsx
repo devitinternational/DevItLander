@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import InteractiveGradient from "./interactive-gradient";
+import { useBooking } from "@/components/booking-provider";
 
 function GradientCard({
   children,
@@ -38,15 +39,12 @@ function GradientCard({
   );
 }
 
-interface ContactProps {
-  onBookDemoClick?: () => void;
-}
-
-export default function Contact({ onBookDemoClick }: ContactProps) {
+export default function Contact() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const { toast } = useToast();
   const [sending, setSending] = useState(false);
+  const { open: onBookDemoClick } = useBooking();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();

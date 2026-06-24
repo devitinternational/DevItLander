@@ -1,35 +1,36 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { m as motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { useRouter, usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import AnimatedSVGUnderline from "@/components/animated-svg-underline";
 import Image from "next/image";
 import logo from "@/assets/images/DevItLHMMSquareTransparentYellow.png";
+import { useBooking } from "@/components/booking-provider";
 
 const navLinks = [
-  { label: "Services", href: "#services" },
-  { label: "Work", href: "#work" },
-  { label: "Process", href: "#process" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Contact", href: "#contact" },
+  { label: "Services", href: "/#services" },
+  { label: "Work", href: "/#work" },
+  { label: "Process", href: "/#process" },
+  { label: "FAQ", href: "/faq" },
+  { label: "Contact", href: "/contact" },
 ];
 
-interface NavbarProps {
-  onBookDemoClick?: () => void;
-}
-
-export default function Navbar({ onBookDemoClick }: NavbarProps) {
+export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const { scrollY } = useScroll();
+  const router = useRouter();
+  const pathname = usePathname();
+  const { open: onBookDemoClick } = useBooking();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     const previous = scrollY.getPrevious() ?? 0;
-    
+
     setScrolled(latest > 20);
-    
+
     if (latest > previous && latest > 150) {
       setHidden(true);
     } else {
@@ -37,10 +38,24 @@ export default function Navbar({ onBookDemoClick }: NavbarProps) {
     }
   });
 
-  const scrollTo = (href: string) => {
+  // Navigate to a route, or smooth-scroll to a section when it lives on the
+  // current page. Real hrefs stay in the DOM for crawlers; we intercept the
+  // click for SPA navigation / in-page scrolling.
+  const navigate = (e: React.MouseEvent, href: string) => {
     setMobileOpen(false);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+
+    if (href.startsWith("/#")) {
+      const id = href.slice(2);
+      if (pathname === "/") {
+        e.preventDefault();
+        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+      }
+      // Otherwise let the browser follow /#id to the home page and scroll.
+      return;
+    }
+
+    e.preventDefault();
+    router.push(href);
   };
 
   return (
@@ -63,10 +78,14 @@ export default function Navbar({ onBookDemoClick }: NavbarProps) {
           <div className="flex items-center h-20 lg:h-24">
             <div className="flex-1 flex justify-start">
               <motion.a
-                href="#"
+                href="/"
                 onClick={(e) => {
                   e.preventDefault();
-                  window.scrollTo({ top: 0, behavior: "smooth" });
+                  if (pathname === "/") {
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  } else {
+                    router.push("/");
+                  }
                 }}
                 className="flex items-center gap-2"
                 whileHover={{ scale: 1.02 }}
@@ -76,6 +95,8 @@ export default function Navbar({ onBookDemoClick }: NavbarProps) {
                 <Image
                   src={logo}
                   alt="DevIt Logo"
+                  priority
+                  sizes="160px"
                   className="h-28 lg:h-40 w-auto object-contain"
                 />
               </motion.a>
@@ -90,7 +111,8 @@ export default function Navbar({ onBookDemoClick }: NavbarProps) {
                   transition={{ delay: 0.1 + i * 0.05, duration: 0.4 }}
                 >
                   <AnimatedSVGUnderline
-                    onClick={() => scrollTo(link.href)}
+                    href={link.href}
+                    onClick={(e) => navigate(e, link.href)}
                     underlineColor="#fcbd1c"
                     strokeWidth={2.5}
                     gap={0}
@@ -127,7 +149,7 @@ export default function Navbar({ onBookDemoClick }: NavbarProps) {
                 className="hidden lg:block"
               >
                 <Button
-                  onClick={() => scrollTo("#contact")}
+                  onClick={() => router.push("/contact")}
                   className="bg-[#fcbd1c] border-0 text-black font-semibold text-base px-6 py-2"
                   data-testid="button-get-started"
                 >
@@ -161,17 +183,18 @@ export default function Navbar({ onBookDemoClick }: NavbarProps) {
           >
             <div className="flex flex-col gap-2">
               {navLinks.map((link, i) => (
-                <motion.button
+                <motion.a
                   key={link.label}
+                  href={link.href}
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.05 }}
-                  onClick={() => scrollTo(link.href)}
+                  onClick={(e) => navigate(e, link.href)}
                   className="text-left text-2xl font-display font-medium py-3 text-foreground border-b border-border/30"
                   data-testid={`link-mobile-${link.label.toLowerCase()}`}
                 >
                   {link.label}
-                </motion.button>
+                </motion.a>
               ))}
               <motion.div
                 initial={{ opacity: 0 }}
@@ -180,14 +203,20 @@ export default function Navbar({ onBookDemoClick }: NavbarProps) {
                 className="pt-4 space-y-3"
               >
                 <Button
-                  onClick={onBookDemoClick}
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onBookDemoClick();
+                  }}
                   className="w-full bg-transparent border border-[#fcbd1c] text-[#fcbd1c] font-semibold hover:bg-[#fcbd1c] hover:text-black transition-colors"
                   data-testid="button-mobile-book-demo"
                 >
                   Let's Talk
                 </Button>
                 <Button
-                  onClick={() => scrollTo("#contact")}
+                  onClick={() => {
+                    setMobileOpen(false);
+                    router.push("/contact");
+                  }}
                   className="w-full bg-[#fcbd1c] text-black font-semibold"
                   data-testid="button-mobile-get-started"
                 >

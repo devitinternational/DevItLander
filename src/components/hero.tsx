@@ -37,6 +37,8 @@ export default function Hero() {
               <TextPressure
                 as="div"
                 text="SOFTWARE"
+                fontFamily="var(--font-anton)"
+                fontUrl=""
                 textColor="#fcbd1c"
                 strokeColor="#fcbd1c"
                 stroke={true}
@@ -52,6 +54,8 @@ export default function Hero() {
               <TextPressure
                 as="div"
                 text="WITHOUT LIMITS"
+                fontFamily="var(--font-anton)"
+                fontUrl=""
                 textColor="#fcbd1c"
                 strokeColor="#fcbd1c"
                 stroke={true}

@@ -1,27 +1,28 @@
 import type { Metadata } from "next";
 import { type ReactNode } from "react";
-import { Press_Start_2P, VT323, Silkscreen } from "next/font/google";
+import { Montserrat, Anton, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/providers";
+import SiteChrome from "@/components/site-chrome";
 
-const pressStart2P = Press_Start_2P({
-  weight: "400",
+const montserrat = Montserrat({
+  weight: ["300", "400", "500", "600", "700", "800"],
   subsets: ["latin"],
-  variable: "--font-press-start",
+  variable: "--font-montserrat",
   display: "swap",
 });
 
-const vt323 = VT323({
+const anton = Anton({
   weight: "400",
   subsets: ["latin"],
-  variable: "--font-vt323",
+  variable: "--font-anton",
   display: "swap",
 });
 
-const silkscreen = Silkscreen({
-  weight: ["400", "700"],
+const jetbrainsMono = JetBrains_Mono({
+  weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
-  variable: "--font-silkscreen",
+  variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
@@ -109,13 +110,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
 
-      <body suppressHydrationWarning className={`${pressStart2P.variable} ${vt323.variable} ${silkscreen.variable} font-sans antialiased`}>
+      <body suppressHydrationWarning className={`${montserrat.variable} ${anton.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <Providers>
-          {children}
+          <SiteChrome>{children}</SiteChrome>
         </Providers>
       </body>
     </html>
