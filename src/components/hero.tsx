@@ -36,10 +36,9 @@ export default function Hero() {
               <span>Software Without</span>
               <TextRotate
                 texts={["Limits", "Boundaries", "Compromise"]}
-                rotationInterval={2400}
+                rotationInterval={3600}
                 staggerFrom="last"
                 staggerDuration={0.025}
-                mainClassName="bg-[#fcbd1c] text-black rounded-2xl px-[0.35em] py-[0.06em] mt-3 overflow-hidden"
                 splitLevelClassName="pb-[0.08em]"
               />
             </span>
