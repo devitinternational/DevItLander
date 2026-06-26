@@ -2,19 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Nexa (Fontfabric) — headline display face. Heavy covers bold weights,
-   ExtraLight the thin range. Self-hosted from /public/fonts. */
+/* Nexa (Fontfabric) — headline display face. Heavy covers all usable weights,
+   ExtraLight kept for ultra-thin decorative use only. Self-hosted from /public/fonts. */
 @font-face {
   font-family: "Nexa";
   src: url("/fonts/Nexa-Heavy.ttf") format("truetype");
-  font-weight: 600 900;
+  font-weight: 400 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Nexa";
   src: url("/fonts/Nexa-ExtraLight.ttf") format("truetype");
-  font-weight: 100 400;
+  font-weight: 100 399;
   font-style: normal;
   font-display: swap;
 }

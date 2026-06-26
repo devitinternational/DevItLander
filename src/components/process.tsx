@@ -49,7 +49,7 @@ export default function Process() {
           <h2 className="font-display font-bold text-4xl md:text-5xl lg:text-6xl mt-4 tracking-tight" data-testid="text-process-title">
             The <span className="text-[#fcbd1c]">Playbook</span>
           </h2>
-          <p className="mt-6 text-lg text-[#ECECEC] max-w-2xl mx-auto">
+          <p className="mt-6 text-lg text-[#ECECEC] max-w-4xl mx-auto">
             No surprises, just results. Every project follows a clear, proven process, so you
             always know exactly what is happening and what comes next.
           </p>

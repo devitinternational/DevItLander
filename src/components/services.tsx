@@ -56,54 +56,15 @@ export default function Services() {
           <h2 className="font-display font-bold text-3xl md:text-5xl lg:text-6xl mt-4 tracking-tighter" data-testid="text-services-title">
             From Ideas To <br className="sm:hidden" /> <span className="text-[#fcbd1c]">Impact</span>
           </h2>
-          <p className="mt-6 text-[16px] lg:text-[18px] text-[#ECECEC] max-w-2xl mx-auto">
+          <p className="mt-6 text-[16px] lg:text-[18px] text-[#ECECEC] max-w-4xl mx-auto">
             Four services, one studio, zero compromises. From the first sketch to the final
             deploy, our team designs, builds, and ships digital products that are fast,
             reliable, and genuinely enjoyable to use.
           </p>
         </motion.div>
 
-        <div className="hidden lg:flex gap-8 items-center">
-          <div className="flex-[0_0_320px] sticky top-72 z-50">
-            <div className="relative w-full aspect-[3/4] rounded-md overflow-hidden">
-              <AnimatePresence mode="wait">
-                {activeIndex !== null && (
-                  <motion.div
-                    key={activeIndex}
-                    initial={{ opacity: 0, y: 40 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -20 }}
-                    transition={transition}
-                    className="absolute inset-0"
-                  >
-                    <Image src={services[activeIndex].image} alt={services[activeIndex].title} placeholder="blur" className="w-full h-full object-cover"
-                      data-testid={`img-service-${activeIndex}`}
-                    />
-                    <div
-                      className="absolute inset-x-0 bottom-0 h-1/2"
-                      style={{
-                        background: "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.85) 100%)",
-                      }}
-                    />
-                    <div className="absolute bottom-0 left-0 right-0 p-6">
-                      <p className="text-white text-base font-medium leading-relaxed" data-testid={`text-service-desc-${activeIndex}`}>
-                        {services[activeIndex].description}
-                      </p>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
-              {activeIndex === null && (
-                <div className="absolute inset-0 rounded-md border border-border/20 flex items-center justify-center">
-                  <span className="text-muted-foreground/40 font-mono text-sm tracking-wider" data-testid="text-service-placeholder">
-                    Hover a service
-                  </span>
-                </div>
-              )}
-            </div>
-          </div>
-
+        <div className="hidden lg:flex gap-12 items-start">
+          {/* Left: service list with description revealed under each on hover */}
           <div className="flex-[1_1_60%]" onMouseLeave={() => setActiveIndex(null)}>
             {services.map((service, i) => (
               <motion.div
@@ -118,7 +79,7 @@ export default function Services() {
                 className="cursor-pointer border-b border-border/30 outline-none focus-visible:ring-2 focus-visible:ring-[#fcbd1c]/50 focus-visible:rounded-md"
                 data-testid={`card-service-${i}`}
               >
-                <div className="flex items-baseline gap-6 py-8 px-4">
+                <div className="flex items-baseline gap-6 pt-8 pb-4 px-4">
                   <span
                     className={`font-mono text-sm tracking-wider transition-colors duration-300 ${activeIndex === i ? "text-[#fcbd1c]" : "text-muted-foreground"}`}
                     data-testid={`text-service-number-${i}`}
@@ -132,8 +93,69 @@ export default function Services() {
                     {service.title}
                   </h3>
                 </div>
+
+                {/* Description revealed below service title on hover */}
+                <AnimatePresence initial={false}>
+                  {activeIndex === i && (
+                    <motion.div
+                      key={`desc-${i}`}
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.35, ease: [0.44, 0, 0.56, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="flex gap-6 px-4 pb-6">
+                        {/* Invisible spacer — same width as the number span above */}
+                        <span className="font-mono text-sm tracking-wider opacity-0 select-none shrink-0" aria-hidden>
+                          {`{${service.number}}`}
+                        </span>
+                        <p
+                          className="text-[#ECECEC] text-base leading-relaxed"
+                          data-testid={`text-service-desc-${i}`}
+                        >
+                          {service.description}
+                        </p>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </motion.div>
             ))}
+          </div>
+
+          {/* Right: sticky image card */}
+          <div className="flex-[0_0_320px] sticky top-72 z-50">
+            <div className="relative w-full aspect-[3/4] rounded-md overflow-hidden">
+              <AnimatePresence mode="wait">
+                {activeIndex !== null && (
+                  <motion.div
+                    key={activeIndex}
+                    initial={{ opacity: 0, y: 40 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -20 }}
+                    transition={transition}
+                    className="absolute inset-0"
+                  >
+                    <Image
+                      src={services[activeIndex].image}
+                      alt={services[activeIndex].title}
+                      placeholder="blur"
+                      className="w-full h-full object-cover"
+                      data-testid={`img-service-${activeIndex}`}
+                    />
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
+              {activeIndex === null && (
+                <div className="absolute inset-0 rounded-md border border-border/20 flex items-center justify-center">
+                  <span className="text-muted-foreground/40 font-mono text-sm tracking-wider" data-testid="text-service-placeholder">
+                    Hover a service
+                  </span>
+                </div>
+              )}
+            </div>
           </div>
         </div>
 

@@ -36,7 +36,7 @@ export default function Hero() {
               <span>Software Without</span>
               <TextRotate
                 texts={["Limits", "Boundaries", "Compromise"]}
-                rotationInterval={3600}
+                rotationInterval={6000}
                 staggerFrom="last"
                 staggerDuration={0.025}
                 splitLevelClassName="pb-[0.08em]"
@@ -85,8 +85,8 @@ export default function Hero() {
             {[
               { value: "10", suffix: "+", label: "Projects Delivered" },
               { value: "98", suffix: "%", label: "Client Satisfaction" },
-              { value: "1", suffix: "+", label: "Years Experience" },
-              { value: "24", suffix: "/7", label: "Support Available" },
+              { value: "2", suffix: "", label: "Global Entities" },
+              { value: "3", suffix: "+", label: "Industries Served" },
             ].map((stat, i) => (
               <div
                 key={stat.label}

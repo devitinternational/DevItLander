@@ -159,7 +159,7 @@ export default function FAQ({ onBookDemoClick }: FAQProps) {
                     >
                         Got <span className="text-gradient">Questions?</span>
                     </h2>
-                    <p className="mt-6 text-[16px] lg:text-[18px] text-[#ECECEC] max-w-2xl mx-auto font-body">
+                    <p className="mt-6 text-[16px] lg:text-[18px] text-[#ECECEC] max-w-4xl mx-auto font-body">
                         Start Here.
                     </p>
                 </motion.div>
