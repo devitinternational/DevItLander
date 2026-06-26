@@ -1,0 +1,28 @@
+# DevIt
+
+> DevIt (DevIt International) is a premium international software development studio based in Malaysia, building branding, web platforms, mobile apps, and SEO for startups and established brands worldwide. Tagline: "Limitless Hustle, Measured Mastery."
+
+## Services
+
+- [Branding & Marketing](https://www.devitinternational.com/services/branding): Brand strategy, visual identity systems, messaging, and marketing collateral.
+- [Web Development](https://www.devitinternational.com/services/web-development): Fast, responsive websites and web apps built on React and Next.js, engineered to scale.
+- [Mobile Apps](https://www.devitinternational.com/services/mobile-apps): Native and cross-platform (Flutter / React Native) mobile apps, designed and built end to end.
+- [SEO & Analytics](https://www.devitinternational.com/services/seo-analytics): Technical SEO, answer-engine optimisation (AEO/GEO), structured data, and analytics.
+
+## Work
+
+- [Klinik Mediviron](https://www.devitinternational.com/work/klinik-mediviron): Healthcare clinic website, part of the Mediviron network.
+- [The Cradle](https://www.devitinternational.com/work/the-cradle): Montessori school website.
+- [CodeChoreo](https://www.devitinternational.com/work/codechoreo): Real-time collaborative coding platform (Socket.IO, Docker).
+- [GatePass](https://www.devitinternational.com/work/gatepass): Visitor-management mobile app (Flutter, Firebase).
+
+## Insights
+
+- [How long does it take to build a website?](https://www.devitinternational.com/insights/how-long-does-it-take-to-build-a-website)
+- [What is answer engine optimization (AEO)?](https://www.devitinternational.com/insights/what-is-answer-engine-optimization)
+
+## Contact
+
+- Email: tech@devitinternational.com
+- Contact page: https://www.devitinternational.com/contact
+- Based in Malaysia, working with clients worldwide. Typical timelines: marketing sites 1–3 weeks, web apps 6–16 weeks, mobile apps 8–16 weeks.

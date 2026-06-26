@@ -1,6 +1,5 @@
 "use client";
 import { useState } from "react";
-import { m as motion } from "framer-motion";
 import {
   SiGithub,
   SiX,
@@ -33,19 +32,19 @@ const footerLinks: { title: string; links: FooterLink[] }[] = [
   {
     title: "Services",
     links: [
-      { label: "Branding & Marketing", href: "#services" },
-      { label: "Web Development", href: "#services" },
-      { label: "Mobile Apps", href: "#services" },
-      { label: "SEO & Analytics", href: "#services" },
+      { label: "Branding & Marketing", href: "/services/branding" },
+      { label: "Web Development", href: "/services/web-development" },
+      { label: "Mobile Apps", href: "/services/mobile-apps" },
+      { label: "SEO & Analytics", href: "/services/seo-analytics" },
     ],
   },
   {
     title: "Explore",
     links: [
-      { label: "Our Work", href: "#work" },
-      { label: "Our Process", href: "#process" },
-      { label: "FAQ", href: "#faq" },
-      { label: "Get in Touch", href: "#contact" },
+      { label: "Our Work", href: "/work" },
+      { label: "About Us", href: "/about" },
+      { label: "Insights", href: "/insights" },
+      { label: "Get in Touch", href: "/contact" },
     ],
   },
   {
@@ -70,10 +69,17 @@ export default function Footer() {
 
   return (
     <>
-      <footer className="relative pt-8 pb-2" data-testid="section-footer">
+      <footer className="relative pt-8 pb-2 overflow-hidden" data-testid="section-footer">
         {/* Top glow rule */}
         <div className="absolute top-0 left-0 right-0 h-px glow-line" />
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        {/* Decorative oversized wordmark */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute left-1/2 -bottom-[2vw] -translate-x-1/2 font-display font-[900] uppercase leading-none text-[22vw] whitespace-nowrap text-white/[0.025] z-0"
+        >
+          DevIt
+        </span>
+        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-2">
             <div className="col-span-2 md:col-span-1 flex flex-col items-center justify-center gap-9">
               <div className="flex flex-col items-center text-center gap-[0.5px]">
@@ -82,7 +88,7 @@ export default function Footer() {
                   alt="DevIt Logo"
                   className="h-24 lg:h-32 w-auto object-contain"
                 />
-                <p className="text-sm italic text-[#ECECEC] whitespace-nowrap">
+                <p className="font-serif italic text-base text-[#fcbd1c]/90 whitespace-nowrap">
                   Limitless Hustle, Measured Mastery.
                 </p>
                 <p className="text-sm text-muted-foreground leading-relaxed mt-3 max-w-xs">
@@ -117,9 +123,9 @@ export default function Footer() {
                 key={group.title}
                 className="flex flex-col items-center text-center md:items-start md:text-left"
               >
-                <h4 className="font-display font-semibold text-lg text-foreground mb-3">
+                <h3 className="font-display font-semibold text-lg text-foreground mb-3">
                   {group.title}
-                </h4>
+                </h3>
                 <ul className="flex flex-col justify-start gap-3 flex-1 pb-1">
                   {group.links.map((link) => (
                     <li key={link.label}>

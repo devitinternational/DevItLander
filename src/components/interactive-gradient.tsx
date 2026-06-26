@@ -1,13 +1,7 @@
 "use client";
-import { useRef, useEffect, useCallback } from "react";
-import {
-  m as motion,
-  useMotionValue,
-  useTransform,
-  useSpring,
-  useMotionTemplate,
-  animate,
-} from "framer-motion";
+
+import { useRef, useCallback } from "react";
+import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 
 interface InteractiveGradientProps {
   color1?: string;
@@ -32,76 +26,75 @@ export default function InteractiveGradient({
   brightness = 1,
   className = "",
 }: InteractiveGradientProps) {
-  const pointerX = useMotionValue(50);
-  const pointerY = useMotionValue(50);
+  const el = useRef<HTMLDivElement>(null);
+  // Animated state driven by GSAP; px/py = raw pointer %, phase = orbit angle.
+  const state = useRef({ px: 50, py: 50, phase: 0 });
+  const pointerTween = useRef<gsap.core.Tween | null>(null);
 
-  const pX = useSpring(pointerX, { stiffness: 200, damping: 28, mass: 0.8 });
-  const pY = useSpring(pointerY, { stiffness: 200, damping: 28, mass: 0.8 });
+  const render = useCallback(() => {
+    const node = el.current;
+    if (!node) return;
+    const { px, py, phase } = state.current;
+    const x1 = 50 + (px - 50) * followStrength;
+    const y1 = 50 + (py - 50) * followStrength;
+    const x2 = 50 + Math.cos(phase) * orbitRadius;
+    const y2 = 50 + Math.sin(phase) * orbitRadius;
+    const x3 = 50 + Math.cos(phase + (2 * Math.PI) / 3) * orbitRadius;
+    const y3 = 50 + Math.sin(phase + (2 * Math.PI) / 3) * orbitRadius;
+    node.style.background = `radial-gradient(circle at ${x1}% ${y1}%, ${color1} 0%, transparent 60%), radial-gradient(circle at ${x2}% ${y2}%, ${color2} 0%, transparent 60%), radial-gradient(circle at ${x3}% ${y3}%, ${color3} 0%, transparent 60%)`;
+  }, [color1, color2, color3, orbitRadius, followStrength]);
 
-  const x1 = useTransform(pX, (v) => 50 + (v - 50) * followStrength);
-  const y1 = useTransform(pY, (v) => 50 + (v - 50) * followStrength);
-
-  const phase = useMotionValue(0);
-
-  useEffect(() => {
-    const controls = animate(phase, Math.PI * 2, {
-      duration: Math.max(0.1, loopDuration),
-      ease: "linear",
-      repeat: Infinity,
-    });
-    return () => controls.stop();
-  }, [loopDuration, phase]);
-
-  const x2 = useTransform(phase, (t) => 50 + Math.cos(t) * orbitRadius);
-  const y2 = useTransform(phase, (t) => 50 + Math.sin(t) * orbitRadius);
-  const x3 = useTransform(
-    phase,
-    (t) => 50 + Math.cos(t + (2 * Math.PI) / 3) * orbitRadius
+  useGSAP(
+    () => {
+      render();
+      if (prefersReducedMotion()) return;
+      // Continuous orbit loop.
+      gsap.to(state.current, {
+        phase: Math.PI * 2,
+        duration: Math.max(0.1, loopDuration),
+        ease: "none",
+        repeat: -1,
+        onUpdate: render,
+      });
+    },
+    { scope: el, dependencies: [loopDuration] }
   );
-  const y3 = useTransform(
-    phase,
-    (t) => 50 + Math.sin(t + (2 * Math.PI) / 3) * orbitRadius
-  );
-
-  const background = useMotionTemplate`
-    radial-gradient(circle at ${x1}% ${y1}%, ${color1} 0%, transparent 60%),
-    radial-gradient(circle at ${x2}% ${y2}%, ${color2} 0%, transparent 60%),
-    radial-gradient(circle at ${x3}% ${y3}%, ${color3} 0%, transparent 60%)
-  `;
-
-  const rectRef = useRef<DOMRect | null>(null);
-
-  const triggerReturn = useCallback(() => {
-    animate(pointerX, 50, { duration: 0.35, ease: "easeOut" });
-    animate(pointerY, 50, { duration: 0.35, ease: "easeOut" });
-  }, [pointerX, pointerY]);
 
   const onPointerMove = useCallback(
     (e: React.PointerEvent) => {
       const rect = e.currentTarget.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 100;
-      const y = ((e.clientY - rect.top) / rect.height) * 100;
-      pointerX.set(Math.max(0, Math.min(100, x)));
-      pointerY.set(Math.max(0, Math.min(100, y)));
+      const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+      const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+      pointerTween.current?.kill();
+      pointerTween.current = gsap.to(state.current, {
+        px: x,
+        py: y,
+        duration: 0.5,
+        ease: "power2.out",
+        onUpdate: render,
+      });
     },
-    [pointerX, pointerY]
+    [render]
   );
 
   const onPointerLeave = useCallback(() => {
-    triggerReturn();
-  }, [triggerReturn]);
+    pointerTween.current?.kill();
+    pointerTween.current = gsap.to(state.current, {
+      px: 50,
+      py: 50,
+      duration: 0.35,
+      ease: "power2.out",
+      onUpdate: render,
+    });
+  }, [render]);
 
   return (
-    <motion.div
+    <div
+      ref={el}
       className={`absolute inset-0 pointer-events-auto cursor-auto ${className}`}
-      style={{
-        background,
-        filter: `blur(${blur}px) brightness(${brightness})`,
-        willChange: "background",
-      }}
+      style={{ filter: `blur(${blur}px) brightness(${brightness})`, willChange: "background" }}
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
     />
   );
 }
-

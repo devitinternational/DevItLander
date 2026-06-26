@@ -1,6 +1,6 @@
 "use client";
-import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { X, Calendar, Clock, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -173,11 +173,7 @@ function BookingForm({ onClose }: { onClose: () => void }) {
         className="w-full bg-[#fcbd1c] text-black font-semibold border-0 h-11 mt-1"
       >
         {sending ? (
-          <motion.div
-            animate={{ rotate: 360 }}
-            transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-            className="w-4 h-4 border-2 border-black/30 border-t-black rounded-full"
-          />
+          <span className="w-4 h-4 border-2 border-black/30 border-t-black rounded-full animate-spin" />
         ) : (
           "Request My Free Call →"
         )}
@@ -187,14 +183,23 @@ function BookingForm({ onClose }: { onClose: () => void }) {
 }
 
 export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
-  // Lock body scroll when open
+  // Keep mounted through the exit animation.
+  const [mounted, setMounted] = useState(isOpen);
+  const backdrop = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
-    if (isOpen) document.body.style.overflow = "hidden";
+    if (isOpen) setMounted(true);
+  }, [isOpen]);
+
+  // Lock body scroll while mounted
+  useEffect(() => {
+    if (mounted) document.body.style.overflow = "hidden";
     else document.body.style.overflow = "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [isOpen]);
+  }, [mounted]);
 
   // Close on Escape
   useEffect(() => {
@@ -205,30 +210,54 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
     return () => window.removeEventListener("keydown", handler);
   }, [onClose]);
 
-  return (
-    <AnimatePresence>
-      {isOpen && (
-        <>
-          {/* Backdrop */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm"
-            onClick={onClose}
-          />
+  // Enter / exit animations driven by isOpen.
+  useGSAP(
+    () => {
+      if (!mounted || !backdrop.current || !panel.current) return;
+      if (prefersReducedMotion()) {
+        if (!isOpen) setMounted(false);
+        return;
+      }
+      if (isOpen) {
+        gsap.to(backdrop.current, { autoAlpha: 1, duration: 0.2 });
+        gsap.fromTo(
+          panel.current,
+          { autoAlpha: 0, scale: 0.95, y: 16 },
+          { autoAlpha: 1, scale: 1, y: 0, duration: 0.25, ease: "power3.out" }
+        );
+      } else {
+        gsap.to(backdrop.current, { autoAlpha: 0, duration: 0.2 });
+        gsap.to(panel.current, {
+          autoAlpha: 0,
+          scale: 0.95,
+          y: 16,
+          duration: 0.2,
+          ease: "power2.in",
+          onComplete: () => setMounted(false),
+        });
+      }
+    },
+    { dependencies: [isOpen, mounted] }
+  );
 
-          {/* Modal */}
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 16 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 16 }}
-              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-full max-w-lg bg-card border border-border/50 rounded-2xl shadow-2xl overflow-hidden"
-              onClick={(e) => e.stopPropagation()}
-            >
+  if (!mounted) return null;
+
+  return (
+    <>
+      {/* Backdrop */}
+      <div
+        ref={backdrop}
+        className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm opacity-0"
+        onClick={onClose}
+      />
+
+      {/* Modal */}
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
+        <div
+          ref={panel}
+          className="relative w-full max-w-lg bg-card border border-border/50 rounded-2xl shadow-2xl overflow-hidden opacity-0 pointer-events-auto"
+          onClick={(e) => e.stopPropagation()}
+        >
               {/* Subtle gold glow top */}
               <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-gradient-to-r from-transparent via-[#fcbd1c]/60 to-transparent" />
               <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-16 bg-[#fcbd1c] opacity-[0.04] blur-2xl rounded-full" />
@@ -278,10 +307,8 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
                   <BookingForm onClose={onClose} />
                 )}
               </div>
-            </motion.div>
-          </div>
-        </>
-      )}
-    </AnimatePresence>
+        </div>
+      </div>
+    </>
   );
 }

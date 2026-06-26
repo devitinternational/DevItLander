@@ -1,96 +1,114 @@
 "use client";
-import { useState, useEffect } from "react";
-import { m as motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
+import { useState, useRef, useEffect } from "react";
 import { Menu, X } from "lucide-react";
+import Link from "next/link";
+import Image from "next/image";
+import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { Button } from "@/components/ui/button";
 import AnimatedSVGUnderline from "@/components/animated-svg-underline";
-import Image from "next/image";
 import logo from "@/assets/images/DevItLHMMSquareTransparentYellow.png";
+import { NAV_LINKS } from "@/lib/site";
+import { useBookingModalStore } from "@/hooks/use-booking-modal";
 
-const navLinks = [
-  { label: "Services", href: "#services" },
-  { label: "Work", href: "#work" },
-  { label: "Process", href: "#process" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Contact", href: "#contact" },
-];
+const navLinks = NAV_LINKS;
 
-interface NavbarProps {
-  onBookDemoClick?: () => void;
-}
-
-export default function Navbar({ onBookDemoClick }: NavbarProps) {
+export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const { scrollY } = useScroll();
+  const nav = useRef<HTMLElement>(null);
+  const mobileMenu = useRef<HTMLDivElement>(null);
+  const openBooking = useBookingModalStore((s) => s.openModal);
 
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    const previous = scrollY.getPrevious() ?? 0;
-    
-    setScrolled(latest > 20);
-    
-    if (latest > previous && latest > 150) {
-      setHidden(true);
-    } else {
-      setHidden(false);
-    }
-  });
+  // Scroll state via native scroll (ScrollSmoother keeps window.scrollY in sync).
+  useEffect(() => {
+    let prev = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 20);
+      setHidden(y > prev && y > 150);
+      prev = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-  const scrollTo = (href: string) => {
+  // Intro stagger for the nav items only — the bar's slide in/out is handled by
+  // a Tailwind class toggle below (keeps GSAP off the bar's transform so the
+  // hide-on-scroll and intro never fight over the same property).
+  useGSAP(
+    () => {
+      if (prefersReducedMotion()) return;
+      gsap.from("[data-nav-item]", {
+        opacity: 0,
+        y: -10,
+        duration: 0.4,
+        stagger: 0.05,
+        delay: 0.1,
+      });
+    },
+    { scope: nav }
+  );
+
+  // Mobile menu enter animation.
+  useGSAP(
+    () => {
+      if (!mobileMenu.current || !mobileOpen) return;
+      if (prefersReducedMotion()) return;
+      gsap.fromTo(
+        mobileMenu.current,
+        { opacity: 0, y: -20 },
+        { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }
+      );
+      gsap.from(mobileMenu.current.querySelectorAll("[data-mobile-item]"), {
+        opacity: 0,
+        x: -20,
+        duration: 0.3,
+        stagger: 0.05,
+        delay: 0.05,
+      });
+    },
+    { dependencies: [mobileOpen], scope: mobileMenu }
+  );
+
+  const onBookDemoClick = () => {
     setMobileOpen(false);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    openBooking();
   };
 
   return (
     <>
-      <motion.nav
-        variants={{
-          visible: { y: 0 },
-          hidden: { y: "-100%" },
-        }}
-        initial="hidden"
-        animate={hidden ? "hidden" : "visible"}
-        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-500 ${scrolled
-          ? "bg-background/80 backdrop-blur-xl border-b border-border/50"
-          : "bg-transparent"
-          }`}
+      <nav
+        ref={nav}
+        className={`fixed top-0 left-0 right-0 z-50 transition-[transform,background-color,border-color] duration-300 ease-out ${
+          hidden ? "-translate-y-full" : "translate-y-0"
+        } ${
+          scrolled
+            ? "bg-background/80 backdrop-blur-xl border-b border-border/50"
+            : "bg-transparent"
+        }`}
         data-testid="navbar"
       >
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="flex items-center h-20 lg:h-24">
             <div className="flex-1 flex justify-start">
-              <motion.a
-                href="#"
-                onClick={(e) => {
-                  e.preventDefault();
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                }}
-                className="flex items-center gap-2"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
+              <Link
+                href="/"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center gap-2 transition-transform hover:scale-[1.02] active:scale-[0.98]"
                 data-testid="link-logo"
+                data-nav-item
+                aria-label="DevIt home"
               >
-                <Image
-                  src={logo}
-                  alt="DevIt Logo"
-                  className="h-28 lg:h-40 w-auto object-contain"
-                />
-              </motion.a>
+                <Image src={logo} alt="DevIt Logo" className="h-28 lg:h-40 w-auto object-contain" />
+              </Link>
             </div>
 
             <div className="hidden lg:flex shrink-0 justify-center items-baseline gap-1">
-              {navLinks.map((link, i) => (
-                <motion.div
-                  key={link.label}
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 + i * 0.05, duration: 0.4 }}
-                >
+              {navLinks.map((link) => (
+                <div key={link.label} data-nav-item>
                   <AnimatedSVGUnderline
-                    onClick={() => scrollTo(link.href)}
+                    href={link.href}
                     underlineColor="#fcbd1c"
                     strokeWidth={2.5}
                     gap={0}
@@ -100,40 +118,32 @@ export default function Navbar({ onBookDemoClick }: NavbarProps) {
                   >
                     {link.label}
                   </AnimatedSVGUnderline>
-                </motion.div>
+                </div>
               ))}
             </div>
 
             <div className="flex-1 flex justify-end items-center gap-3">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.3, duration: 0.4 }}
-                className="hidden lg:block"
-              >
+              <div className="hidden lg:block" data-nav-item>
                 <Button
                   onClick={onBookDemoClick}
+                  data-magnetic
                   className="bg-transparent border border-[#fcbd1c] text-[#fcbd1c] font-semibold text-base px-6 py-2 hover:bg-[#fcbd1c] hover:text-black transition-colors"
                   data-testid="button-book-demo"
                 >
-                  Let's Talk
+                  Let&apos;s Talk
                 </Button>
-              </motion.div>
+              </div>
 
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.4, duration: 0.4 }}
-                className="hidden lg:block"
-              >
+              <div className="hidden lg:block" data-nav-item>
                 <Button
-                  onClick={() => scrollTo("#contact")}
+                  asChild
+                  data-magnetic
                   className="bg-[#fcbd1c] border-0 text-black font-semibold text-base px-6 py-2"
                   data-testid="button-get-started"
                 >
-                  Get Started
+                  <Link href="/contact">Get Started</Link>
                 </Button>
-              </motion.div>
+              </div>
 
               <Button
                 size="icon"
@@ -147,59 +157,48 @@ export default function Navbar({ onBookDemoClick }: NavbarProps) {
             </div>
           </div>
         </div>
-      </motion.nav>
+      </nav>
 
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-background/95 backdrop-blur-xl pt-20 px-6"
-            data-testid="mobile-menu"
-          >
-            <div className="flex flex-col gap-2">
-              {navLinks.map((link, i) => (
-                <motion.button
-                  key={link.label}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.05 }}
-                  onClick={() => scrollTo(link.href)}
-                  className="text-left text-2xl font-display font-medium py-3 text-foreground border-b border-border/30"
-                  data-testid={`link-mobile-${link.label.toLowerCase()}`}
-                >
-                  {link.label}
-                </motion.button>
-              ))}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.2 }}
-                className="pt-4 space-y-3"
+      {mobileOpen && (
+        <div
+          ref={mobileMenu}
+          className="fixed inset-0 z-40 bg-background/95 backdrop-blur-xl pt-20 px-6"
+          data-testid="mobile-menu"
+        >
+          <div className="flex flex-col gap-2">
+            {navLinks.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                data-mobile-item
+                className="text-left text-2xl font-display font-medium py-3 text-foreground border-b border-border/30"
+                data-testid={`link-mobile-${link.label.toLowerCase()}`}
               >
-                <Button
-                  onClick={onBookDemoClick}
-                  className="w-full bg-transparent border border-[#fcbd1c] text-[#fcbd1c] font-semibold hover:bg-[#fcbd1c] hover:text-black transition-colors"
-                  data-testid="button-mobile-book-demo"
-                >
-                  Let's Talk
-                </Button>
-                <Button
-                  onClick={() => scrollTo("#contact")}
-                  className="w-full bg-[#fcbd1c] text-black font-semibold"
-                  data-testid="button-mobile-get-started"
-                >
+                {link.label}
+              </Link>
+            ))}
+            <div className="pt-4 space-y-3" data-mobile-item>
+              <Button
+                onClick={onBookDemoClick}
+                className="w-full bg-transparent border border-[#fcbd1c] text-[#fcbd1c] font-semibold hover:bg-[#fcbd1c] hover:text-black transition-colors"
+                data-testid="button-mobile-book-demo"
+              >
+                Let&apos;s Talk
+              </Button>
+              <Button
+                asChild
+                className="w-full bg-[#fcbd1c] text-black font-semibold"
+                data-testid="button-mobile-get-started"
+              >
+                <Link href="/contact" onClick={() => setMobileOpen(false)}>
                   Get Started
-                </Button>
-              </motion.div>
+                </Link>
+              </Button>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+        </div>
+      )}
     </>
   );
 }
-  
-

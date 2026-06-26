@@ -2,19 +2,69 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Nexa (Fontfabric) — headline display face. Heavy covers bold weights,
-   ExtraLight the thin range. Self-hosted from /public/fonts. */
+/* Editorial-contrast type system — all genuinely free / commercially licensed,
+   self-hosted from /public/fonts. Four voices:
+     · Nohemi     — heavy geometric DISPLAY (headlines, hero, section titles)
+     · Fraunces   — variable SERIF accent (pull-quotes, eyebrows, italics)
+     · Geist      — variable BODY sans (paragraphs, UI)
+     · Geist Mono — variable MONO (labels, stats, counters, tags)
+   Nohemi is free for personal + commercial use (© Rajesh Rajput); Geist and
+   Fraunces are SIL OFL. No trial fonts, no watermark glyphs — digits/symbols
+   render natively, so the old Space-Grotesk unicode-range hack is gone. */
+
+/* ── Nohemi (display / headings) — TTF, universally supported ── */
 @font-face {
-  font-family: "Nexa";
-  src: url("/fonts/Nexa-Heavy.ttf") format("truetype");
-  font-weight: 600 900;
+  font-family: "Nohemi";
+  src: url("/fonts/Nohemi-Medium.ttf") format("truetype");
+  font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Nexa";
-  src: url("/fonts/Nexa-ExtraLight.ttf") format("truetype");
-  font-weight: 100 400;
+  font-family: "Nohemi";
+  src: url("/fonts/Nohemi-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nohemi";
+  src: url("/fonts/Nohemi-Black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Fraunces (serif accent) — variable, optical, OFL ───────── */
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/Fraunces-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/Fraunces-Italic-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ── Geist (body) — variable, OFL ──────────────────────────── */
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Geist Mono (labels / numbers) — variable, OFL ─────────── */
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
@@ -60,10 +110,10 @@
   --chart-3: 0 0% 70%;
   --chart-4: 55 80% 40%;
   --chart-5: 45 90% 40%;
-  --font-sans: 'Inter Variable', system-ui, sans-serif;
-  --font-serif: 'Inter Variable', system-ui, sans-serif;
-  --font-display: 'Nexa', 'Space Grotesk Variable', system-ui, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  --font-sans: 'Geist', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-display: 'Nohemi', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --radius: .5rem;
   --shadow-2xs: 0px 2px 0px 0px hsl(0 0% 0% / 0.00);
   --shadow-xs: 0px 2px 0px 0px hsl(0 0% 0% / 0.00);
@@ -150,6 +200,17 @@
   ::selection {
     background: hsl(60 100% 50% / 0.3);
     color: black;
+  }
+}
+
+@layer utilities {
+  /* Nohemi (display) is a tight geometric face — negative letter-spacing
+     collides the glyphs. Neutralise any tracking-tight/tighter applied to
+     display headings site-wide (higher specificity wins over the single
+     utility class, so no per-file edits needed). */
+  .font-display.tracking-tight,
+  .font-display.tracking-tighter {
+    letter-spacing: 0.01em;
   }
 }
 

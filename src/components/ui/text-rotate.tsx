@@ -1,22 +1,10 @@
 "use client";
-import {
-  AnimatePresence,
-  motion,
-  type TargetAndTransition,
-  type Transition,
-} from "framer-motion";
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 
 /**
- * Rotating headline word. The active word is split into characters that spring
- * in with a stagger and exit upward; words auto-advance on an interval.
- * Adapted from danielpetho's open-source TextRotate (MIT). framer-motion only.
+ * Rotating headline word. The active word is split into characters that stagger
+ * in from below and exit upward; words auto-advance on an interval. GSAP-driven.
  *
  * Accessibility: animated nodes are aria-hidden; render the real phrase in an
  * sr-only element at the call site. Honors prefers-reduced-motion (static word).
@@ -28,85 +16,84 @@ interface TextRotateProps {
   rotationInterval?: number;
   staggerDuration?: number;
   staggerFrom?: StaggerFrom;
-  transition?: Transition;
-  initial?: TargetAndTransition;
-  animate?: TargetAndTransition;
-  exit?: TargetAndTransition;
-  /** wrapper around the whole rotating word */
   mainClassName?: string;
-  /** wrapper around each character (the overflow-hidden mask) */
   splitLevelClassName?: string;
 }
 
-// ponytail: cast to any — framer-motion's animation prop union blows up into
-// TS2590 ("union too complex to represent") when these props are typed precisely.
-const MotionSpan = motion.span as any;
+const FROM_MAP: Record<StaggerFrom, "start" | "end" | "center"> = {
+  first: "start",
+  last: "end",
+  center: "center",
+};
 
 export default function TextRotate({
   texts,
   rotationInterval = 2200,
   staggerDuration = 0.025,
   staggerFrom = "last",
-  transition = { type: "spring", damping: 30, stiffness: 400 },
-  initial = { y: "100%" },
-  animate = { y: 0 },
-  exit = { y: "-120%" },
   mainClassName = "",
   splitLevelClassName = "",
 }: TextRotateProps) {
   const [index, setIndex] = useState(0);
-  const reducedRef = useRef(false);
+  const container = useRef<HTMLSpanElement>(null);
 
   const chars = useMemo(() => Array.from(texts[index] ?? ""), [texts, index]);
+  const from = FROM_MAP[staggerFrom];
 
-  const getDelay = useCallback(
-    (i: number) => {
-      const total = chars.length;
-      if (staggerFrom === "first") return i * staggerDuration;
-      if (staggerFrom === "last") return (total - 1 - i) * staggerDuration;
-      const mid = Math.floor(total / 2);
-      return Math.abs(mid - i) * staggerDuration;
+  // Animate the current word's characters in whenever the index changes.
+  useGSAP(
+    () => {
+      if (!container.current) return;
+      const spans = container.current.querySelectorAll(".tr-char");
+      if (prefersReducedMotion()) {
+        gsap.set(spans, { yPercent: 0 });
+        return;
+      }
+      gsap.fromTo(
+        spans,
+        { yPercent: 100 },
+        {
+          yPercent: 0,
+          duration: 0.6,
+          ease: "back.out(1.4)",
+          stagger: { each: staggerDuration, from },
+        }
+      );
     },
-    [chars.length, staggerFrom, staggerDuration]
+    { dependencies: [index], scope: container }
   );
 
+  // Auto-advance: animate out, then swap to the next word.
   useEffect(() => {
-    reducedRef.current = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (reducedRef.current || texts.length <= 1) return;
-    const id = setInterval(
-      () => setIndex((p) => (p + 1) % texts.length),
-      rotationInterval
-    );
+    if (prefersReducedMotion() || texts.length <= 1) return;
+    const id = setInterval(() => {
+      const spans = container.current?.querySelectorAll(".tr-char");
+      if (!spans || spans.length === 0) {
+        setIndex((p) => (p + 1) % texts.length);
+        return;
+      }
+      gsap.to(spans, {
+        yPercent: -120,
+        duration: 0.4,
+        ease: "power2.in",
+        stagger: { each: staggerDuration, from },
+        onComplete: () => setIndex((p) => (p + 1) % texts.length),
+      });
+    }, rotationInterval);
     return () => clearInterval(id);
-  }, [texts.length, rotationInterval]);
+  }, [texts.length, rotationInterval, staggerDuration, from]);
 
   return (
     <span
+      ref={container}
       className={`relative inline-flex whitespace-nowrap ${mainClassName}`}
       aria-hidden="true"
     >
-      <AnimatePresence mode="wait" initial={false}>
-        <MotionSpan key={index} className="inline-flex" layout>
-          {chars.map((char, i) => (
-            <span
-              key={i}
-              className={`inline-flex overflow-hidden ${splitLevelClassName}`}
-            >
-              <MotionSpan
-                className="inline-block"
-                initial={initial}
-                animate={animate}
-                exit={exit}
-                transition={{ ...transition, delay: getDelay(i) }}
-              >
-                {char === " " ? " " : char}
-              </MotionSpan>
-            </span>
-          ))}
-        </MotionSpan>
-      </AnimatePresence>
+      {chars.map((char, i) => (
+        <span key={i} className={`inline-flex overflow-hidden ${splitLevelClassName}`}>
+          <span className="tr-char inline-block">{char === " " ? " " : char}</span>
+        </span>
+      ))}
     </span>
   );
 }

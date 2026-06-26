@@ -1,19 +1,15 @@
 "use client";
 
 import * as React from "react";
-import {
-  motion,
-  type Transition,
-  type HTMLMotionProps,
-} from "framer-motion";
-
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 
-type StarLayerProps = HTMLMotionProps<"div"> & {
+type StarLayerProps = React.ComponentProps<"div"> & {
   count: number;
   size: number;
-  transition: Transition;
+  /** seconds for one full 2000px loop */
+  duration: number;
   starColor: string;
 };
 
@@ -27,50 +23,59 @@ const generateStars = (count: number, starColor: string) => {
   return shadows.join(", ");
 };
 
-const StarLayer = React.memo(({
-  count = 1000,
-  size = 1,
-  transition = { repeat: Infinity, duration: 50, ease: "linear" },
-  starColor = "#fff",
-  className,
-  ...props
-}: StarLayerProps) => {
-  const [boxShadow, setBoxShadow] = React.useState<string>("");
+const StarLayer = React.memo(
+  ({
+    count = 1000,
+    size = 1,
+    duration = 50,
+    starColor = "#fff",
+    className,
+    ...props
+  }: StarLayerProps) => {
+    const [boxShadow, setBoxShadow] = React.useState<string>("");
+    const layer = React.useRef<HTMLDivElement>(null);
 
-  React.useEffect(() => {
-    setBoxShadow(generateStars(count, starColor));
-  }, [count, starColor]);
+    React.useEffect(() => {
+      setBoxShadow(generateStars(count, starColor));
+    }, [count, starColor]);
 
-  // If boxShadow is empty, we don't render to avoid hydration mismatch
-  if (!boxShadow) return null;
+    useGSAP(
+      () => {
+        if (!layer.current || prefersReducedMotion()) return;
+        gsap.fromTo(
+          layer.current,
+          { y: 0 },
+          { y: -2000, duration, ease: "none", repeat: -1 }
+        );
+      },
+      { scope: layer, dependencies: [boxShadow] }
+    );
 
-  return (
-    <motion.div
-      data-slot="star-layer"
-      animate={{ y: [0, -2000] }}
-      transition={transition}
-      className={cn("absolute top-0 left-0 w-full h-[2000px] will-change-transform", className)}
-      {...props}
-    >
+    // Avoid hydration mismatch — render nothing until stars are generated.
+    if (!boxShadow) return null;
+
+    return (
       <div
-        className="absolute bg-transparent rounded-full"
-        style={{
-          width: `${size}px`,
-          height: `${size}px`,
-          boxShadow: boxShadow,
-        }}
-      />
-      <div
-        className="absolute bg-transparent rounded-full top-[2000px]"
-        style={{
-          width: `${size}px`,
-          height: `${size}px`,
-          boxShadow: boxShadow,
-        }}
-      />
-    </motion.div>
-  );
-});
+        ref={layer}
+        data-slot="star-layer"
+        className={cn(
+          "absolute top-0 left-0 w-full h-[2000px] will-change-transform",
+          className
+        )}
+        {...props}
+      >
+        <div
+          className="absolute bg-transparent rounded-full"
+          style={{ width: `${size}px`, height: `${size}px`, boxShadow }}
+        />
+        <div
+          className="absolute bg-transparent rounded-full top-[2000px]"
+          style={{ width: `${size}px`, height: `${size}px`, boxShadow }}
+        />
+      </div>
+    );
+  }
+);
 
 StarLayer.displayName = "StarLayer";
 
@@ -91,43 +96,25 @@ export function StarsBackground({
   return (
     <div
       data-slot="stars-background"
-      className={cn(
-        "relative size-full overflow-hidden",
-        className,
-      )}
+      className={cn("relative size-full overflow-hidden", className)}
       {...props}
     >
       <div className="absolute inset-0 pointer-events-none">
-        <StarLayer
-          count={isMobile ? 500 : 800}
-          size={1}
-          transition={{ repeat: Infinity, duration: speed, ease: "linear" }}
-          starColor={starColor}
-        />
+        <StarLayer count={isMobile ? 500 : 800} size={1} duration={speed} starColor={starColor} />
         <StarLayer
           count={isMobile ? 200 : 300}
           size={1.5}
-          transition={{
-            repeat: Infinity,
-            duration: speed * 1.5,
-            ease: "linear",
-          }}
+          duration={speed * 1.5}
           starColor={starColor}
         />
         <StarLayer
           count={isMobile ? 100 : 150}
           size={2}
-          transition={{
-            repeat: Infinity,
-            duration: speed * 2,
-            ease: "linear",
-          }}
+          duration={speed * 2}
           starColor={starColor}
         />
       </div>
-      <div className="relative z-10">
-        {children}
-      </div>
+      <div className="relative z-10">{children}</div>
     </div>
   );
 }

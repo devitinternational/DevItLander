@@ -1,0 +1,391 @@
+/**
+ * Central content + config for the DevIt site.
+ *
+ * Single source of truth so every page, the navigation, the sitemap, and the
+ * JSON-LD schema all read from the same data. Pure data only (no JSX, no images)
+ * so this module is safe to import from Server Components that generate metadata.
+ */
+
+export const SITE = {
+  name: "DevIt",
+  legalName: "DevIt International",
+  url: "https://www.devitinternational.com",
+  tagline: "Limitless Hustle, Measured Mastery.",
+  description:
+    "DevIt is a premium software development studio offering branding, web development, mobile apps, and SEO. We turn ideas into products people actually use.",
+  email: "tech@devitinternational.com",
+  country: "MY",
+  locality: "Malaysia",
+  brandColor: "#fcbd1c",
+  social: {
+    instagram: "https://instagram.com/devitintl",
+    x: "https://x.com/devitintl",
+    linkedin: "https://www.linkedin.com/company/devitintl/",
+  },
+} as const;
+
+/** Primary navigation — real routes now, not hash anchors. */
+export const NAV_LINKS: { label: string; href: string }[] = [
+  { label: "Services", href: "/services" },
+  { label: "Work", href: "/work" },
+  { label: "About", href: "/about" },
+  { label: "Insights", href: "/insights" },
+  { label: "Contact", href: "/contact" },
+];
+
+export type Service = {
+  slug: string;
+  number: string;
+  title: string;
+  /** Short card description used on the home + services hub. */
+  excerpt: string;
+  /** One-line value prop for hero/meta. */
+  tagline: string;
+  /** Longer intro for the service detail page. */
+  intro: string;
+  /** Two-paragraph overview rendered on the detail page. */
+  overview: string[];
+  /** What the engagement includes. */
+  capabilities: string[];
+  /** Outcome-focused bullets. */
+  outcomes: string[];
+  /** Common tech / deliverables. */
+  deliverables: string[];
+  /** Service-specific FAQs (AEO). */
+  faqs: { question: string; answer: string }[];
+  /** image key resolved in the client layer */
+  image: string;
+};
+
+export const SERVICES: Service[] = [
+  {
+    slug: "branding",
+    number: "01",
+    title: "Branding & Marketing",
+    excerpt:
+      "Brands that stick and identities that speak. We craft visual systems, messaging, and marketing that make your company impossible to ignore.",
+    tagline: "Identities that speak before you do.",
+    intro:
+      "A brand is the promise people remember. We build visual systems, voice, and go-to-market assets that make ambitious companies impossible to ignore — and easy to trust.",
+    overview: [
+      "Branding is more than a logo. It's the entire impression your company leaves — the colours, the words, the feeling someone gets in the first three seconds. We start by understanding what makes you different, then translate that into a coherent identity that works everywhere your audience meets you, from your website to a single social post.",
+      "Every brand we build is documented and reusable, so your team can keep shipping on-brand long after we hand it over. You get clear guidelines, a flexible visual system, and messaging that turns first impressions into lasting trust — not a one-off design that falls apart the moment you grow.",
+    ],
+    capabilities: [
+      "Brand strategy & positioning",
+      "Logo & visual identity systems",
+      "Messaging & tone of voice",
+      "Marketing collateral & social kits",
+      "Pitch decks & launch campaigns",
+    ],
+    outcomes: [
+      "A coherent identity that scales across every touchpoint",
+      "Messaging that converts attention into trust",
+      "Assets your team can actually reuse",
+    ],
+    deliverables: ["Brand guidelines", "Logo suite", "Design system", "Social templates"],
+    faqs: [
+      {
+        question: "How long does a brand identity project take?",
+        answer:
+          "A focused brand identity usually takes 2–4 weeks, depending on scope. You get a clear timeline upfront and sign off at every stage.",
+      },
+      {
+        question: "Do I own the final brand assets?",
+        answer:
+          "Yes. Once the project is delivered and paid, every file — source artwork included — is fully yours with no licensing fees.",
+      },
+    ],
+    image: "branding",
+  },
+  {
+    slug: "web-development",
+    number: "02",
+    title: "Web Development",
+    excerpt:
+      "Clean code and a seamless experience. We build fast, responsive websites and web apps engineered to scale as your business grows.",
+    tagline: "Fast, responsive, built to scale.",
+    intro:
+      "We design and engineer websites and web apps that load fast, rank well, and feel effortless — from marketing sites to complex, data-heavy platforms.",
+    overview: [
+      "A great website is fast, findable, and effortless to use. We build on modern foundations — React, Next.js, and TypeScript — so your site loads in milliseconds, ranks well in search, and scales cleanly as you add features. No bloated templates, no fragile plugins, no surprises six months down the line.",
+      "Whether you need a marketing site that converts or a full web application with dashboards, authentication, and integrations, we architect it to last. Performance and SEO are baked in from the first commit, not bolted on at the end, so the product you launch keeps performing as your traffic and team grow.",
+    ],
+    capabilities: [
+      "Marketing & landing sites",
+      "Web applications & dashboards",
+      "Headless CMS & content platforms",
+      "API design & integrations",
+      "Performance & Core Web Vitals tuning",
+    ],
+    outcomes: [
+      "Sub-second loads and clean Lighthouse scores",
+      "A codebase that scales without rewrites",
+      "SEO-ready architecture from day one",
+    ],
+    deliverables: ["Next.js / React build", "Responsive UI", "CMS integration", "Analytics setup"],
+    faqs: [
+      {
+        question: "How long does it take to build a website?",
+        answer:
+          "A marketing website typically takes 1–3 weeks. A full web application takes longer and is scoped upfront with a detailed timeline before any work begins.",
+      },
+      {
+        question: "Which tech stack do you build on?",
+        answer:
+          "We build modern web apps on React and Next.js with TypeScript and TailwindCSS, deployed on fast, scalable infrastructure.",
+      },
+    ],
+    image: "web",
+  },
+  {
+    slug: "mobile-apps",
+    number: "03",
+    title: "Mobile Apps",
+    excerpt:
+      "Mobile-first and user-obsessed. We design and develop native and cross-platform apps that people genuinely love to open every day.",
+    tagline: "Apps people love to open.",
+    intro:
+      "We design and build native and cross-platform mobile apps that feel fast, look sharp, and earn a place on the home screen.",
+    overview: [
+      "Mobile is where your users already are, and the bar is high — a slow, clunky app gets deleted within a day. We design for the small screen first and build with the right tools for the job, whether that's fully native for platform-specific power or Flutter and React Native when a shared codebase saves you time and money.",
+      "We handle the whole journey: product and UX design, a solid backend with real-time sync and push notifications, and submission to the App Store and Play Store. The result isn't a prototype that demos well — it's a launch-ready product that feels native, performs reliably, and earns a permanent spot on the home screen.",
+    ],
+    capabilities: [
+      "iOS & Android apps",
+      "Cross-platform (Flutter / React Native)",
+      "Product & UX design",
+      "Backend & real-time sync",
+      "App Store & Play Store launch",
+    ],
+    outcomes: [
+      "Smooth, native-feeling experiences",
+      "One codebase across platforms where it fits",
+      "A launch-ready product, not just a prototype",
+    ],
+    deliverables: ["Mobile app build", "Backend API", "Push & auth", "Store submission"],
+    faqs: [
+      {
+        question: "How long does it take to build a mobile app?",
+        answer:
+          "A full mobile app typically takes 8–16 weeks depending on complexity. You get a detailed milestone plan and sign off at each stage.",
+      },
+      {
+        question: "Do you build native or cross-platform apps?",
+        answer:
+          "Both. We recommend the right approach for your product — native for platform-specific needs, or Flutter/React Native when a shared codebase makes sense.",
+      },
+    ],
+    image: "mobile",
+  },
+  {
+    slug: "seo-analytics",
+    number: "04",
+    title: "SEO & Analytics",
+    excerpt:
+      "Less guessing and more knowing. We improve your search rankings and turn analytics into clear decisions that drive measurable growth.",
+    tagline: "Less guessing, more knowing.",
+    intro:
+      "We make your product easy to find and easy to measure — improving search and AI-engine visibility while turning analytics into decisions you can act on.",
+    overview: [
+      "Search has changed. People still use Google, but they also ask ChatGPT, Perplexity, and AI Overviews — and those engines cite the sources that are clearest and best structured. We optimise for both: solid technical SEO and Core Web Vitals for traditional rankings, plus answer-engine optimisation (AEO) and structured data so AI tools quote you as the answer.",
+      "Visibility is only half the story. We set up analytics and conversion tracking so you can see what's actually working, then turn that data into clear decisions — what to double down on, what to cut, and where the next bit of growth is hiding. Less guessing, more knowing.",
+    ],
+    capabilities: [
+      "Technical SEO & Core Web Vitals",
+      "Answer-engine optimisation (AEO/GEO)",
+      "Structured data & schema",
+      "Content & keyword strategy",
+      "Analytics & conversion tracking",
+    ],
+    outcomes: [
+      "Higher rankings on Google and AI search",
+      "Clear, measurable growth signals",
+      "Decisions backed by data, not guesses",
+    ],
+    deliverables: ["SEO audit", "Schema markup", "Analytics dashboards", "Content plan"],
+    faqs: [
+      {
+        question: "What is answer-engine optimisation (AEO)?",
+        answer:
+          "AEO optimises your content to be cited by AI search engines like ChatGPT, Perplexity, and Google AI Overviews — using structured data, clear answers, and question-shaped content.",
+      },
+      {
+        question: "How soon will I see SEO results?",
+        answer:
+          "Technical fixes can lift rankings within weeks, while content-driven growth typically compounds over 3–6 months. We report on measurable signals throughout.",
+      },
+    ],
+    image: "seo",
+  },
+];
+
+export type Project = {
+  slug: string;
+  title: string;
+  category: string;
+  description: string;
+  /** Extended case-study narrative. */
+  challenge: string;
+  approach: string;
+  result: string;
+  tags: string[];
+  link?: string;
+  year: string;
+  image: string;
+  imageClassName?: string;
+};
+
+export const PROJECTS: Project[] = [
+  {
+    slug: "klinik-mediviron",
+    title: "Klinik Mediviron",
+    category: "Healthcare",
+    description:
+      "Your health, our priority. General practice clinic in Taman Semarak, Nilai. Part of the Mediviron network.",
+    challenge:
+      "A growing clinic needed a credible, fast website that patients could trust and find — without clinical jargon getting in the way of booking a visit.",
+    approach:
+      "We designed a warm, accessible site with clear service information, location details, and a calm visual identity aligned with the Mediviron network.",
+    result:
+      "A polished web presence that helps local patients find the clinic, understand its services, and reach out with confidence.",
+    tags: ["React", "Node.js", "TailwindCSS"],
+    link: "https://klinikmediviron.my/",
+    year: "2024",
+    image: "mediviron",
+    imageClassName: "object-contain object-center bg-[#072635]",
+  },
+  {
+    slug: "the-cradle",
+    title: "The Cradle",
+    category: "Montessori School Website",
+    description: "A school that deserved a website as warm as its classrooms.",
+    challenge:
+      "A Montessori school wanted an online home that felt as nurturing and considered as the experience they give children every day.",
+    approach:
+      "We built a soft, welcoming website with gentle motion, clear information for parents, and imagery that captures the school's character.",
+    result:
+      "A warm, professional site that reflects the school's values and reassures prospective parents from the first scroll.",
+    tags: ["React", "Node.js", "TailwindCSS"],
+    link: "https://thecradle.co.in/",
+    year: "2024",
+    image: "cradle",
+  },
+  {
+    slug: "codechoreo",
+    title: "CodeChoreo",
+    category: "Real-time Collaborative Platform",
+    description: "Built for teams who code together from different time zones.",
+    challenge:
+      "Distributed engineering teams needed a way to code together in real time, without the friction of fragile screen-sharing setups.",
+    approach:
+      "We built a real-time collaborative editor on Socket.IO with containerised infrastructure, designed for low-latency multi-user editing.",
+    result:
+      "A working platform that lets teams across time zones write and review code together as if they were in the same room.",
+    tags: ["React", "Node.js", "Socket.IO", "Render", "Docker"],
+    link: "https://codechoreo.onrender.com/",
+    year: "2023",
+    image: "codeChoreo",
+  },
+  {
+    slug: "gatepass",
+    title: "GatePass",
+    category: "Visitor Management Mobile App",
+    description: "Tighter security and less paperwork for visitor management on mobile.",
+    challenge:
+      "Manual visitor logbooks were slow, insecure, and impossible to audit — a real problem for sites that take security seriously.",
+    approach:
+      "We built a Flutter mobile app backed by Firebase, digitising check-in, host notifications, and visitor records end to end.",
+    result:
+      "A faster, more secure visitor experience that replaces paperwork with an auditable digital trail.",
+    tags: ["Flutter", "Firebase", "Dart"],
+    year: "2023",
+    image: "gatePass",
+  },
+];
+
+export type ProcessStep = {
+  step: string;
+  title: string;
+  description: string;
+  icon: "MessageSquare" | "PenTool" | "Code2" | "Rocket";
+};
+
+export const PROCESS_STEPS: ProcessStep[] = [
+  {
+    step: "01",
+    title: "Discovery",
+    icon: "MessageSquare",
+    description:
+      "Before we build anything, we make sure we understand everything. We dig into your goals, your users, and your constraints so the plan is right from day one.",
+  },
+  {
+    step: "02",
+    title: "Design",
+    icon: "PenTool",
+    description:
+      "Nothing moves forward until every detail is signed off by you. You see the interface, the flows, and the look and feel long before a single line of production code is written.",
+  },
+  {
+    step: "03",
+    title: "Develop",
+    icon: "Code2",
+    description:
+      "Clean code with no shortcuts, built to scale and easy to maintain. We test as we go so that everything we ship is stable, secure, and ready for real users.",
+  },
+  {
+    step: "04",
+    title: "Deploy",
+    icon: "Rocket",
+    description:
+      "Launch day is only the start, and we stay involved after you go live. We monitor performance, fix issues quickly, and keep improving the product over time.",
+  },
+];
+
+export const FAQS: { category: string; question: string; answer: string }[] = [
+  {
+    category: "Timelines",
+    question: "How long does it take?",
+    answer:
+      "A marketing website usually takes 1–3 weeks. A full mobile app, 8–16 weeks. You get a detailed timeline upfront, and nothing moves forward without your sign-off.",
+  },
+  {
+    category: "Clients",
+    question: "Do you work with early-stage startups or only established businesses?",
+    answer:
+      "Both. Some of our favourite projects started as napkin ideas. If you've got a clear problem to solve, we can help build the solution.",
+  },
+  {
+    category: "Ownership",
+    question: "Will I own the code and design after the project?",
+    answer:
+      "Yes, fully. Once the project is paid and delivered, everything is yours. No lock-ins, no licensing fees.",
+  },
+  {
+    category: "Location",
+    question: "Where are you based, and do you work with clients outside Malaysia?",
+    answer:
+      "We're based in Malaysia and work with clients worldwide. Most of our process is async-friendly, so time zones rarely get in the way.",
+  },
+  {
+    category: "Support",
+    question: "What happens after launch?",
+    answer:
+      "Launch is the beginning, not the end. We offer ongoing support and maintenance, and stay available if things need tweaking post-go-live.",
+  },
+];
+
+export const STATS: { value: string; suffix: string; label: string }[] = [
+  { value: "10", suffix: "+", label: "Projects Delivered" },
+  { value: "98", suffix: "%", label: "Client Satisfaction" },
+  { value: "1", suffix: "+", label: "Years Experience" },
+  { value: "24", suffix: "/7", label: "Support Available" },
+];
+
+export function getService(slug: string): Service | undefined {
+  return SERVICES.find((s) => s.slug === slug);
+}
+
+export function getProject(slug: string): Project | undefined {
+  return PROJECTS.find((p) => p.slug === slug);
+}

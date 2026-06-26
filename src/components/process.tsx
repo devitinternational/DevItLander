@@ -1,96 +1,141 @@
 "use client";
-import { m as motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { MessageSquare, PenTool, Code2, Rocket } from "lucide-react";
+import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
+import Reveal from "@/components/reveal";
+import DrawDivider from "@/components/draw-divider";
+import DecodeText from "@/components/decode-text";
+import { PROCESS_STEPS } from "@/lib/site";
 
-const steps = [
-  {
-    icon: MessageSquare,
-    step: "01",
-    title: "Discovery",
-    description: "Before we build anything, we make sure we understand everything. We dig into your goals, your users, and your constraints so the plan is right from day one.",
-  },
-  {
-    icon: PenTool,
-    step: "02",
-    title: "Design",
-    description: "Nothing moves forward until every detail is signed off by you. You see the interface, the flows, and the look and feel long before a single line of production code is written.",
-  },
-  {
-    icon: Code2,
-    step: "03",
-    title: "Develop",
-    description: "Clean code with no shortcuts, built to scale and easy to maintain. We test as we go so that everything we ship is stable, secure, and ready for real users.",
-  },
-  {
-    icon: Rocket,
-    step: "04",
-    title: "Deploy",
-    description: "Launch day is only the start, and we stay involved after you go live. We monitor performance, fix issues quickly, and keep improving the product over time.",
-  },
-];
+const ICONS = { MessageSquare, PenTool, Code2, Rocket } as const;
 
 export default function Process() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const grid = useRef<HTMLDivElement>(null);
+
+  // Signature: the playbook assembles itself. A connective line draws via DrawSVG
+  // tied to scroll while each step's icon + number settle in sequence.
+  useGSAP(
+    () => {
+      const root = grid.current;
+      if (!root) return;
+
+      const steps = Array.from(root.querySelectorAll<HTMLElement>("[data-step]"));
+      const lines = root.querySelectorAll<SVGPathElement>("[data-connector]");
+
+      if (prefersReducedMotion()) {
+        gsap.set(lines, { drawSVG: "100%" });
+        gsap.set(steps, { opacity: 1, y: 0 });
+        return;
+      }
+
+      gsap.set(lines, { drawSVG: "0%" });
+      gsap.set(steps, { opacity: 0, y: 40 });
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: root,
+          start: "top 75%",
+          end: "bottom 70%",
+          scrub: 0.6,
+        },
+      });
+
+      steps.forEach((step, i) => {
+        tl.to(step, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, i * 0.5);
+        if (lines[i]) {
+          tl.to(lines[i], { drawSVG: "100%", duration: 0.5, ease: "none" }, i * 0.5 + 0.25);
+        }
+      });
+    },
+    { scope: grid }
+  );
 
   return (
     <section id="process" className="relative pt-20 pb-32" data-testid="section-process">
-      <div className="absolute top-0 left-0 right-0 h-px glow-line" />
+      <DrawDivider />
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-8" ref={ref}>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-20"
-        >
-          <span className="text-sm font-mono text-[#fcbd1c] tracking-wider uppercase">How we work</span>
-          <h2 className="font-display font-bold text-4xl md:text-5xl lg:text-6xl mt-4 tracking-tight" data-testid="text-process-title">
-            The <span className="text-[#fcbd1c]">Playbook</span>
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <Reveal className="text-center mb-20" stagger={0.1}>
+          <span className="text-sm font-mono text-[#fcbd1c] tracking-wider uppercase">
+            <DecodeText>How we work</DecodeText>
+          </span>
+          <h2
+            className="font-display font-[800] text-4xl md:text-6xl lg:text-7xl mt-4 tracking-[0.01em] leading-[1.05]"
+            data-testid="text-process-title"
+          >
+            The <span className="font-serif italic font-medium text-[#fcbd1c]">Playbook</span>
           </h2>
           <p className="mt-6 text-lg text-[#ECECEC] max-w-2xl mx-auto">
             No surprises, just results. Every project follows a clear, proven process, so you
             always know exactly what is happening and what comes next.
           </p>
-        </motion.div>
+        </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {steps.map((step, i) => (
-            <motion.div
-              key={step.step}
-              initial={{ opacity: 0, y: 40 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: i * 0.15 }}
-              className="relative"
-              data-testid={`process-step-${i}`}
-            >
-              {i < steps.length - 1 && (
-                <div className="hidden lg:block absolute top-8 left-[calc(50%+32px)] right-[-calc(50%-32px)] w-[calc(100%-32px)]">
-                  <motion.div
-                    initial={{ scaleX: 0 }}
-                    animate={isInView ? { scaleX: 1 } : {}}
-                    transition={{ duration: 0.8, delay: 0.5 + i * 0.2 }}
-                    className="h-px bg-gradient-to-r from-[#fcbd1c]/30 to-transparent origin-left"
-                  />
-                </div>
-              )}
+        <div ref={grid} className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {/* Desktop connective line — drawn segment-by-segment via DrawSVG */}
+          <svg
+            aria-hidden="true"
+            className="hidden lg:block absolute left-0 right-0 top-8 w-full h-4 -z-0 pointer-events-none"
+            viewBox="0 0 1000 16"
+            preserveAspectRatio="none"
+            fill="none"
+          >
+            {[0, 1, 2].map((i) => (
+              <path
+                key={i}
+                data-connector
+                d={`M${130 + i * 250} 8C${190 + i * 250} 3 ${320 + i * 250} 13 ${380 + i * 250} 8`}
+                stroke="#fcbd1c"
+                strokeWidth="2"
+                strokeLinecap="round"
+                opacity="0.5"
+              />
+            ))}
+          </svg>
 
-              <div className="flex flex-col items-center text-center">
-                <div className="relative mb-6">
-                  <div className="w-16 h-16 rounded-md bg-[#fcbd1c]/10 flex items-center justify-center border border-[#ffff00]/15">
-                    <step.icon className="w-7 h-7 text-[#fcbd1c]" />
+          {PROCESS_STEPS.map((step, i) => {
+            const Icon = ICONS[step.icon];
+            return (
+              <div key={step.step} data-step className="relative z-10" data-testid={`process-step-${i}`}>
+                {/* Mobile vertical connector */}
+                {i < PROCESS_STEPS.length - 1 && (
+                  <svg
+                    aria-hidden="true"
+                    className="lg:hidden absolute left-1/2 -translate-x-1/2 top-16 w-4 h-12 pointer-events-none"
+                    viewBox="0 0 16 48"
+                    preserveAspectRatio="none"
+                    fill="none"
+                  >
+                    <path
+                      data-connector
+                      d="M8 2C5 18 11 30 8 46"
+                      stroke="#fcbd1c"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      opacity="0.5"
+                    />
+                  </svg>
+                )}
+
+                <div className="flex flex-col items-center text-center">
+                  <div className="relative mb-6">
+                    <div className="w-16 h-16 rounded-md bg-[#fcbd1c]/10 flex items-center justify-center border border-[#ffff00]/15 backdrop-blur-sm">
+                      <Icon className="w-7 h-7 text-[#fcbd1c]" />
+                    </div>
+                    <span className="absolute -top-2 -right-2 text-xs font-mono text-[#fcbd1c] bg-background px-1.5 py-0.5 rounded-md border border-border/50">
+                      {step.step}
+                    </span>
                   </div>
-                  <span className="absolute -top-2 -right-2 text-xs font-mono text-[#fcbd1c] bg-background px-1.5 py-0.5 rounded-md border border-border/50">{step.step}</span>
+                  <h3 className="font-display font-semibold text-xl text-foreground mb-3">
+                    {step.title}
+                  </h3>
+                  <p className="text-sm text-[#ECECEC] leading-relaxed">{step.description}</p>
                 </div>
-                <h3 className="font-display font-semibold text-xl text-foreground mb-3">{step.title}</h3>
-                <p className="text-sm text-[#ECECEC] leading-relaxed">{step.description}</p>
               </div>
-            </motion.div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
   );
 }
-

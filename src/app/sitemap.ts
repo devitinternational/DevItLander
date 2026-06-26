@@ -1,12 +1,30 @@
-import { MetadataRoute } from 'next';
+import { MetadataRoute } from "next";
+import { SITE, SERVICES, PROJECTS } from "@/lib/site";
+import { getAllPosts } from "@/lib/insights";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const now = new Date();
+  const entry = (
+    path: string,
+    priority: number,
+    changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] = "monthly",
+    lastModified: Date = now
+  ): MetadataRoute.Sitemap[number] => ({
+    url: `${SITE.url}${path === "/" ? "" : path}`,
+    lastModified,
+    changeFrequency,
+    priority,
+  });
+
   return [
-    {
-      url: 'https://www.devitinternational.com',
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 1,
-    },
+    entry("/", 1, "weekly"),
+    entry("/services", 0.9, "monthly"),
+    ...SERVICES.map((s) => entry(`/services/${s.slug}`, 0.8)),
+    entry("/work", 0.9, "monthly"),
+    ...PROJECTS.map((p) => entry(`/work/${p.slug}`, 0.7)),
+    entry("/about", 0.7),
+    entry("/contact", 0.7),
+    entry("/insights", 0.8, "weekly"),
+    ...getAllPosts().map((p) => entry(`/insights/${p.slug}`, 0.6, "monthly", new Date(p.date))),
   ];
 }

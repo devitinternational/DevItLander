@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 import { type ReactNode } from "react";
-import "@fontsource-variable/inter";
-import "@fontsource-variable/space-grotesk";
 import "./globals.css";
 import { Providers } from "@/components/providers";
+import SmoothScroller from "@/components/smooth-scroller";
+import SiteChrome from "@/components/site-chrome";
+import Footer from "@/components/footer";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.devitinternational.com"), // Base URL for relative image paths
-  alternates: {
-    canonical: "/", // Resolves against metadataBase to the canonical home URL
-  },
   title: {
     default: "DevIt | Premium Web & Mobile App Development Studio",
     template: "%s | DevIt",
@@ -90,12 +88,26 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" suppressHydrationWarning>
 
       <body suppressHydrationWarning className="font-sans antialiased">
+        {/* Self-heal: a service worker from an earlier version of this site can
+            cache stale JS/CSS chunks (wrong fonts, old layout, crashes). On load,
+            unregister any SW, clear its caches, and if a SW was actually serving
+            this page, reload ONCE so the fresh assets take over. The site ships
+            no service worker of its own. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){if(!('serviceWorker' in navigator))return;var hadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister();}));}).then(function(){if(window.caches&&caches.keys){return caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));});}}).then(function(){if(hadController&&!sessionStorage.getItem('sw-purged')){sessionStorage.setItem('sw-purged','1');location.reload();}});})();`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <Providers>
-          {children}
+          <SiteChrome />
+          <SmoothScroller>
+            <main id="main">{children}</main>
+            <Footer />
+          </SmoothScroller>
         </Providers>
       </body>
     </html>

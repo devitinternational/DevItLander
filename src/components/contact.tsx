@@ -1,12 +1,16 @@
 "use client";
-import { m as motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { Send, Mail, MapPin, Calendar } from "lucide-react";
+import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card } from "@/components/ui/card";
+import Reveal from "@/components/reveal";
+import DrawDivider from "@/components/draw-divider";
+import DecodeText from "@/components/decode-text";
 import { useToast } from "@/hooks/use-toast";
+import { useBookingModalStore } from "@/hooks/use-booking-modal";
 import InteractiveGradient from "./interactive-gradient";
 
 function GradientCard({
@@ -38,15 +42,34 @@ function GradientCard({
   );
 }
 
-interface ContactProps {
-  onBookDemoClick?: () => void;
-}
-
-export default function Contact({ onBookDemoClick }: ContactProps) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+export default function Contact() {
   const { toast } = useToast();
   const [sending, setSending] = useState(false);
+  const onBookDemoClick = useBookingModalStore((s) => s.openModal);
+  const section = useRef<HTMLElement>(null);
+
+  // Oversized outline wordmark drifts on scroll behind the form (decorative).
+  useGSAP(
+    () => {
+      const mark = section.current?.querySelector("[data-wordmark]");
+      if (!mark || prefersReducedMotion()) return;
+      gsap.fromTo(
+        mark,
+        { yPercent: 12 },
+        {
+          yPercent: -12,
+          ease: "none",
+          scrollTrigger: {
+            trigger: section.current,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.6,
+          },
+        }
+      );
+    },
+    { scope: section }
+  );
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -89,46 +112,52 @@ export default function Contact({ onBookDemoClick }: ContactProps) {
 
   return (
     <section
+      ref={section}
       id="contact"
-      className="relative pt-20 pb-32"
+      className="relative pt-20 pb-32 overflow-hidden"
       data-testid="section-contact"
     >
-      <div className="absolute top-0 left-0 right-0 h-px glow-line" />
+      <DrawDivider />
       <div className="absolute bottom-1/3 left-1/4 w-[500px] h-[500px] bg-[#fcbd1c] rounded-full opacity-[0.03] blur-[120px]" />
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-8" ref={ref}>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-20"
-        >
+      {/* Decorative oversized outline wordmark */}
+      <span
+        aria-hidden="true"
+        data-wordmark
+        className="pointer-events-none select-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-display font-[900] uppercase leading-none text-[24vw] whitespace-nowrap text-transparent"
+        style={{ WebkitTextStroke: "1px rgba(252,189,28,0.08)" }}
+      >
+        DevIt
+      </span>
+
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <Reveal className="text-center mb-20" stagger={0.08}>
           <span className="text-base font-mono text-[#fcbd1c] tracking-wider uppercase">
-            Get in touch
+            <DecodeText>Get in touch</DecodeText>
           </span>
           <h2
-            className="font-display font-bold text-4xl md:text-5xl lg:text-6xl mt-4 tracking-tight"
+            className="font-display font-[800] text-4xl md:text-6xl lg:text-7xl mt-4 tracking-[0.01em] leading-[1.05]"
             data-testid="text-contact-title"
           >
-            Ready When <span className="text-[#fcbd1c]">You Are</span>
+            Ready When <span className="font-serif italic font-medium text-[#fcbd1c]">You Are</span>
           </h2>
           <p className="mt-6 text-[16px] lg:text-[18px] text-[#ECECEC] max-w-2xl mx-auto">
             Drop us a message and we reply within 24 hours. Tell us about your idea, your timeline,
             and what success looks like, and we will get back to you with clear next steps.
           </p>
-        </motion.div>
+        </Reveal>
 
         <div className="max-w-4xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.2 }}
-            >
+            <Reveal delay={0.1}>
               <GradientCard
-                className="bg-card/50 backdrop-blur-sm h-full"
+                className="group bg-card/50 backdrop-blur-sm h-full transition-transform duration-300 hover:-translate-y-1.5"
                 testId="card-contact-email"
               >
+                <span
+                  aria-hidden="true"
+                  className="absolute left-0 top-0 z-10 h-px w-full origin-left scale-x-0 bg-[#fcbd1c] transition-transform duration-500 ease-out group-hover:scale-x-100"
+                />
                 <div className="flex items-start gap-4 p-6">
                   <div className="w-10 h-10 rounded-md bg-[#ffff00]/10 flex items-center justify-center flex-shrink-0">
                     <Mail className="w-5 h-5 text-[#fcbd1c]" />
@@ -143,17 +172,17 @@ export default function Contact({ onBookDemoClick }: ContactProps) {
                   </div>
                 </div>
               </GradientCard>
-            </motion.div>
+            </Reveal>
 
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.3 }}
-            >
+            <Reveal delay={0.18}>
               <GradientCard
-                className="bg-card/50 backdrop-blur-sm h-full"
+                className="group bg-card/50 backdrop-blur-sm h-full transition-transform duration-300 hover:-translate-y-1.5"
                 testId="card-contact-location"
               >
+                <span
+                  aria-hidden="true"
+                  className="absolute left-0 top-0 z-10 h-px w-full origin-left scale-x-0 bg-[#fcbd1c] transition-transform duration-500 ease-out group-hover:scale-x-100"
+                />
                 <div className="flex items-start gap-4 p-6">
                   <div className="w-10 h-10 rounded-md bg-[#fcbd1c]/10 flex items-center justify-center flex-shrink-0">
                     <MapPin className="w-5 h-5 text-[#fcbd1c]" />
@@ -169,14 +198,10 @@ export default function Contact({ onBookDemoClick }: ContactProps) {
                   </div>
                 </div>
               </GradientCard>
-            </motion.div>
+            </Reveal>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.4 }}
-          >
+          <Reveal delay={0.1}>
             <GradientCard
               className="bg-card/50 backdrop-blur-sm"
               testId="card-contact-form"
@@ -249,19 +274,12 @@ export default function Contact({ onBookDemoClick }: ContactProps) {
                 <Button
                   type="submit"
                   disabled={sending}
+                  data-magnetic
                   className="w-full bg-[#fcbd1c] border-0 text-black font-semibold"
                   data-testid="button-send-message"
                 >
                   {sending ? (
-                    <motion.div
-                      animate={{ rotate: 360 }}
-                      transition={{
-                        duration: 1,
-                        repeat: Infinity,
-                        ease: "linear",
-                      }}
-                      className="w-4 h-4 border-2 border-black/30 border-t-black rounded-full"
-                    />
+                    <span className="w-4 h-4 border-2 border-black/30 border-t-black rounded-full animate-spin" />
                   ) : (
                     <>
                       Send message
@@ -271,15 +289,10 @@ export default function Contact({ onBookDemoClick }: ContactProps) {
                 </Button>
               </form>
             </GradientCard>
-          </motion.div>
+          </Reveal>
 
           {/* Book a Demo Section */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.5 }}
-            className="mt-12 text-center"
-          >
+          <Reveal className="mt-12 text-center" delay={0.1}>
             <p className="text-[#ECECEC] mb-6">
               Prefer a quick chat?
             </p>
@@ -291,7 +304,7 @@ export default function Contact({ onBookDemoClick }: ContactProps) {
               <Calendar className="w-4 h-4 mr-2" />
               Book A Call
             </Button>
-          </motion.div>
+          </Reveal>
         </div>
       </div>
     </section>

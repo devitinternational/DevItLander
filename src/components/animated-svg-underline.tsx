@@ -1,6 +1,7 @@
 "use client";
-import { useRef, useState, useEffect, useCallback, useMemo } from "react";
-import { m as motion, AnimatePresence } from "framer-motion";
+import { useRef, useState, useEffect, useMemo, useCallback } from "react";
+import Link from "next/link";
+import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 
 const svgVariants = [
   "M5 20.9999C26.7762 16.2245 49.5532 11.5572 71.7979 14.6666C84.9553 16.5057 97.0392 21.8432 109.987 24.3888C116.413 25.6523 123.012 25.5143 129.042 22.6388C135.981 19.3303 142.586 15.1422 150.092 13.3333C156.799 11.7168 161.702 14.6225 167.887 16.8333C181.562 21.7212 194.975 22.6234 209.252 21.3888C224.678 20.0548 239.912 17.991 255.42 18.3055C272.027 18.6422 288.409 18.867 305 17.9999",
@@ -44,7 +45,7 @@ interface AnimatedSVGUnderlineProps {
   duration?: number;
   className?: string;
   onClick?: () => void;
-  /** When set, renders a real anchor (<a>) instead of a button — good for SEO/navigation. */
+  /** When set, renders a real link (next/link) instead of a button. */
   href?: string;
   "data-testid"?: string;
 }
@@ -60,29 +61,40 @@ export default function AnimatedSVGUnderline({
   href,
   "data-testid": testId,
 }: AnimatedSVGUnderlineProps) {
-  const [isHovered, setIsHovered] = useState(false);
   const [svgPath, setSvgPath] = useState(svgVariants[0]);
-  const [svgKey, setSvgKey] = useState(0);
-  const [nextIndex, setNextIndex] = useState<number | null>(null);
   const [underlineWidth, setUnderlineWidth] = useState<number>();
   const [underlineHeightPx, setUnderlineHeightPx] = useState<number>();
   const textRef = useRef<HTMLSpanElement>(null);
+  const pathRef = useRef<SVGPathElement>(null);
+  const nextIndexRef = useRef<number>(getNextIndex());
 
-  useEffect(() => {
-    if (nextIndex === null) setNextIndex(getNextIndex());
-  }, [nextIndex]);
+  // Normalize the path to length 1 (pathLength=1) so the draw animation works
+  // with strokeDashoffset alone — no getTotalLength measurement, which keeps
+  // vector-effect:non-scaling-stroke crisp and avoids the SVG measure warning.
+  useGSAP(() => {
+    if (pathRef.current) gsap.set(pathRef.current, { strokeDasharray: 1, strokeDashoffset: 1 });
+  });
 
-  const handleHoverStart = useCallback(() => {
-    if (nextIndex === null) return;
-    setSvgPath(svgVariants[nextIndex]);
-    setSvgKey((prev) => prev + 1);
-    setIsHovered(true);
-    setNextIndex(getNextIndex());
-  }, [nextIndex]);
+  const handleEnter = useCallback(() => {
+    if (!pathRef.current || prefersReducedMotion()) return;
+    setSvgPath(svgVariants[nextIndexRef.current]);
+    nextIndexRef.current = getNextIndex();
+    gsap.fromTo(
+      pathRef.current,
+      { strokeDashoffset: 1 },
+      { strokeDashoffset: 0, duration, ease: "power2.inOut", overwrite: true }
+    );
+  }, [duration]);
 
-  const handleHoverEnd = useCallback(() => {
-    setIsHovered(false);
-  }, []);
+  const handleLeave = useCallback(() => {
+    if (!pathRef.current || prefersReducedMotion()) return;
+    gsap.to(pathRef.current, {
+      strokeDashoffset: 1,
+      duration: duration * 0.75,
+      ease: "power2.inOut",
+      overwrite: true,
+    });
+  }, [duration]);
 
   useEffect(() => {
     if (!textRef.current) return;
@@ -92,10 +104,9 @@ export default function AnimatedSVGUnderline({
       setUnderlineWidth(rect.width);
       const BASE_W = 310;
       const BASE_H = 40;
-      const aspectHeight = (rect.width * BASE_H) / BASE_W;
-      setUnderlineHeightPx(aspectHeight);
+      setUnderlineHeightPx((rect.width * BASE_H) / BASE_W);
     };
-    const ro = new ResizeObserver(() => update());
+    const ro = new ResizeObserver(update);
     ro.observe(el);
     update();
     return () => ro.disconnect();
@@ -106,59 +117,30 @@ export default function AnimatedSVGUnderline({
     return cap ? Math.min(strokeWidth, cap) : strokeWidth;
   }, [strokeWidth, underlineHeightPx]);
 
-  const pathScaleFactor = useMemo(() => {
-    const BASE_W = 310;
-    return underlineWidth ? underlineWidth / BASE_W : 1;
-  }, [underlineWidth]);
+  const pathScaleFactor = useMemo(
+    () => (underlineWidth ? underlineWidth / 310 : 1),
+    [underlineWidth]
+  );
 
-  const scaledSvgPath = useMemo(() => {
-    return scalePathCoordinates(svgPath, pathScaleFactor);
-  }, [svgPath, pathScaleFactor]);
+  const scaledSvgPath = useMemo(
+    () => scalePathCoordinates(svgPath, pathScaleFactor),
+    [svgPath, pathScaleFactor]
+  );
 
   const paddedViewBox = useMemo(() => {
     const BASE_H = 40;
     const padPx = Math.max(1, (effectiveStroke ?? 0) * 0.5 + 2);
     const pxPerUnitY = underlineHeightPx ? underlineHeightPx / BASE_H : null;
     const padUnitsY = pxPerUnitY ? padPx / pxPerUnitY : 2;
-    const minX = 0;
-    const minY = -padUnitsY;
     const w = underlineWidth || 310;
     const h = BASE_H + padUnitsY * 2;
-    return `${minX} ${minY} ${w} ${h}`;
+    return `0 ${-padUnitsY} ${w} ${h}`;
   }, [effectiveStroke, underlineHeightPx, underlineWidth]);
 
-  const pathVariants = useMemo(
-    () => ({
-      hidden: { pathLength: 0, pathOffset: 0 },
-      visible: {
-        pathLength: 1,
-        pathOffset: 0,
-        transition: { type: "tween" as const, duration, ease: "easeInOut" },
-      },
-      erase: {
-        pathLength: 1,
-        pathOffset: 1,
-        transition: { type: "tween" as const, duration: duration * 0.75, ease: "easeInOut" },
-      },
-    }),
-    [duration]
-  );
-
-  // Render a real <a> when an href is provided (better for SEO/crawlers),
-  // otherwise fall back to a <button> for click-only actions (e.g. dialogs).
-  const Tag: any = href ? motion.a : motion.button;
-
-  return (
-    <Tag
-      className={`relative inline-flex flex-col items-center cursor-pointer bg-transparent border-0 ${className}`}
-      onHoverStart={handleHoverStart}
-      onHoverEnd={handleHoverEnd}
-      onClick={onClick}
-      href={href}
-      data-testid={testId}
-    >
+  const inner = (
+    <>
       <span ref={textRef}>{children}</span>
-      <div
+      <span
         style={{
           color: underlineColor,
           width: underlineWidth ? `${underlineWidth}px` : "100%",
@@ -168,46 +150,68 @@ export default function AnimatedSVGUnderline({
           visibility: underlineWidth ? "visible" : "hidden",
           overflow: "visible",
           flexShrink: 0,
+          display: "block",
         }}
       >
-        <AnimatePresence mode="wait">
-          {isHovered && (
-            <motion.svg
-              key={`${svgKey}-${svgPath}`}
-              viewBox={paddedViewBox}
-              preserveAspectRatio="none"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              style={{
-                width: "100%",
-                height: "100%",
-                position: "absolute",
-                top: 0,
-                left: 0,
-                pointerEvents: "none",
-                willChange: "transform",
-                overflow: "visible",
-              }}
-              shapeRendering="geometricPrecision"
-            >
-              <motion.path
-                d={scaledSvgPath}
-                stroke="currentColor"
-                strokeWidth={effectiveStroke}
-                strokeLinecap="round"
-                fill="none"
-                vectorEffect="non-scaling-stroke"
-                variants={pathVariants}
-                initial="hidden"
-                animate="visible"
-                exit="erase"
-                style={{ willChange: "pathLength, pathOffset" }}
-              />
-            </motion.svg>
-          )}
-        </AnimatePresence>
-      </div>
-    </Tag>
+        <svg
+          viewBox={paddedViewBox}
+          preserveAspectRatio="none"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          style={{
+            width: "100%",
+            height: "100%",
+            position: "absolute",
+            top: 0,
+            left: 0,
+            pointerEvents: "none",
+            overflow: "visible",
+          }}
+          shapeRendering="geometricPrecision"
+        >
+          <path
+            ref={pathRef}
+            d={scaledSvgPath}
+            pathLength={1}
+            stroke="currentColor"
+            strokeWidth={effectiveStroke}
+            strokeLinecap="round"
+            fill="none"
+            vectorEffect="non-scaling-stroke"
+            style={{ strokeDasharray: 1, strokeDashoffset: 1 }}
+          />
+        </svg>
+      </span>
+    </>
+  );
+
+  const baseClass = `relative inline-flex flex-col items-center cursor-pointer bg-transparent border-0 ${className}`;
+
+  if (href) {
+    return (
+      <Link
+        href={href}
+        className={baseClass}
+        onClick={onClick}
+        onMouseEnter={handleEnter}
+        onMouseLeave={handleLeave}
+        data-testid={testId}
+      >
+        {inner}
+      </Link>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      className={baseClass}
+      onClick={onClick}
+      onMouseEnter={handleEnter}
+      onMouseLeave={handleLeave}
+      data-testid={testId}
+    >
+      {inner}
+    </button>
   );
 }
-

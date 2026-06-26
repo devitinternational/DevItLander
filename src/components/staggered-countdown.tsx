@@ -1,6 +1,6 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
-import { animate, useInView } from "framer-motion";
+import { useState, useRef } from "react";
+import { gsap, useGSAP, ScrollTrigger, prefersReducedMotion } from "@/lib/gsap";
 
 interface StaggeredCountdownProps {
   targetNumber: string;
@@ -17,6 +17,20 @@ interface StaggeredCountdownProps {
   fontSize?: string;
   fontFamily?: string;
 }
+
+// Map the legacy framer easing names to GSAP eases.
+const EASE_MAP: Record<string, string> = {
+  linear: "none",
+  easeIn: "power1.in",
+  easeOut: "power1.out",
+  easeInOut: "power1.inOut",
+  circIn: "circ.in",
+  circOut: "circ.out",
+  circInOut: "circ.inOut",
+  backIn: "back.in",
+  backOut: "back.out",
+  backInOut: "back.inOut",
+};
 
 export default function StaggeredCountdown({
   targetNumber = "1234",
@@ -53,48 +67,48 @@ export default function StaggeredCountdown({
   );
 
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { amount: 0.5 });
-  const hasAnimated = useRef(false);
 
-  useEffect(() => {
-    if (!isInView || hasAnimated.current) return;
-    hasAnimated.current = true;
+  useGSAP(
+    () => {
+      if (!ref.current) return;
 
-    setAnimatedDigits(Array(digitCount).fill(0));
+      const finalDigits = targetChars
+        .map((c, i) => (digitIndices[i] === -1 ? null : parseInt(c, 10)))
+        .filter((v): v is number => v !== null);
 
-    const timeouts: number[] = [];
+      if (prefersReducedMotion()) {
+        setAnimatedDigits(finalDigits);
+        return;
+      }
 
-    targetChars.forEach((digitChar, charIndex) => {
-      const digitIndex = digitIndices[charIndex];
-      if (digitIndex === -1) return;
+      const ease = EASE_MAP[easing] ?? "power1.inOut";
 
-      const targetDigit = parseInt(digitChar, 10);
-      if (isNaN(targetDigit)) return;
-
-      const staggerDelay = digitIndex * 0.1;
-      const digitDuration = duration * 0.8;
-
-      const timeoutId = window.setTimeout(() => {
-        animate(0, targetDigit, {
-          duration: digitDuration,
-          ease: easing,
-          onUpdate: (value) => {
-            setAnimatedDigits((prev) => {
-              const newDigits = [...prev];
-              newDigits[digitIndex] = Math.max(0, Math.min(9, value));
-              return newDigits;
+      ScrollTrigger.create({
+        trigger: ref.current,
+        start: "top 80%",
+        once: true,
+        onEnter: () => {
+          finalDigits.forEach((target, digitIndex) => {
+            const proxy = { v: 0 };
+            gsap.to(proxy, {
+              v: target,
+              duration: duration * 0.8,
+              delay: digitIndex * 0.1,
+              ease,
+              onUpdate: () => {
+                setAnimatedDigits((prev) => {
+                  const next = [...prev];
+                  next[digitIndex] = Math.max(0, Math.min(9, proxy.v));
+                  return next;
+                });
+              },
             });
-          },
-        });
-      }, staggerDelay * 1000);
-
-      timeouts.push(timeoutId);
-    });
-
-    return () => {
-      timeouts.forEach((id) => window.clearTimeout(id));
-    };
-  }, [isInView, targetString, duration, easing]);
+          });
+        },
+      });
+    },
+    { scope: ref }
+  );
 
   const fontStyle: React.CSSProperties = {
     fontFamily,
@@ -107,39 +121,17 @@ export default function StaggeredCountdown({
     <div
       ref={ref}
       className={className}
-      style={{
-        display: "inline-flex",
-        alignItems: "baseline",
-        justifyContent: "center",
-        color,
-      }}
+      style={{ display: "inline-flex", alignItems: "baseline", justifyContent: "center", color }}
     >
-      {prefix && (
-        <span style={{ ...fontStyle, color: prefixColor || color }}>
-          {prefix}
-        </span>
-      )}
+      {prefix && <span style={{ ...fontStyle, color: prefixColor || color }}>{prefix}</span>}
 
-      <div
-        style={{
-          display: "inline-flex",
-          alignItems: "center",
-          gap: `${spacing}px`,
-        }}
-      >
+      <div style={{ display: "inline-flex", alignItems: "center", gap: `${spacing}px` }}>
         {targetChars.map((ch, charIndex) => {
           const digitIndex = digitIndices[charIndex];
 
           if (digitIndex === -1) {
             return (
-              <span
-                key={charIndex}
-                style={{
-                  ...fontStyle,
-                  color,
-                  textAlign: "center",
-                }}
-              >
+              <span key={charIndex} style={{ ...fontStyle, color, textAlign: "center" }}>
                 {ch}
               </span>
             );
@@ -151,16 +143,8 @@ export default function StaggeredCountdown({
           const nextDigit = currentDigit + 1;
 
           return (
-            <div
-              key={charIndex}
-              style={{
-                position: "relative",
-                overflow: "hidden",
-                ...fontStyle,
-              }}
-            >
+            <div key={charIndex} style={{ position: "relative", overflow: "hidden", ...fontStyle }}>
               <span style={{ visibility: "hidden" }}>0</span>
-
               <div
                 style={{
                   position: "absolute",
@@ -202,12 +186,7 @@ export default function StaggeredCountdown({
         })}
       </div>
 
-      {suffix && (
-        <span style={{ ...fontStyle, color: suffixColor || color }}>
-          {suffix}
-        </span>
-      )}
+      {suffix && <span style={{ ...fontStyle, color: suffixColor || color }}>{suffix}</span>}
     </div>
   );
 }
-
