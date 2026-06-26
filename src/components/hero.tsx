@@ -1,9 +1,9 @@
 "use client";
-import { m as motion } from "framer-motion";
 import { ArrowRight, Code2, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import TextPressure from "@/components/text-pressure";
 import StaggeredCountdown from "@/components/staggered-countdown";
+import DotGridBg from "@/components/dot-grid-bg";
+import TextRotate from "@/components/ui/text-rotate";
 
 export default function Hero() {
   const scrollTo = (href: string) => {
@@ -16,14 +16,10 @@ export default function Hero() {
       <div className="absolute inset-0">
         <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-[#fcbd1c] rounded-full opacity-[0.04] blur-[120px]" />
         <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-[#fcbd1c] rounded-full opacity-[0.03] blur-[120px]" />
-        <div className="absolute inset-0" style={{
-          backgroundImage: `radial-gradient(circle at 1px 1px, hsl(0 0% 20%) 1px, transparent 0)`,
-          backgroundSize: "40px 40px",
-          opacity: 0.3,
-        }} />
+        <DotGridBg className="absolute inset-0 h-full w-full" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 pt-24 pb-20">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 pt-40 md:pt-48 pb-20">
         <div className="flex flex-col items-center text-center">
           
 
@@ -33,35 +29,20 @@ export default function Hero() {
             <span className="sr-only">
               Software Without Limits. DevIt is a premium web, mobile app, and software development studio.
             </span>
-            <div className="w-full max-w-[90vw] md:max-w-3xl" aria-hidden="true">
-              <TextPressure
-                as="div"
-                text="SOFTWARE"
-                textColor="#fcbd1c"
-                strokeColor="#fcbd1c"
-                stroke={true}
-                minFontSize={16}
-                maxFontSize={110}
-                justify="center"
-                initialWeight={600}
-                disableAnimation={true}
+            <span
+              aria-hidden="true"
+              className="font-display font-bold uppercase tracking-tight leading-[0.95] text-[#fcbd1c] text-[clamp(2.75rem,11vw,7rem)] flex flex-col items-center"
+            >
+              <span>Software Without</span>
+              <TextRotate
+                texts={["Limits", "Boundaries", "Compromise"]}
+                rotationInterval={2400}
+                staggerFrom="last"
+                staggerDuration={0.025}
+                mainClassName="bg-[#fcbd1c] text-black rounded-2xl px-[0.35em] py-[0.06em] mt-3 overflow-hidden"
+                splitLevelClassName="pb-[0.08em]"
               />
-            </div>
-
-            <div className="w-full max-w-[95vw] md:max-w-4xl -mt-2 md:mt-0" aria-hidden="true">
-              <TextPressure
-                as="div"
-                text="WITHOUT LIMITS"
-                textColor="#fcbd1c"
-                strokeColor="#fcbd1c"
-                stroke={true}
-                minFontSize={12}
-                maxFontSize={70}
-                justify="center"
-                initialWeight={600}
-                disableAnimation={true}
-              />
-            </div>
+            </span>
           </h1>
 
           <p
@@ -143,19 +124,6 @@ export default function Hero() {
           <Zap className="w-4 h-4 text-muted-foreground/50" />
           <div className="w-px h-20 bg-gradient-to-b from-muted-foreground/30 to-transparent" />
         </div>
-      </div>
-
-      <div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-      >
-        <span className="text-xs text-muted-foreground/60 tracking-widest uppercase">Scroll</span>
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-          className="w-5 h-8 rounded-full border border-muted-foreground/30 flex items-start justify-center pt-1.5"
-        >
-          <div className="w-1 h-1.5 rounded-full bg-[#fcbd1c]" />
-        </motion.div>
       </div>
     </section>
   );

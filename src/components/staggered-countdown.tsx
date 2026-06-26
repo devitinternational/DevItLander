@@ -31,7 +31,7 @@ export default function StaggeredCountdown({
   direction = "up",
   className = "",
   fontSize = "48px",
-  fontFamily = "'Press Start 2P', cursive",
+  fontFamily = "var(--font-display), system-ui, sans-serif",
 }: StaggeredCountdownProps) {
   const targetString = (targetNumber ?? "").toString();
   const targetChars = targetString.split("");

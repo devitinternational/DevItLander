@@ -87,11 +87,11 @@ export default {
         },
       },
       fontFamily: {
-        sans: ["var(--font-vt323)", "monospace"],
-        serif: ["var(--font-vt323)", "monospace"],
-        mono: ["var(--font-silkscreen)", "monospace"],
-        display: ["var(--font-press-start)", "cursive"],
-        body: ["var(--font-vt323)", "monospace"],
+        sans: ["'Inter Variable'", "system-ui", "sans-serif"],
+        serif: ["'Inter Variable'", "system-ui", "sans-serif"],
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "monospace"],
+        display: ["'Nexa'", "'Space Grotesk Variable'", "system-ui", "sans-serif"],
+        body: ["'Inter Variable'", "system-ui", "sans-serif"],
       },
       keyframes: {
         "accordion-down": {

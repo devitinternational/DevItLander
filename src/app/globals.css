@@ -2,6 +2,23 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Nexa (Fontfabric) — headline display face. Heavy covers bold weights,
+   ExtraLight the thin range. Self-hosted from /public/fonts. */
+@font-face {
+  font-family: "Nexa";
+  src: url("/fonts/Nexa-Heavy.ttf") format("truetype");
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nexa";
+  src: url("/fonts/Nexa-ExtraLight.ttf") format("truetype");
+  font-weight: 100 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* LIGHT MODE - Dark theme by default for DevIt */
 :root {
   --button-outline: rgba(255, 255, 255, .10);
@@ -43,9 +60,10 @@
   --chart-3: 0 0% 70%;
   --chart-4: 55 80% 40%;
   --chart-5: 45 90% 40%;
-  --font-sans: 'VT323', monospace;
-  --font-serif: Georgia, serif;
-  --font-mono: 'Silkscreen', monospace;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-serif: 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Nexa', 'Space Grotesk Variable', system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
   --radius: .5rem;
   --shadow-2xs: 0px 2px 0px 0px hsl(0 0% 0% / 0.00);
   --shadow-xs: 0px 2px 0px 0px hsl(0 0% 0% / 0.00);
