@@ -22,6 +22,13 @@ const securityHeaders = [
 
 const nextConfig = {
   reactStrictMode: true,
+  images: {
+    // AVIF first (≈30% smaller than WebP), WebP fallback. next/image picks per
+    // Accept header; legacy browsers still get the original format.
+    formats: ["image/avif", "image/webp"],
+    // Optimized variants are content-hashed and immutable — cache hard.
+    minimumCacheTTL: 31536000,
+  },
   async headers() {
     return [
       {

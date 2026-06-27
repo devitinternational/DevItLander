@@ -152,6 +152,7 @@ export default function Portfolio() {
                 src={img(active.image)}
                 alt={active.title}
                 placeholder="blur"
+                sizes="(min-width: 1024px) 40vw, 100vw"
                 className={cn("w-full h-full object-cover object-top", active.imageClassName)}
                 data-testid={`img-project-${activeIndex}`}
               />
@@ -177,6 +178,7 @@ export default function Portfolio() {
                   src={img(project.image)}
                   alt={project.title}
                   placeholder="blur"
+                  sizes="100vw"
                   className={cn(
                     "w-full aspect-video object-cover object-top transition-transform duration-500 group-hover:scale-105",
                     project.imageClassName

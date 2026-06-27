@@ -51,6 +51,7 @@ export default function WorkPage() {
                   src={img(p.image)}
                   alt={`${p.title} — ${p.category}`}
                   placeholder="blur"
+                  sizes="(min-width: 768px) 50vw, 100vw"
                   className={cn(
                     "w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105",
                     p.imageClassName

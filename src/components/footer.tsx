@@ -86,6 +86,7 @@ export default function Footer() {
                 <Image
                   src={logo}
                   alt="DevIt Logo"
+                  sizes="160px"
                   className="h-24 lg:h-32 w-auto object-contain"
                 />
                 <p className="font-serif italic text-base text-[#fcbd1c]/90 whitespace-nowrap">

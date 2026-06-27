@@ -100,7 +100,7 @@ export default function Navbar() {
                 data-nav-item
                 aria-label="DevIt home"
               >
-                <Image src={logo} alt="DevIt Logo" className="h-28 lg:h-40 w-auto object-contain" />
+                <Image src={logo} alt="DevIt Logo" sizes="200px" priority className="h-28 lg:h-40 w-auto object-contain" />
               </Link>
             </div>
 

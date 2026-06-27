@@ -86,7 +86,26 @@ const jsonLd = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-
+      <head>
+        {/* Preload the two fonts on the critical render path — the Nohemi
+            display weight used by the hero headline (LCP) and the Geist body
+            sans. Cuts the swap flash and stabilises CLS. crossOrigin is
+            required so the preload matches the anonymous @font-face fetch. */}
+        <link
+          rel="preload"
+          href="/fonts/Nohemi-ExtraBold.ttf"
+          as="font"
+          type="font/ttf"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/fonts/Geist-Variable.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body suppressHydrationWarning className="font-sans antialiased">
         {/* Self-heal: a service worker from an earlier version of this site can
             cache stale JS/CSS chunks (wrong fonts, old layout, crashes). On load,

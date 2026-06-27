@@ -90,6 +90,7 @@ export default function Services() {
                         src={img(service.image)}
                         alt={service.title}
                         placeholder="blur"
+                        sizes="(min-width: 1024px) 50vw, 100vw"
                         className={cn(
                           "w-full h-full object-cover transition-transform duration-700",
                           on ? "scale-100" : "scale-110"
@@ -123,7 +124,7 @@ export default function Services() {
                 className="relative block overflow-hidden rounded-md"
                 data-testid={`card-service-mobile-${i}`}
               >
-                <Image src={img(service.image)} alt={service.title} placeholder="blur" className="w-full h-64 object-cover" />
+                <Image src={img(service.image)} alt={service.title} placeholder="blur" sizes="100vw" className="w-full h-64 object-cover" />
                 <div
                   className="absolute inset-0"
                   style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 20%, rgba(0,0,0,0.85) 100%)" }}
