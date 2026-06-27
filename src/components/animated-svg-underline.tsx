@@ -102,9 +102,9 @@ export default function AnimatedSVGUnderline({
     const update = () => {
       const rect = el.getBoundingClientRect();
       setUnderlineWidth(rect.width);
-      const BASE_W = 310;
-      const BASE_H = 40;
-      setUnderlineHeightPx((rect.width * BASE_H) / BASE_W);
+      // ponytail: fixed height so link row spacing is uniform regardless of text
+      // width; preserveAspectRatio="none" still stretches the squiggle to width.
+      setUnderlineHeightPx(9);
     };
     const ro = new ResizeObserver(update);
     ro.observe(el);

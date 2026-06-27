@@ -92,12 +92,6 @@ export default function Footer() {
                 <p className="font-serif italic text-base text-[#fcbd1c]/90 whitespace-nowrap">
                   Limitless Hustle, Measured Mastery.
                 </p>
-                <p className="text-sm text-muted-foreground leading-relaxed mt-3 max-w-xs">
-                  DevIt is an international software development studio based in Malaysia,
-                  partnering with startups and established brands worldwide on branding, web
-                  development, mobile apps, and SEO. We turn ambitious ideas into polished
-                  digital products that real people use every day.
-                </p>
               </div>
 
               <div className="flex justify-center gap-3">
