@@ -55,6 +55,8 @@ export type Service = {
   faqs: { question: string; answer: string }[];
   /** image key resolved in the client layer */
   image: string;
+  /** SEO-targeted keywords for the service detail page meta tag. */
+  seoKeywords: string[];
 };
 
 export const SERVICES: Service[] = [
@@ -97,6 +99,15 @@ export const SERVICES: Service[] = [
       },
     ],
     image: "branding",
+    seoKeywords: [
+      "branding agency Malaysia",
+      "brand identity design",
+      "logo design agency",
+      "brand strategy for startups",
+      "visual identity design",
+      "marketing agency Malaysia",
+      "branding and marketing",
+    ],
   },
   {
     slug: "web-development",
@@ -137,6 +148,15 @@ export const SERVICES: Service[] = [
       },
     ],
     image: "web",
+    seoKeywords: [
+      "web development agency Malaysia",
+      "custom website development",
+      "Next.js development agency",
+      "React web development",
+      "web app development India",
+      "website design and development",
+      "web development company",
+    ],
   },
   {
     slug: "mobile-apps",
@@ -177,6 +197,15 @@ export const SERVICES: Service[] = [
       },
     ],
     image: "mobile",
+    seoKeywords: [
+      "mobile app development Malaysia",
+      "iOS Android app development",
+      "Flutter app development",
+      "React Native development",
+      "cross-platform mobile app",
+      "mobile app development agency",
+      "app development company",
+    ],
   },
   {
     slug: "seo-analytics",
@@ -217,6 +246,16 @@ export const SERVICES: Service[] = [
       },
     ],
     image: "seo",
+    seoKeywords: [
+      "SEO agency Malaysia",
+      "technical SEO services",
+      "answer engine optimization",
+      "Core Web Vitals optimization",
+      "SEO audit",
+      "analytics setup",
+      "AEO optimization",
+      "search engine optimization company",
+    ],
   },
 ];
 

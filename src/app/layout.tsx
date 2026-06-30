@@ -14,17 +14,18 @@ export const metadata: Metadata = {
   },
   description: "DevIt is a premium software studio for branding, web, mobile apps, and SEO. We turn ideas into products people actually use.",
   keywords: [
-    "web development studio",
-    "mobile app development",
-    "branding and marketing",
-    "SEO & analytics",
+    "web development agency Malaysia",
+    "mobile app development agency",
+    "branding agency Malaysia",
+    "SEO agency Malaysia",
     "custom software development",
-    "DevIt",
-    "UI/UX design",
-    "React development",
     "DevIt International",
-    "web development",
-    "app development"
+    "UI/UX design studio",
+    "React Next.js development",
+    "Flutter app development",
+    "web development company India",
+    "digital product studio",
+    "software development agency",
   ],
   authors: [{ name: "DevIt" }],
   creator: "DevIt",
@@ -62,25 +63,63 @@ export const metadata: Metadata = {
   },
 };
 
-const jsonLd = {
+const organizationLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": ["Organization", "ProfessionalService"],
   name: "DevIt",
   legalName: "DevIt International",
   url: "https://www.devitinternational.com",
-  logo: "https://www.devitinternational.com/logo.png",
+  logo: {
+    "@type": "ImageObject",
+    url: "https://www.devitinternational.com/logo.png",
+  },
   description:
-    "DevIt is a premium software development studio offering branding, web development, mobile apps, and SEO.",
+    "DevIt is a premium software development studio offering branding, web development, mobile apps, and SEO. Based in Malaysia, serving clients worldwide.",
   email: "tech@devitinternational.com",
   address: {
     "@type": "PostalAddress",
     addressCountry: "MY",
+    addressLocality: "Malaysia",
+  },
+  areaServed: "Worldwide",
+  knowsAbout: [
+    "Web Development",
+    "Mobile App Development",
+    "Branding and Marketing",
+    "SEO and Analytics",
+    "React",
+    "Next.js",
+    "Flutter",
+  ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Software Development Services",
+    itemListElement: [
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Branding & Marketing" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Web Development" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Mobile Apps" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "SEO & Analytics" } },
+    ],
   },
   sameAs: [
     "https://instagram.com/devitintl",
     "https://x.com/devitintl",
     "https://www.linkedin.com/company/devitintl/",
   ],
+};
+
+const websiteLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "DevIt",
+  url: "https://www.devitinternational.com",
+  description:
+    "Premium software development studio — branding, web, mobile apps, and SEO.",
+  publisher: {
+    "@type": "Organization",
+    name: "DevIt",
+    url: "https://www.devitinternational.com",
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -119,7 +158,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }}
         />
         <Providers>
           <SiteChrome />
