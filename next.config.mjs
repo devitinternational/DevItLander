@@ -22,6 +22,16 @@ const securityHeaders = [
 
 const nextConfig = {
   reactStrictMode: true,
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "devitinternational.com" }],
+        destination: "https://www.devitinternational.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
   images: {
     // AVIF first (≈30% smaller than WebP), WebP fallback. next/image picks per
     // Accept header; legacy browsers still get the original format.

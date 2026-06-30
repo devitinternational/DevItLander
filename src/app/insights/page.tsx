@@ -5,6 +5,7 @@ import PageHeader from "@/components/page-header";
 import RevealCTA from "@/components/reveal-cta";
 import { getAllPosts } from "@/lib/insights";
 import { pageMeta, breadcrumbLd, JsonLd } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
   title: "Insights — Notes on Software, Design & Growth",
@@ -25,13 +26,30 @@ function formatDate(iso: string) {
 export default function InsightsPage() {
   const posts = getAllPosts();
 
+  const itemListLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "DevIt Insights",
+    description: "Practical articles from the DevIt team on web development, mobile apps, design, SEO, and answer-engine optimization.",
+    url: `${SITE.url}/insights`,
+    itemListElement: posts.map((p, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: `${SITE.url}/insights/${p.slug}`,
+      name: p.title,
+    })),
+  };
+
   return (
     <>
       <JsonLd
-        data={breadcrumbLd([
-          { name: "Home", path: "/" },
-          { name: "Insights", path: "/insights" },
-        ])}
+        data={[
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: "Insights", path: "/insights" },
+          ]),
+          itemListLd,
+        ]}
       />
 
       <PageHeader

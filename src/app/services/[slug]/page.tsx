@@ -27,10 +27,10 @@ export async function generateMetadata({
   const service = getService(slug);
   if (!service) return {};
   return pageMeta({
-    title: `${service.title} — ${service.tagline}`,
+    title: `${service.title} Agency Malaysia — ${service.tagline}`,
     description: service.intro,
     path: `/services/${service.slug}`,
-    keywords: [service.title.toLowerCase(), "DevIt", ...service.deliverables],
+    keywords: service.seoKeywords,
   });
 }
 
