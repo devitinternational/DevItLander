@@ -12,7 +12,16 @@ export const metadata: Metadata = pageMeta({
   description:
     "DevIt is an international software development studio based in Malaysia, partnering with startups and established brands worldwide on branding, web, mobile, and SEO.",
   path: "/about",
-  keywords: ["about DevIt", "software studio Malaysia", "development agency", "DevIt International"],
+  keywords: [
+    "about DevIt International",
+    "software studio Malaysia",
+    "software development agency Malaysia",
+    "web development company India",
+    "DevIt International",
+    "digital product studio",
+    "remote software agency",
+    "startup development partner",
+  ],
 });
 
 const values = [

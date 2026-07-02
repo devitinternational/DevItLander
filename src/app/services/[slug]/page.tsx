@@ -30,7 +30,7 @@ export async function generateMetadata({
     title: `${service.title}`,
     description: service.intro,
     path: `/services/${service.slug}`,
-    keywords: [service.title.toLowerCase(), "DevIt", ...service.deliverables],
+    keywords: service.seoKeywords,
   });
 }
 
