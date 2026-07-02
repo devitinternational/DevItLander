@@ -11,7 +11,7 @@ import { pageMeta, breadcrumbLd, JsonLd } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = pageMeta({
-  title: "Our Work — Case Studies & Projects",
+  title: "Our Work",
   description:
     "Selected projects from DevIt: healthcare platforms, real-time collaboration tools, mobile apps, and more. See what we've designed, built, and shipped.",
   path: "/work",
@@ -29,8 +29,8 @@ export default function WorkPage() {
       />
       <PageHeader
         eyebrow="Portfolio"
-        title="Things we've"
-        highlight="shipped"
+        title="Things We've"
+        highlight="Shipped"
         intro="From healthcare platforms to real-time collaboration tools, here's a selection of the work we've designed, built, and shipped for clients around the world."
         crumbs={[
           { name: "Home", path: "/" },

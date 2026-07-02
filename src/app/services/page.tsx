@@ -8,7 +8,7 @@ import { SERVICES } from "@/lib/site";
 import { pageMeta, breadcrumbLd, JsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Services — Branding, Web, Mobile Apps & SEO",
+  title: "Services",
   description:
     "DevIt's services: branding & marketing, web development, mobile apps, and SEO & analytics. One studio that designs, builds, and ships digital products end to end.",
   path: "/services",
@@ -32,8 +32,8 @@ export default function ServicesPage() {
       />
       <PageHeader
         eyebrow="What we do"
-        title="From ideas to"
-        highlight="impact"
+        title="From Ideas to"
+        highlight="Impact"
         intro="Four services, one studio, zero compromises. From the first sketch to the final deploy, we design, build, and ship digital products that are fast, reliable, and genuinely enjoyable to use."
         crumbs={[
           { name: "Home", path: "/" },

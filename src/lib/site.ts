@@ -66,10 +66,10 @@ export const SERVICES: Service[] = [
       "Brands that stick and identities that speak. We craft visual systems, messaging, and marketing that make your company impossible to ignore.",
     tagline: "Identities that speak before you do.",
     intro:
-      "A brand is the promise people remember. We build visual systems, voice, and go-to-market assets that make ambitious companies impossible to ignore — and easy to trust.",
+      "A brand is the promise people remember. We build visual systems, voice, and go-to-market assets that make ambitious companies impossible to ignore, and easy to trust.",
     overview: [
-      "Branding is more than a logo. It's the entire impression your company leaves — the colours, the words, the feeling someone gets in the first three seconds. We start by understanding what makes you different, then translate that into a coherent identity that works everywhere your audience meets you, from your website to a single social post.",
-      "Every brand we build is documented and reusable, so your team can keep shipping on-brand long after we hand it over. You get clear guidelines, a flexible visual system, and messaging that turns first impressions into lasting trust — not a one-off design that falls apart the moment you grow.",
+      "Branding is more than a logo. It's the entire impression your company leaves, the colours, the words, the feeling someone gets in the first three seconds. We start by understanding what makes you different, then translate that into a coherent identity that works everywhere your audience meets you, from your website to a single social post.",
+      "Every brand we build is documented and reusable, so your team can keep shipping on-brand long after we hand it over. You get clear guidelines, a flexible visual system, and messaging that turns first impressions into lasting trust, not a one-off design that falls apart the moment you grow.",
     ],
     capabilities: [
       "Brand strategy & positioning",
@@ -83,7 +83,7 @@ export const SERVICES: Service[] = [
       "Messaging that converts attention into trust",
       "Assets your team can actually reuse",
     ],
-    deliverables: ["Brand guidelines", "Logo suite", "Design system", "Social templates"],
+    deliverables: ["Brand Guidelines", "Logo Suite", "Design System", "Social Templates"],
     faqs: [
       {
         question: "How long does a brand identity project take?",
@@ -93,7 +93,7 @@ export const SERVICES: Service[] = [
       {
         question: "Do I own the final brand assets?",
         answer:
-          "Yes. Once the project is delivered and paid, every file — source artwork included — is fully yours with no licensing fees.",
+          "Yes. Once the project is delivered and paid, every file, source artwork included, is fully yours with no licensing fees.",
       },
     ],
     image: "branding",
@@ -106,9 +106,9 @@ export const SERVICES: Service[] = [
       "Clean code and a seamless experience. We build fast, responsive websites and web apps engineered to scale as your business grows.",
     tagline: "Fast, responsive, built to scale.",
     intro:
-      "We design and engineer websites and web apps that load fast, rank well, and feel effortless — from marketing sites to complex, data-heavy platforms.",
+      "We design and engineer websites and web apps that load fast, rank well, and feel effortless, from marketing sites to complex, data-heavy platforms.",
     overview: [
-      "A great website is fast, findable, and effortless to use. We build on modern foundations — React, Next.js, and TypeScript — so your site loads in milliseconds, ranks well in search, and scales cleanly as you add features. No bloated templates, no fragile plugins, no surprises six months down the line.",
+      "A great website is fast, findable, and effortless to use. We build on modern foundations like React, Next.js, and TypeScript, so your site loads in milliseconds, ranks well in search, and scales cleanly as you add features. No bloated templates, no fragile plugins, no surprises six months down the line.",
       "Whether you need a marketing site that converts or a full web application with dashboards, authentication, and integrations, we architect it to last. Performance and SEO are baked in from the first commit, not bolted on at the end, so the product you launch keeps performing as your traffic and team grow.",
     ],
     capabilities: [
@@ -123,7 +123,7 @@ export const SERVICES: Service[] = [
       "A codebase that scales without rewrites",
       "SEO-ready architecture from day one",
     ],
-    deliverables: ["Next.js / React build", "Responsive UI", "CMS integration", "Analytics setup"],
+    deliverables: ["Next.js / React Build", "Responsive UI", "CMS Integration", "Analytics Setup"],
     faqs: [
       {
         question: "How long does it take to build a website?",
@@ -148,8 +148,8 @@ export const SERVICES: Service[] = [
     intro:
       "We design and build native and cross-platform mobile apps that feel fast, look sharp, and earn a place on the home screen.",
     overview: [
-      "Mobile is where your users already are, and the bar is high — a slow, clunky app gets deleted within a day. We design for the small screen first and build with the right tools for the job, whether that's fully native for platform-specific power or Flutter and React Native when a shared codebase saves you time and money.",
-      "We handle the whole journey: product and UX design, a solid backend with real-time sync and push notifications, and submission to the App Store and Play Store. The result isn't a prototype that demos well — it's a launch-ready product that feels native, performs reliably, and earns a permanent spot on the home screen.",
+      "Mobile is where your users already are, and the bar is high, a slow, clunky app gets deleted within a day. We design for the small screen first and build with the right tools for the job, whether that's fully native for platform-specific power or Flutter and React Native when a shared codebase saves you time and money.",
+      "We handle the whole journey: product and UX design, a solid backend with real-time sync and push notifications, and submission to the App Store and Play Store. The result isn't a prototype that demos well, it's a launch-ready product that feels native, performs reliably, and earns a permanent spot on the home screen.",
     ],
     capabilities: [
       "iOS & Android apps",
@@ -163,7 +163,7 @@ export const SERVICES: Service[] = [
       "One codebase across platforms where it fits",
       "A launch-ready product, not just a prototype",
     ],
-    deliverables: ["Mobile app build", "Backend API", "Push & auth", "Store submission"],
+    deliverables: ["Mobile App Build", "Backend API", "Push & Auth", "Store Submission"],
     faqs: [
       {
         question: "How long does it take to build a mobile app?",
@@ -173,7 +173,7 @@ export const SERVICES: Service[] = [
       {
         question: "Do you build native or cross-platform apps?",
         answer:
-          "Both. We recommend the right approach for your product — native for platform-specific needs, or Flutter/React Native when a shared codebase makes sense.",
+          "Both. We recommend the right approach for your product, native for platform-specific needs, or Flutter/React Native when a shared codebase makes sense.",
       },
     ],
     image: "mobile",
@@ -186,10 +186,10 @@ export const SERVICES: Service[] = [
       "Less guessing and more knowing. We improve your search rankings and turn analytics into clear decisions that drive measurable growth.",
     tagline: "Less guessing, more knowing.",
     intro:
-      "We make your product easy to find and easy to measure — improving search and AI-engine visibility while turning analytics into decisions you can act on.",
+      "We make your product easy to find and easy to measure, improving search and AI-engine visibility while turning analytics into decisions you can act on.",
     overview: [
-      "Search has changed. People still use Google, but they also ask ChatGPT, Perplexity, and AI Overviews — and those engines cite the sources that are clearest and best structured. We optimise for both: solid technical SEO and Core Web Vitals for traditional rankings, plus answer-engine optimisation (AEO) and structured data so AI tools quote you as the answer.",
-      "Visibility is only half the story. We set up analytics and conversion tracking so you can see what's actually working, then turn that data into clear decisions — what to double down on, what to cut, and where the next bit of growth is hiding. Less guessing, more knowing.",
+      "Search has changed. People still use Google, but they also ask ChatGPT, Perplexity, and AI Overviews, and those engines cite the sources that are clearest and best structured. We optimise for both: solid technical SEO and Core Web Vitals for traditional rankings, plus answer-engine optimisation (AEO) and structured data so AI tools quote you as the answer.",
+      "Visibility is only half the story. We set up analytics and conversion tracking so you can see what's actually working, then turn that data into clear decisions: what to double down on, what to cut, and where the next bit of growth is hiding. Less guessing, more knowing.",
     ],
     capabilities: [
       "Technical SEO & Core Web Vitals",
@@ -203,12 +203,12 @@ export const SERVICES: Service[] = [
       "Clear, measurable growth signals",
       "Decisions backed by data, not guesses",
     ],
-    deliverables: ["SEO audit", "Schema markup", "Analytics dashboards", "Content plan"],
+    deliverables: ["SEO Audit", "Schema Markup", "Analytics Dashboards", "Content Plan"],
     faqs: [
       {
         question: "What is answer-engine optimisation (AEO)?",
         answer:
-          "AEO optimises your content to be cited by AI search engines like ChatGPT, Perplexity, and Google AI Overviews — using structured data, clear answers, and question-shaped content.",
+          "AEO optimises your content to be cited by AI search engines like ChatGPT, Perplexity, and Google AI Overviews, using structured data, clear answers, and question-shaped content.",
       },
       {
         question: "How soon will I see SEO results?",

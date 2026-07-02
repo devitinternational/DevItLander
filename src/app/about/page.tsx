@@ -8,7 +8,7 @@ import { STATS, SITE } from "@/lib/site";
 import { pageMeta, breadcrumbLd, JsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "About DevIt — Software Studio in Malaysia",
+  title: "About DevIt",
   description:
     "DevIt is an international software development studio based in Malaysia, partnering with startups and established brands worldwide on branding, web, mobile, and SEO.",
   path: "/about",
@@ -17,19 +17,19 @@ export const metadata: Metadata = pageMeta({
 
 const values = [
   {
-    title: "Craft over shortcuts",
+    title: "Craft Over Shortcuts",
     body: "We write clean, maintainable code and design with intent. No throwaway work, no technical debt handed to you on day one.",
   },
   {
-    title: "Clarity at every step",
+    title: "Clarity At Every Step",
     body: "You always know what's happening and what comes next. Detailed timelines, sign-offs, and honest communication throughout.",
   },
   {
-    title: "Built to last",
+    title: "Built To Last",
     body: "We build products that scale and stay maintainable, and we stick around after launch to keep them growing.",
   },
   {
-    title: "Outcomes, not output",
+    title: "Outcomes, Not Output",
     body: "Shipping isn't the goal — results are. We measure success by what your product actually does for real users.",
   },
 ];
@@ -46,8 +46,8 @@ export default function AboutPage() {
 
       <PageHeader
         eyebrow="Who we are"
-        title="A studio built on"
-        highlight="hustle & mastery"
+        title="A Studio Built On"
+        highlight="Hustle & Mastery"
         intro={`${SITE.legalName} is an international software development studio based in Malaysia, partnering with startups and established brands worldwide. We turn ambitious ideas into polished digital products that real people use every day.`}
         crumbs={[
           { name: "Home", path: "/" },
@@ -78,7 +78,7 @@ export default function AboutPage() {
 
       <section className="max-w-7xl mx-auto px-6 lg:px-8 pb-24">
         <h2 className="font-display font-bold text-3xl md:text-5xl tracking-tighter text-center mb-16">
-          What we <span className="text-[#fcbd1c]">stand for</span>
+          What We <span className="text-[#fcbd1c]">Stand For</span>
         </h2>
         <Reveal className="grid md:grid-cols-2 gap-6" stagger={0.1}>
           {values.map((v) => (

@@ -7,7 +7,7 @@ import { getAllPosts } from "@/lib/insights";
 import { pageMeta, breadcrumbLd, JsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Insights — Notes on Software, Design & Growth",
+  title: "Insights",
   description:
     "Practical articles from the DevIt team on web development, mobile apps, design, SEO, and answer-engine optimization.",
   path: "/insights",
@@ -36,8 +36,8 @@ export default function InsightsPage() {
 
       <PageHeader
         eyebrow="Insights"
-        title="Notes on building"
-        highlight="better software"
+        title="Notes On Building"
+        highlight="Better Software"
         intro="Practical writing from the DevIt team on development, design, SEO, and answer-engine optimization."
         crumbs={[
           { name: "Home", path: "/" },

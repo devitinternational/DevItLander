@@ -139,7 +139,7 @@ export default function Contact() {
             className="font-display font-[800] text-4xl md:text-6xl lg:text-7xl mt-4 tracking-[0.01em] leading-[1.05]"
             data-testid="text-contact-title"
           >
-            Ready When <span className="font-serif italic font-medium text-[#fcbd1c]">You Are</span>
+            Let's Build <span className="font-serif italic font-medium text-[#fcbd1c]">Something Great</span>
           </h2>
           <p className="mt-6 text-[16px] lg:text-[18px] text-[#ECECEC] max-w-2xl mx-auto">
             Drop us a message and we reply within 24 hours. Tell us about your idea, your timeline,

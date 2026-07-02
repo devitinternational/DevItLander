@@ -26,7 +26,7 @@ export async function generateMetadata({
   const project = getProject(slug);
   if (!project) return {};
   return pageMeta({
-    title: `${project.title} — ${project.category}`,
+    title: `${project.title}`,
     description: project.description,
     path: `/work/${project.slug}`,
     keywords: [project.title, project.category, ...project.tags],
@@ -58,9 +58,9 @@ export default async function CaseStudyPage({
 
   const path = `/work/${project.slug}`;
   const sections = [
-    { label: "The challenge", body: project.challenge },
-    { label: "Our approach", body: project.approach },
-    { label: "The result", body: project.result },
+    { label: "The Challenge", body: project.challenge },
+    { label: "Our Approach", body: project.approach },
+    { label: "The Result", body: project.result },
   ];
 
   return (

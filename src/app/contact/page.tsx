@@ -6,7 +6,7 @@ import { FAQS, SITE } from "@/lib/site";
 import { pageMeta, breadcrumbLd, faqLd, JsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Contact DevIt — Start Your Project",
+  title: "Contact DevIt",
   description:
     "Get in touch with DevIt. Tell us about your idea, your timeline, and what success looks like — we reply within 24 hours.",
   path: "/contact",
@@ -34,8 +34,8 @@ export default function ContactPage() {
 
       <PageHeader
         eyebrow="Get in touch"
-        title="Ready when"
-        highlight="you are"
+        title="Ready When"
+        highlight="You Are"
         crumbs={[
           { name: "Home", path: "/" },
           { name: "Contact", path: "/contact" },
