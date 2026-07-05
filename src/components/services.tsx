@@ -17,17 +17,19 @@ export default function Services() {
       <DrawDivider />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <Reveal className="text-center mb-20" stagger={0.08}>
-          <span className="text-sm font-mono text-[#fcbd1c] tracking-wider uppercase" data-testid="text-services-label">
-            <DecodeText>What we do</DecodeText>
-          </span>
-          <h2 className="font-display font-[800] text-4xl md:text-6xl lg:text-7xl mt-4 tracking-[0.01em] leading-[1.05]" data-testid="text-services-title">
-            From Ideas To <br className="sm:hidden" /> <span className="font-serif italic font-medium text-[#fcbd1c]">Impact</span>
-          </h2>
-          <p className="mt-6 text-[16px] lg:text-[18px] text-[#ECECEC] max-w-2xl mx-auto">
-            Four services, one studio, zero compromises. From the first sketch to the final
-            deploy, our team designs, builds, and ships digital products that are fast,
-            reliable, and genuinely enjoyable to use.
+        <Reveal className="grid lg:grid-cols-[1fr_auto] gap-8 lg:gap-16 items-end mb-20" stagger={0.08}>
+          <div>
+            <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground tracking-wider uppercase" data-testid="text-services-label">
+              <span className="h-px w-8 bg-[#fcbd1c]" />
+              <DecodeText>What we do</DecodeText>
+            </span>
+            <h2 className="font-display font-[800] text-4xl md:text-6xl lg:text-7xl mt-4 tracking-[0.01em] leading-[1.05]" data-testid="text-services-title">
+              From Ideas To <span className="font-serif italic font-medium text-[#fcbd1c]">Impact</span>
+            </h2>
+          </div>
+          <p className="text-[16px] lg:text-[18px] text-muted-foreground max-w-sm lg:text-right lg:pb-2">
+            Four services, one studio. From the first sketch to the final deploy, designed,
+            built, and shipped by the same team.
           </p>
         </Reveal>
 

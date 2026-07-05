@@ -39,7 +39,7 @@ const values = [
   },
   {
     title: "Outcomes, Not Output",
-    body: "Shipping isn't the goal — results are. We measure success by what your product actually does for real users.",
+    body: "Shipping isn't the goal, results are. We measure success by what your product actually does for real users.",
   },
 ];
 
@@ -65,9 +65,12 @@ export default function AboutPage() {
       />
 
       <section className="max-w-7xl mx-auto px-6 lg:px-8 pb-24">
-        <Reveal className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12" stagger={0.08}>
+        <Reveal
+          className="grid grid-cols-2 lg:grid-cols-4 gap-y-10 border-t border-border/40 pt-10"
+          stagger={0.08}
+        >
           {STATS.map((s) => (
-            <div key={s.label} className="text-center">
+            <div key={s.label} className="border-l border-border/40 pl-5 lg:pl-6">
               <StaggeredCountdown
                 targetNumber={s.value}
                 suffix={s.suffix}
@@ -79,30 +82,46 @@ export default function AboutPage() {
                 fontSize="clamp(36px, 5vw, 48px)"
                 spacing={4}
               />
-              <div className="text-sm text-muted-foreground mt-2">{s.label}</div>
+              <div className="text-xs font-mono uppercase tracking-wider text-muted-foreground mt-3 max-w-[16ch]">
+                {s.label}
+              </div>
             </div>
           ))}
         </Reveal>
       </section>
 
       <section className="max-w-7xl mx-auto px-6 lg:px-8 pb-24">
-        <h2 className="font-display font-bold text-3xl md:text-5xl tracking-tighter text-center mb-16">
-          What We <span className="text-[#fcbd1c]">Stand For</span>
-        </h2>
-        <Reveal className="grid md:grid-cols-2 gap-6" stagger={0.1}>
-          {values.map((v) => (
-            <div
-              key={v.title}
-              className="group relative h-full overflow-hidden rounded-2xl border border-border/50 bg-card/40 p-8 md:p-10 transition-[transform,border-color] duration-300 hover:-translate-y-1.5 hover:border-[#fcbd1c]/50"
-            >
-              <span
-                aria-hidden="true"
-                className="absolute left-0 top-0 h-px w-full origin-left scale-x-0 bg-[#fcbd1c] transition-transform duration-500 ease-out group-hover:scale-x-100"
-              />
-              <h3 className="font-display font-bold text-xl md:text-2xl tracking-tight">
-                {v.title}
-              </h3>
-              <p className="mt-4 text-[#ECECEC] leading-relaxed">{v.body}</p>
+        <Reveal className="grid lg:grid-cols-[1fr_auto] gap-8 lg:gap-16 items-end mb-14" stagger={0.08}>
+          <div>
+            <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground tracking-wider uppercase">
+              <span className="h-px w-8 bg-[#fcbd1c]" />
+              Principles
+            </span>
+            <h2 className="font-display font-[800] text-3xl md:text-5xl mt-4 tracking-[0.01em] leading-[1.05]">
+              What We <span className="font-serif italic font-medium text-[#fcbd1c]">Stand For</span>
+            </h2>
+          </div>
+          <p className="text-base lg:text-lg text-muted-foreground max-w-sm lg:text-right lg:pb-2">
+            Four principles behind every engagement, and how we work when nobody is watching.
+          </p>
+        </Reveal>
+        <Reveal className="grid md:grid-cols-2 gap-x-16" stagger={0.1}>
+          {values.map((v, i) => (
+            <div key={v.title} className="group border-t border-border/40 py-8 md:py-10">
+              <div className="flex items-baseline gap-5">
+                <span
+                  aria-hidden="true"
+                  className="font-mono text-sm text-[#fcbd1c]/50 group-hover:text-[#fcbd1c] transition-colors tabular-nums"
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="font-display font-[800] text-xl md:text-2xl tracking-tight">
+                  {v.title}
+                </h3>
+              </div>
+              <p className="mt-4 pl-10 text-muted-foreground leading-relaxed max-w-md">
+                {v.body}
+              </p>
             </div>
           ))}
         </Reveal>

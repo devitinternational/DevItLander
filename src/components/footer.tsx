@@ -1,10 +1,10 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import {
-  SiGithub,
   SiX,
   SiLinkedin,
-  SiDribbble,
   SiInstagram,
 } from "react-icons/si";
 import Image from "next/image";
@@ -69,32 +69,44 @@ export default function Footer() {
 
   return (
     <>
-      <footer className="relative pt-8 pb-2 overflow-hidden" data-testid="section-footer">
+      <footer className="relative pt-20 pb-2 overflow-hidden" data-testid="section-footer">
         {/* Top glow rule */}
         <div className="absolute top-0 left-0 right-0 h-px glow-line" />
-        {/* Decorative oversized wordmark */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none select-none absolute left-1/2 -bottom-[2vw] -translate-x-1/2 font-display font-[900] uppercase leading-none text-[22vw] whitespace-nowrap text-white/[0.025] z-0"
-        >
-          DevIt
-        </span>
+
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-2">
-            <div className="col-span-2 md:col-span-1 flex flex-col items-center justify-center gap-9">
-              <div className="flex flex-col items-center text-center gap-[0.5px]">
+          {/* Footer hook — the last CTA on every page */}
+          <Link
+            href="/contact"
+            className="group block mb-16"
+            data-testid="link-footer-cta"
+          >
+            <span className="font-serif italic text-xl md:text-2xl text-muted-foreground">
+              Have an idea?
+            </span>
+            <span className="mt-2 flex items-baseline gap-4 font-display font-[800] uppercase leading-none text-[clamp(2.4rem,7vw,6rem)] text-foreground transition-colors duration-300 group-hover:text-[#fcbd1c]">
+              Start a project
+              <ArrowUpRight
+                className="shrink-0 w-[0.55em] h-[0.55em] translate-y-1 transition-transform duration-300 group-hover:translate-x-2 group-hover:-translate-y-1"
+                strokeWidth={2.5}
+              />
+            </span>
+          </Link>
+
+          <div className="grid grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr_1fr] gap-x-6 gap-y-10 border-t border-border/30 pt-12 pb-16">
+            <div className="col-span-2 md:col-span-1 flex flex-col items-start gap-6">
+              <div className="flex flex-col items-start gap-1">
                 <Image
                   src={logo}
                   alt="DevIt Logo"
                   sizes="160px"
-                  className="h-24 lg:h-32 w-auto object-contain"
+                  className="h-20 lg:h-24 w-auto object-contain -ml-2"
                 />
-                <p className="font-serif italic text-base text-[#fcbd1c]/90 whitespace-nowrap">
+                <p className="font-serif italic text-base text-[#fcbd1c]/90">
                   Limitless Hustle, Measured Mastery.
                 </p>
               </div>
 
-              <div className="flex justify-center gap-3">
+              <div className="flex gap-3">
                 {socialLinks.map((social) => (
                   <a
                     key={social.label}
@@ -114,14 +126,11 @@ export default function Footer() {
             </div>
 
             {footerLinks.map((group) => (
-              <div
-                key={group.title}
-                className="flex flex-col items-center text-center md:items-start md:text-left"
-              >
-                <h3 className="font-display font-semibold text-lg text-foreground mb-3">
+              <div key={group.title} className="flex flex-col items-start">
+                <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground mb-4">
                   {group.title}
                 </h3>
-                <ul className="flex flex-col justify-start gap-3 flex-1 pb-1">
+                <ul className="flex flex-col gap-2.5">
                   {group.links.map((link) => (
                     <li key={link.label}>
                       <AnimatedSVGUnderline
@@ -135,7 +144,7 @@ export default function Footer() {
                         strokeWidth={2}
                         gap={2}
                         duration={0.45}
-                        className="text-base text-[#ECECEC] hover:text-[#fcbd1c] transition-colors cursor-pointer inline-block"
+                        className="text-sm text-[#ECECEC] hover:text-[#fcbd1c] transition-colors cursor-pointer inline-block"
                         data-testid={`link-footer-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
                       >
                         {link.label}
@@ -146,17 +155,32 @@ export default function Footer() {
               </div>
             ))}
           </div>
+        </div>
 
-          <div className="border-t border-border/20 pt-4 flex justify-center items-center">
-            <p
-              className="text-[12px] sm:text-xs md:text-sm text-muted-foreground text-center whitespace-nowrap tracking-tight"
-              data-testid="text-copyright"
-            >
-              {new Date().getFullYear()} DevIt. All rights reserved.{" "}
-              <span className="text-[#fcbd1c]/70 mx-1.5">&middot;</span> Crafted
-              with precision in Malaysia
-            </p>
-          </div>
+        {/* Giant wordmark — outline that fills on hover, cropped by the fold */}
+        <Link
+          href="/"
+          aria-label="DevIt home"
+          className="group relative block select-none leading-none text-center -mb-[3.5vw]"
+        >
+          <span
+            aria-hidden="true"
+            className="block font-display font-[900] uppercase whitespace-nowrap text-[21vw] leading-[0.8] text-transparent transition-colors duration-500 group-hover:text-[#fcbd1c]/90"
+            style={{ WebkitTextStroke: "1px rgba(252,189,28,0.25)" }}
+          >
+            DevIt
+          </span>
+        </Link>
+
+        <div className="relative z-10 bg-background border-t border-border/20 pt-4 pb-2 flex justify-center items-center">
+          <p
+            className="text-[12px] sm:text-xs md:text-sm text-muted-foreground text-center whitespace-nowrap tracking-tight"
+            data-testid="text-copyright"
+          >
+            {new Date().getFullYear()} DevIt. All rights reserved.{" "}
+            <span className="text-[#fcbd1c]/70 mx-1.5">&middot;</span> Crafted
+            with precision in Malaysia
+          </p>
         </div>
       </footer>
 

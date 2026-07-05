@@ -90,7 +90,7 @@ export const SERVICES: Service[] = [
       {
         question: "How long does a brand identity project take?",
         answer:
-          "A focused brand identity usually takes 2–4 weeks, depending on scope. You get a clear timeline upfront and sign off at every stage.",
+          "A focused brand identity usually takes 2 to 4 weeks, depending on scope. You get a clear timeline upfront and sign off at every stage.",
       },
       {
         question: "Do I own the final brand assets?",
@@ -139,7 +139,7 @@ export const SERVICES: Service[] = [
       {
         question: "How long does it take to build a website?",
         answer:
-          "A marketing website typically takes 1–3 weeks. A full web application takes longer and is scoped upfront with a detailed timeline before any work begins.",
+          "A marketing website typically takes 1 to 3 weeks. A full web application takes longer and is scoped upfront with a detailed timeline before any work begins.",
       },
       {
         question: "Which tech stack do you build on?",
@@ -188,7 +188,7 @@ export const SERVICES: Service[] = [
       {
         question: "How long does it take to build a mobile app?",
         answer:
-          "A full mobile app typically takes 8–16 weeks depending on complexity. You get a detailed milestone plan and sign off at each stage.",
+          "A full mobile app typically takes 8 to 16 weeks depending on complexity. You get a detailed milestone plan and sign off at each stage.",
       },
       {
         question: "Do you build native or cross-platform apps?",
@@ -242,7 +242,7 @@ export const SERVICES: Service[] = [
       {
         question: "How soon will I see SEO results?",
         answer:
-          "Technical fixes can lift rankings within weeks, while content-driven growth typically compounds over 3–6 months. We report on measurable signals throughout.",
+          "Technical fixes can lift rankings within weeks, while content-driven growth typically compounds over 3 to 6 months. We report on measurable signals throughout.",
       },
     ],
     image: "seo",
@@ -283,14 +283,14 @@ export const PROJECTS: Project[] = [
     description:
       "Your health, our priority. General practice clinic in Taman Semarak, Nilai. Part of the Mediviron network.",
     challenge:
-      "A growing clinic needed a credible, fast website that patients could trust and find — without clinical jargon getting in the way of booking a visit.",
+      "A growing clinic needed a credible, fast website that patients could trust and find, without clinical jargon getting in the way of booking a visit.",
     approach:
       "We designed a warm, accessible site with clear service information, location details, and a calm visual identity aligned with the Mediviron network.",
     result:
       "A polished web presence that helps local patients find the clinic, understand its services, and reach out with confidence.",
-    tags: ["React", "Node.js", "TailwindCSS"],
+    tags: ["Next.js", "PostgreSQL", "TailwindCSS"],
     link: "https://klinikmediviron.my/",
-    year: "2024",
+    year: "2026",
     image: "mediviron",
     imageClassName: "object-contain object-center bg-[#072635]",
   },
@@ -305,9 +305,9 @@ export const PROJECTS: Project[] = [
       "We built a soft, welcoming website with gentle motion, clear information for parents, and imagery that captures the school's character.",
     result:
       "A warm, professional site that reflects the school's values and reassures prospective parents from the first scroll.",
-    tags: ["React", "Node.js", "TailwindCSS"],
+    tags: ["Next.js", "PostgreSQL", "TailwindCSS"],
     link: "https://thecradle.co.in/",
-    year: "2024",
+    year: "2026",
     image: "cradle",
   },
   {
@@ -323,7 +323,7 @@ export const PROJECTS: Project[] = [
       "A working platform that lets teams across time zones write and review code together as if they were in the same room.",
     tags: ["React", "Node.js", "Socket.IO", "Render", "Docker"],
     link: "https://codechoreo.onrender.com/",
-    year: "2023",
+    year: "2026",
     image: "codeChoreo",
   },
   {
@@ -332,13 +332,13 @@ export const PROJECTS: Project[] = [
     category: "Visitor Management Mobile App",
     description: "Tighter security and less paperwork for visitor management on mobile.",
     challenge:
-      "Manual visitor logbooks were slow, insecure, and impossible to audit — a real problem for sites that take security seriously.",
+      "Manual visitor logbooks were slow, insecure, and impossible to audit. A real problem for sites that take security seriously.",
     approach:
       "We built a Flutter mobile app backed by Firebase, digitising check-in, host notifications, and visitor records end to end.",
     result:
       "A faster, more secure visitor experience that replaces paperwork with an auditable digital trail.",
     tags: ["Flutter", "Firebase", "Dart"],
-    year: "2023",
+    year: "2026",
     image: "gatePass",
   },
 ];
@@ -386,7 +386,7 @@ export const FAQS: { category: string; question: string; answer: string }[] = [
     category: "Timelines",
     question: "How long does it take?",
     answer:
-      "A marketing website usually takes 1–3 weeks. A full mobile app, 8–16 weeks. You get a detailed timeline upfront, and nothing moves forward without your sign-off.",
+      "A marketing website usually takes 1 to 3 weeks. A full mobile app takes 8 to 16 weeks. You get a detailed timeline upfront, and nothing moves forward without your approval.",
   },
   {
     category: "Clients",
@@ -415,10 +415,10 @@ export const FAQS: { category: string; question: string; answer: string }[] = [
 ];
 
 export const STATS: { value: string; suffix: string; label: string }[] = [
-  { value: "10", suffix: "+", label: "Projects Delivered" },
-  { value: "98", suffix: "%", label: "Client Satisfaction" },
-  { value: "1", suffix: "+", label: "Years Experience" },
-  { value: "24", suffix: "/7", label: "Support Available" },
+  { value: "10", suffix: "+", label: "Projects shipped" },
+  { value: "4", suffix: "", label: "Industries served" },
+  { value: "3", suffix: "", label: "Countries with active clients" },
+  { value: "24", suffix: "h", label: "Median first reply" },
 ];
 
 export function getService(slug: string): Service | undefined {

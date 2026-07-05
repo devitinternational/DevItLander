@@ -34,7 +34,7 @@ export default function ServicesPage() {
         eyebrow="What we do"
         title="From Ideas to"
         highlight="Impact"
-        intro="Four services, one studio, zero compromises. From the first sketch to the final deploy, we design, build, and ship digital products that are fast, reliable, and genuinely enjoyable to use."
+        intro="Four services, one studio. From the first sketch to the final deploy, we design, build, and ship digital products that are fast, reliable, and genuinely enjoyable to use."
         crumbs={[
           { name: "Home", path: "/" },
           { name: "Services", path: "/services" },
@@ -42,35 +42,32 @@ export default function ServicesPage() {
       />
 
       <section className="max-w-7xl mx-auto px-6 lg:px-8 pb-32">
-        <Reveal className="grid md:grid-cols-2 gap-6" stagger={0.1}>
+        <Reveal className="border-t border-border/40" stagger={0.1}>
           {SERVICES.map((s) => (
             <Link
               key={s.slug}
               href={`/services/${s.slug}`}
-              className="group relative flex flex-col h-full overflow-hidden rounded-2xl border border-border/50 bg-card/40 p-8 md:p-10 transition-[transform,border-color] duration-300 hover:-translate-y-1.5 hover:border-[#fcbd1c]/50"
+              className="group relative grid md:grid-cols-[auto_1fr_auto] items-start gap-x-8 gap-y-4 border-b border-border/40 py-10 md:py-12 outline-none focus-visible:ring-2 focus-visible:ring-[#fcbd1c]/50"
             >
               <span
                 aria-hidden="true"
-                className="absolute left-0 top-0 h-px w-full origin-left scale-x-0 bg-[#fcbd1c] transition-transform duration-500 ease-out group-hover:scale-x-100"
-              />
-              <div className="flex items-start justify-between gap-4">
-                <span className="font-mono text-sm text-[#fcbd1c] tracking-wider">{`{${s.number}}`}</span>
-                <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-[#fcbd1c] transition-colors" />
+                className="hidden md:block font-display font-[900] leading-none text-5xl lg:text-6xl text-white/[0.07] group-hover:text-[#fcbd1c]/25 transition-colors duration-300 tabular-nums w-20"
+              >
+                {s.number}
+              </span>
+              <div className="min-w-0">
+                <h2 className="font-display font-[800] text-2xl md:text-4xl tracking-tight transition-transform duration-300 origin-left group-hover:translate-x-2">
+                  <span className="md:hidden font-mono text-sm text-[#fcbd1c] mr-3 align-middle">{`{${s.number}}`}</span>
+                  {s.title}
+                </h2>
+                <p className="mt-3 text-muted-foreground leading-relaxed max-w-2xl">{s.excerpt}</p>
+                <p className="mt-4 font-mono text-xs uppercase tracking-wider text-muted-foreground/80">
+                  {s.deliverables.join("  ·  ")}
+                </p>
               </div>
-              <h2 className="font-display font-bold text-2xl md:text-3xl mt-6 tracking-tight">
-                {s.title}
-              </h2>
-              <p className="mt-4 text-[#ECECEC] leading-relaxed">{s.excerpt}</p>
-              <div className="mt-6 flex flex-wrap gap-2">
-                {s.deliverables.map((d) => (
-                  <span
-                    key={d}
-                    className="text-xs font-mono px-2.5 py-1 rounded-md bg-[#fcbd1c]/10 border border-[#fcbd1c]/20 text-[#fcbd1c]"
-                  >
-                    {d}
-                  </span>
-                ))}
-              </div>
+              <span className="hidden md:flex items-center justify-center w-12 h-12 rounded-full border border-border/60 text-muted-foreground transition-all duration-300 group-hover:bg-[#fcbd1c] group-hover:border-[#fcbd1c] group-hover:text-black">
+                <ArrowUpRight className="w-5 h-5" strokeWidth={2.5} />
+              </span>
             </Link>
           ))}
         </Reveal>

@@ -54,9 +54,9 @@ function BookingForm({ onClose }: { onClose: () => void }) {
   const [sending, setSending] = useState(false);
 
   const slots = [
-    "Morning (9am – 12pm)",
-    "Afternoon (1pm – 5pm)",
-    "Evening (6pm – 9pm)",
+    "Morning (9am to 12pm)",
+    "Afternoon (1pm to 5pm)",
+    "Evening (6pm to 9pm)",
   ];
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {

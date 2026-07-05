@@ -39,51 +39,64 @@ export default function WorkPage() {
       />
 
       <section className="max-w-7xl mx-auto px-6 lg:px-8 pb-32">
-        <Reveal className="grid md:grid-cols-2 gap-6" stagger={0.1}>
-          {PROJECTS.map((p) => (
-            <Link
-              key={p.slug}
-              href={`/work/${p.slug}`}
-              className="group relative rounded-2xl overflow-hidden border border-border/50 bg-card/40 hover:border-[#fcbd1c]/40 transition-colors"
-            >
-              <div data-skew className="relative aspect-[16/10] overflow-hidden">
-                <Image
-                  src={img(p.image)}
-                  alt={`${p.title} — ${p.category}`}
-                  placeholder="blur"
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  className={cn(
-                    "w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105",
-                    p.imageClassName
-                  )}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-              </div>
-              <div className="p-6 md:p-8">
-                <div className="flex items-center justify-between gap-4">
-                  <span className="text-xs font-mono text-[#fcbd1c] tracking-wider uppercase">
-                    {p.category}
-                  </span>
-                  <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-[#fcbd1c] transition-colors" />
-                </div>
-                <h2 className="font-display font-bold text-2xl md:text-3xl mt-3 tracking-tight">
-                  {p.title}
-                </h2>
-                <p className="mt-3 text-[#ECECEC] leading-relaxed">{p.description}</p>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {p.tags.map((t) => (
-                    <span
-                      key={t}
-                      className="text-xs font-mono px-2.5 py-1 rounded-md bg-[#fcbd1c]/10 border border-[#fcbd1c]/20 text-[#fcbd1c]"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </Link>
-          ))}
-        </Reveal>
+        <div className="grid md:grid-cols-12 gap-x-8 gap-y-16 md:gap-y-8">
+          {PROJECTS.map((p, i) => {
+            const wide = i % 2 === 0;
+            return (
+              <Reveal
+                key={p.slug}
+                delay={0.05}
+                className={cn(
+                  wide ? "md:col-span-7" : "md:col-span-5 md:mt-24",
+                  "md:last:mb-24"
+                )}
+              >
+                <Link
+                  href={`/work/${p.slug}`}
+                  className="group block outline-none focus-visible:ring-2 focus-visible:ring-[#fcbd1c]/50 focus-visible:rounded-md"
+                  {...(!wide ? { "data-lag": "0.15" } : {})}
+                >
+                  <div
+                    data-skew
+                    className={cn(
+                      "relative overflow-hidden rounded-md",
+                      wide ? "aspect-[16/10]" : "aspect-[4/3]"
+                    )}
+                  >
+                    <Image
+                      src={img(p.image)}
+                      alt={`${p.title}, ${p.category}`}
+                      placeholder="blur"
+                      sizes="(min-width: 768px) 55vw, 100vw"
+                      className={cn(
+                        "w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]",
+                        p.imageClassName
+                      )}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity duration-500" />
+                  </div>
+                  <div className="mt-5 flex items-start justify-between gap-6">
+                    <div className="min-w-0">
+                      <span className="text-xs font-mono text-muted-foreground tracking-wider uppercase">
+                        {p.category}
+                      </span>
+                      <h2 className="font-display font-[800] text-2xl md:text-3xl mt-1.5 tracking-tight group-hover:text-[#fcbd1c] transition-colors duration-300">
+                        {p.title}
+                      </h2>
+                      <p className="mt-2 text-muted-foreground leading-relaxed max-w-lg">
+                        {p.description}
+                      </p>
+                      <p className="mt-3 font-mono text-xs uppercase tracking-wider text-muted-foreground/70">
+                        {p.tags.join("  ·  ")}
+                      </p>
+                    </div>
+                    <ArrowUpRight className="shrink-0 mt-1 w-6 h-6 text-muted-foreground transition-all duration-300 group-hover:text-[#fcbd1c] group-hover:translate-x-1 group-hover:-translate-y-1" />
+                  </div>
+                </Link>
+              </Reveal>
+            );
+          })}
+        </div>
       </section>
 
       <RevealCTA />

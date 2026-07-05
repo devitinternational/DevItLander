@@ -92,7 +92,7 @@ export default async function CaseStudyPage({
           <Parallax className="absolute inset-0">
             <Image
               src={img(project.image)}
-              alt={`${project.title} — ${project.category}`}
+              alt={`${project.title}, ${project.category}`}
               placeholder="blur"
               sizes="(min-width: 1280px) 1280px, 100vw"
               className={cn("w-full h-full object-cover object-top", project.imageClassName)}

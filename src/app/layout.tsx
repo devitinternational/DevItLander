@@ -114,7 +114,7 @@ const websiteLd = {
   name: "DevIt",
   url: "https://www.devitinternational.com",
   description:
-    "Premium software development studio — branding, web, mobile apps, and SEO.",
+    "Premium software development studio for branding, web, mobile apps, and SEO.",
   publisher: {
     "@type": "Organization",
     name: "DevIt",

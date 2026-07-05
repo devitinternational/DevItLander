@@ -3,6 +3,7 @@ import { useState, useRef, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { Button } from "@/components/ui/button";
 import AnimatedSVGUnderline from "@/components/animated-svg-underline";
@@ -16,6 +17,9 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const pathname = usePathname();
+  const isActive = (href: string) =>
+    pathname === href || pathname.startsWith(href + "/");
   const nav = useRef<HTMLElement>(null);
   const mobileMenu = useRef<HTMLDivElement>(null);
   const openBooking = useBookingModalStore((s) => s.openModal);
@@ -106,18 +110,29 @@ export default function Navbar() {
 
             <div className="hidden lg:flex shrink-0 justify-center items-baseline gap-1">
               {navLinks.map((link) => (
-                <div key={link.label} data-nav-item>
+                <div key={link.label} data-nav-item className="relative">
                   <AnimatedSVGUnderline
                     href={link.href}
                     underlineColor="#fcbd1c"
                     strokeWidth={2.5}
                     gap={0}
                     duration={0.45}
-                    className="px-5 py-2 text-[16px] lg:text-[18px] text-[#ECECEC] hover:text-white transition-colors duration-300"
+                    className={`px-5 py-2 text-[16px] lg:text-[18px] transition-colors duration-300 ${
+                      isActive(link.href)
+                        ? "text-[#fcbd1c]"
+                        : "text-[#ECECEC] hover:text-white"
+                    }`}
+                    aria-current={isActive(link.href) ? "page" : undefined}
                     data-testid={`link-nav-${link.label.toLowerCase()}`}
                   >
                     {link.label}
                   </AnimatedSVGUnderline>
+                  {isActive(link.href) && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-1/2 -translate-x-1/2 -bottom-0.5 w-1 h-1 rounded-full bg-[#fcbd1c]"
+                    />
+                  )}
                 </div>
               ))}
             </div>
