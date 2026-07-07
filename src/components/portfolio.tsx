@@ -104,12 +104,11 @@ export default function Portfolio() {
             {PROJECTS.map((project, i) => {
               const on = activeIndex === i;
               return (
-                <Link
+                <div
                   key={project.slug}
-                  href={`/work/${project.slug}`}
                   data-proj-row
                   onMouseEnter={() => setActiveIndex(i)}
-                  className="group cursor-pointer border-b border-border/30 last:border-b-0 hover:bg-muted/10 transition-colors"
+                  className="group relative cursor-pointer border-b border-border/30 last:border-b-0 hover:bg-muted/10 transition-colors"
                   data-testid={`card-project-${i}`}
                 >
                   <div className="flex items-center justify-start gap-12 py-4 px-4">
@@ -121,7 +120,9 @@ export default function Portfolio() {
                             on ? "opacity-100 scale-[1.04]" : "opacity-35 scale-100"
                           )}
                         >
-                          {project.title}
+                          <Link href={`/work/${project.slug}`} className="before:absolute before:inset-0 outline-none focus-visible:ring-2 focus-visible:ring-[#fcbd1c]/50 focus-visible:rounded-md">
+                            {project.title}
+                          </Link>
                         </h3>
                         <span
                           className={cn(
@@ -163,7 +164,7 @@ export default function Portfolio() {
                       <ArrowUpRight className="w-5 h-5" strokeWidth={2.5} />
                     </div>
                   </div>
-                </Link>
+                </div>
               );
             })}
           </Reveal>
@@ -206,8 +207,7 @@ export default function Portfolio() {
         <div className="lg:hidden flex flex-col gap-6">
           {PROJECTS.map((project, i) => (
             <Reveal key={project.slug} delay={i * 0.05}>
-              <Link
-                href={`/work/${project.slug}`}
+              <div
                 className="relative block overflow-hidden rounded-md group"
                 data-testid={`card-project-mobile-${i}`}
               >
@@ -225,11 +225,13 @@ export default function Portfolio() {
                 <div className="absolute bottom-0 left-0 right-0 p-6 pointer-events-none">
                   <span className="text-xs font-mono text-[#fcbd1c] tracking-wider uppercase">{project.category}</span>
                   <div className="font-display font-bold text-2xl text-white mt-1 flex items-center gap-2">
-                    {project.title}
+                    <Link href={`/work/${project.slug}`} className="before:absolute before:inset-0 outline-none focus-visible:ring-2 focus-visible:ring-[#fcbd1c]/50 focus-visible:rounded-md">
+                      {project.title}
+                    </Link>
                     <ArrowUpRight className="w-5 h-5 text-[#fcbd1c]" />
                   </div>
                 </div>
-              </Link>
+              </div>
             </Reveal>
           ))}
         </div>

@@ -103,9 +103,7 @@ export default function Hero() {
                 className="mt-5 text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed"
                 data-hero-fade
               >
-                We design, build, and ship web platforms, mobile apps, brands, and
-                SEO for teams across Malaysia, Singapore, and India, from first
-                sketch to production.
+                As a web and mobile app development studio, we design, build, and ship software without limits. We deliver branding, web platforms, and SEO for teams across Malaysia, Singapore, and India, from first sketch to production.
               </p>
             </div>
 

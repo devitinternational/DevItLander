@@ -13,6 +13,9 @@ export const metadata: Metadata = {
     template: "%s | DevIt",
   },
   description: "DevIt is a premium software studio for branding, web, mobile apps, and SEO. We turn ideas into products people actually use.",
+  icons: {
+    apple: "/apple-touch-icon.png",
+  },
   keywords: [
     "web development agency Malaysia",
     "mobile app development agency",
