@@ -310,36 +310,78 @@ export const PROJECTS: Project[] = [
     year: "2026",
     image: "cradle",
   },
+  // {
+  //   slug: "codechoreo",
+  //   title: "CodeChoreo",
+  //   category: "Real-time Collaborative Platform",
+  //   description: "Built for teams who code together from different time zones.",
+  //   challenge:
+  //     "Distributed engineering teams needed a way to code together in real time, without the friction of fragile screen-sharing setups.",
+  //   approach:
+  //     "We built a real-time collaborative editor on Socket.IO with containerised infrastructure, designed for low-latency multi-user editing.",
+  //   result:
+  //     "A working platform that lets teams across time zones write and review code together as if they were in the same room.",
+  //   tags: ["React", "Node.js", "Socket.IO", "Render", "Docker"],
+  //   link: "https://codechoreo.onrender.com/",
+  //   year: "2026",
+  //   image: "codeChoreo",
+  // },
+  // {
+  //   slug: "gatepass",
+  //   title: "GatePass",
+  //   category: "Visitor Management Mobile App",
+  //   description: "Tighter security and less paperwork for visitor management on mobile.",
+  //   challenge:
+  //     "Manual visitor logbooks were slow, insecure, and impossible to audit. A real problem for sites that take security seriously.",
+  //   approach:
+  //     "We built a Flutter mobile app backed by Firebase, digitising check-in, host notifications, and visitor records end to end.",
+  //   result:
+  //     "A faster, more secure visitor experience that replaces paperwork with an auditable digital trail.",
+  //   tags: ["Flutter", "Firebase", "Dart"],
+  //   year: "2026",
+  //   image: "gatePass",
+  // },
   {
-    slug: "codechoreo",
-    title: "CodeChoreo",
-    category: "Real-time Collaborative Platform",
-    description: "Built for teams who code together from different time zones.",
-    challenge:
-      "Distributed engineering teams needed a way to code together in real time, without the friction of fragile screen-sharing setups.",
-    approach:
-      "We built a real-time collaborative editor on Socket.IO with containerised infrastructure, designed for low-latency multi-user editing.",
-    result:
-      "A working platform that lets teams across time zones write and review code together as if they were in the same room.",
-    tags: ["React", "Node.js", "Socket.IO", "Render", "Docker"],
-    link: "https://codechoreo.onrender.com/",
+    slug: "devit-learn",
+    title: "DevIt Learn",
+    category: "EdTech Platform",
+    description: "Project-based developer internships with real tasks and a verifiable certificate. Tracks in FDE, SDE, Frontend, Backend, GenAI and Rust.",
+    challenge: "We needed a platform to offer hands-on software engineering internships with practical project-based learning, moving away from theoretical-only approaches.",
+    approach: "We built a complete internship portal where students can enroll in tracks, complete tasks, take quizzes, and earn verifiable certificates.",
+    result: "A seamless learning experience that bridges the gap between academic learning and real-world development.",
+    tags: ["Next.js", "PostgreSQL", "TailwindCSS"],
+    link: "https://www.devitlearn.com/",
     year: "2026",
-    image: "codeChoreo",
+    image: "devitlearn",
+    imageClassName: "!object-contain !object-top bg-[#FFF6E5]",
   },
   {
-    slug: "gatepass",
-    title: "GatePass",
-    category: "Visitor Management Mobile App",
-    description: "Tighter security and less paperwork for visitor management on mobile.",
-    challenge:
-      "Manual visitor logbooks were slow, insecure, and impossible to audit. A real problem for sites that take security seriously.",
-    approach:
-      "We built a Flutter mobile app backed by Firebase, digitising check-in, host notifications, and visitor records end to end.",
-    result:
-      "A faster, more secure visitor experience that replaces paperwork with an auditable digital trail.",
-    tags: ["Flutter", "Firebase", "Dart"],
+    slug: "duebox",
+    title: "Duebox",
+    category: "Operations Platform",
+    description: "The operations platform for Malaysia's tuition centres. Billing, attendance, WhatsApp updates and compliance, handled in one place.",
+    challenge: "Tuition centres were struggling with fragmented tools for billing, attendance tracking, and parent communication, leading to administrative overhead.",
+    approach: "We built a unified platform that consolidates fee collection, attendance logging, automated WhatsApp notifications, and financial reconciliation.",
+    result: "A comprehensive operations hub that saves centre owners hours of manual work every week while improving parent communication.",
+    tags: ["Next.js", "PostgreSQL", "TailwindCSS"],
+    link: "https://duebox.my/",
     year: "2026",
-    image: "gatePass",
+    image: "duebox",
+
+  },
+  {
+    slug: "sedge",
+    title: "Sedge",
+    category: "ESG Compliance Tool",
+    description: "Turn scattered paperwork into a number a stranger will trust.",
+    challenge: "Malaysian SMEs face increasing ESG data requests from public-listed buyers, but lack the tools to easily compile and share this data.",
+    approach: "We developed a platform that takes raw bills and operational data, processing them into a Simplified ESG Disclosure Guide pack that is fully verifiable.",
+    result: "A seamless compliance tool that allows SMEs to easily generate trusted ESG figures backed by their original documents.",
+    tags: ["Next.js", "PostgreSQL", "TailwindCSS"],
+    link: "https://sedge-web.vercel.app/",
+    year: "2026",
+    image: "sedge",
+
   },
 ];
 
