@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { type ReactNode } from "react";
-import "./globals.css";
+import "../globals.css";
 import { Providers } from "@/components/providers";
 import SmoothScroller from "@/components/smooth-scroller";
 import SiteChrome from "@/components/site-chrome";

@@ -7,7 +7,7 @@ import { NAV_LINKS } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Page Not Found",
   description:
-    "The page you're looking for doesn't exist or has moved. Head back to the DevIt home page or explore our services, work, and insights.",
+    "The page you're looking for doesn't exist or has moved. Head back to the DevIt home page or explore our services, work, and blogs.",
   // 404s should never be indexed, and must not claim the home canonical.
   robots: { index: false, follow: true },
   alternates: { canonical: undefined },

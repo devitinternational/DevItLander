@@ -43,7 +43,7 @@ const footerLinks: { title: string; links: FooterLink[] }[] = [
     links: [
       { label: "Our Work", href: "/work" },
       { label: "About Us", href: "/about" },
-      { label: "Insights", href: "/insights" },
+      { label: "Blogs", href: "/blogs" },
       { label: "Get in Touch", href: "/contact" },
     ],
   },
