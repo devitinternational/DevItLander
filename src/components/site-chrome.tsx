@@ -6,6 +6,7 @@ import ScrollToTop from "@/components/scroll-to-top";
 import PageTransition from "@/components/page-transition";
 import Magnetic from "@/components/magnetic";
 import ScrollSkew from "@/components/scroll-skew";
+import GrainOverlay from "@/components/grain-overlay";
 import { useBookingModalStore } from "@/hooks/use-booking-modal";
 
 /**
@@ -22,6 +23,7 @@ export default function SiteChrome() {
       <Navbar />
       <Magnetic />
       <ScrollSkew />
+      <GrainOverlay />
       <ScrollToTop />
       <BookingModal isOpen={isOpen} onClose={closeModal} />
     </>

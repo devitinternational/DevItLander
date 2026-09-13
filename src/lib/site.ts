@@ -68,10 +68,10 @@ export const SERVICES: Service[] = [
       "Brands that stick and identities that speak. We craft visual systems, messaging, and marketing that make your company impossible to ignore.",
     tagline: "Identities that speak before you do.",
     intro:
-      "A brand is the promise people remember. We build visual systems, voice, and go-to-market assets that make ambitious companies impossible to ignore — and easy to trust.",
+      "A brand is the promise people remember. We build visual systems, voice, and go-to-market assets that make ambitious companies impossible to ignore, and easy to trust.",
     overview: [
-      "Branding is more than a logo. It's the entire impression your company leaves — the colours, the words, the feeling someone gets in the first three seconds. We start by understanding what makes you different, then translate that into a coherent identity that works everywhere your audience meets you, from your website to a single social post.",
-      "Every brand we build is documented and reusable, so your team can keep shipping on-brand long after we hand it over. You get clear guidelines, a flexible visual system, and messaging that turns first impressions into lasting trust — not a one-off design that falls apart the moment you grow.",
+      "Branding is more than a logo. It's the entire impression your company leaves, the colours, the words, the feeling someone gets in the first three seconds. We start by understanding what makes you different, then translate that into a coherent identity that works everywhere your audience meets you, from your website to a single social post.",
+      "Every brand we build is documented and reusable, so your team can keep shipping on-brand long after we hand it over. You get clear guidelines, a flexible visual system, and messaging that turns first impressions into lasting trust, not a one-off design that falls apart the moment you grow.",
     ],
     capabilities: [
       "Brand strategy & positioning",
@@ -85,17 +85,17 @@ export const SERVICES: Service[] = [
       "Messaging that converts attention into trust",
       "Assets your team can actually reuse",
     ],
-    deliverables: ["Brand guidelines", "Logo suite", "Design system", "Social templates"],
+    deliverables: ["Brand Guidelines", "Logo Suite", "Design System", "Social Templates"],
     faqs: [
       {
         question: "How long does a brand identity project take?",
         answer:
-          "A focused brand identity usually takes 2–4 weeks, depending on scope. You get a clear timeline upfront and sign off at every stage.",
+          "A focused brand identity usually takes 2 to 4 weeks, depending on scope. You get a clear timeline upfront and sign off at every stage.",
       },
       {
         question: "Do I own the final brand assets?",
         answer:
-          "Yes. Once the project is delivered and paid, every file — source artwork included — is fully yours with no licensing fees.",
+          "Yes. Once the project is delivered and paid, every file, source artwork included, is fully yours with no licensing fees.",
       },
     ],
     image: "branding",
@@ -117,9 +117,9 @@ export const SERVICES: Service[] = [
       "Clean code and a seamless experience. We build fast, responsive websites and web apps engineered to scale as your business grows.",
     tagline: "Fast, responsive, built to scale.",
     intro:
-      "We design and engineer websites and web apps that load fast, rank well, and feel effortless — from marketing sites to complex, data-heavy platforms.",
+      "We design and engineer websites and web apps that load fast, rank well, and feel effortless, from marketing sites to complex, data-heavy platforms.",
     overview: [
-      "A great website is fast, findable, and effortless to use. We build on modern foundations — React, Next.js, and TypeScript — so your site loads in milliseconds, ranks well in search, and scales cleanly as you add features. No bloated templates, no fragile plugins, no surprises six months down the line.",
+      "A great website is fast, findable, and effortless to use. We build on modern foundations like React, Next.js, and TypeScript, so your site loads in milliseconds, ranks well in search, and scales cleanly as you add features. No bloated templates, no fragile plugins, no surprises six months down the line.",
       "Whether you need a marketing site that converts or a full web application with dashboards, authentication, and integrations, we architect it to last. Performance and SEO are baked in from the first commit, not bolted on at the end, so the product you launch keeps performing as your traffic and team grow.",
     ],
     capabilities: [
@@ -134,12 +134,12 @@ export const SERVICES: Service[] = [
       "A codebase that scales without rewrites",
       "SEO-ready architecture from day one",
     ],
-    deliverables: ["Next.js / React build", "Responsive UI", "CMS integration", "Analytics setup"],
+    deliverables: ["Next.js / React Build", "Responsive UI", "CMS Integration", "Analytics Setup"],
     faqs: [
       {
         question: "How long does it take to build a website?",
         answer:
-          "A marketing website typically takes 1–3 weeks. A full web application takes longer and is scoped upfront with a detailed timeline before any work begins.",
+          "A marketing website typically takes 1 to 3 weeks. A full web application takes longer and is scoped upfront with a detailed timeline before any work begins.",
       },
       {
         question: "Which tech stack do you build on?",
@@ -168,8 +168,8 @@ export const SERVICES: Service[] = [
     intro:
       "We design and build native and cross-platform mobile apps that feel fast, look sharp, and earn a place on the home screen.",
     overview: [
-      "Mobile is where your users already are, and the bar is high — a slow, clunky app gets deleted within a day. We design for the small screen first and build with the right tools for the job, whether that's fully native for platform-specific power or Flutter and React Native when a shared codebase saves you time and money.",
-      "We handle the whole journey: product and UX design, a solid backend with real-time sync and push notifications, and submission to the App Store and Play Store. The result isn't a prototype that demos well — it's a launch-ready product that feels native, performs reliably, and earns a permanent spot on the home screen.",
+      "Mobile is where your users already are, and the bar is high, a slow, clunky app gets deleted within a day. We design for the small screen first and build with the right tools for the job, whether that's fully native for platform-specific power or Flutter and React Native when a shared codebase saves you time and money.",
+      "We handle the whole journey: product and UX design, a solid backend with real-time sync and push notifications, and submission to the App Store and Play Store. The result isn't a prototype that demos well, it's a launch-ready product that feels native, performs reliably, and earns a permanent spot on the home screen.",
     ],
     capabilities: [
       "iOS & Android apps",
@@ -183,17 +183,17 @@ export const SERVICES: Service[] = [
       "One codebase across platforms where it fits",
       "A launch-ready product, not just a prototype",
     ],
-    deliverables: ["Mobile app build", "Backend API", "Push & auth", "Store submission"],
+    deliverables: ["Mobile App Build", "Backend API", "Push & Auth", "Store Submission"],
     faqs: [
       {
         question: "How long does it take to build a mobile app?",
         answer:
-          "A full mobile app typically takes 8–16 weeks depending on complexity. You get a detailed milestone plan and sign off at each stage.",
+          "A full mobile app typically takes 8 to 16 weeks depending on complexity. You get a detailed milestone plan and sign off at each stage.",
       },
       {
         question: "Do you build native or cross-platform apps?",
         answer:
-          "Both. We recommend the right approach for your product — native for platform-specific needs, or Flutter/React Native when a shared codebase makes sense.",
+          "Both. We recommend the right approach for your product, native for platform-specific needs, or Flutter/React Native when a shared codebase makes sense.",
       },
     ],
     image: "mobile",
@@ -215,10 +215,10 @@ export const SERVICES: Service[] = [
       "Less guessing and more knowing. We improve your search rankings and turn analytics into clear decisions that drive measurable growth.",
     tagline: "Less guessing, more knowing.",
     intro:
-      "We make your product easy to find and easy to measure — improving search and AI-engine visibility while turning analytics into decisions you can act on.",
+      "We make your product easy to find and easy to measure, improving search and AI-engine visibility while turning analytics into decisions you can act on.",
     overview: [
-      "Search has changed. People still use Google, but they also ask ChatGPT, Perplexity, and AI Overviews — and those engines cite the sources that are clearest and best structured. We optimise for both: solid technical SEO and Core Web Vitals for traditional rankings, plus answer-engine optimisation (AEO) and structured data so AI tools quote you as the answer.",
-      "Visibility is only half the story. We set up analytics and conversion tracking so you can see what's actually working, then turn that data into clear decisions — what to double down on, what to cut, and where the next bit of growth is hiding. Less guessing, more knowing.",
+      "Search has changed. People still use Google, but they also ask ChatGPT, Perplexity, and AI Overviews, and those engines cite the sources that are clearest and best structured. We optimise for both: solid technical SEO and Core Web Vitals for traditional rankings, plus answer-engine optimisation (AEO) and structured data so AI tools quote you as the answer.",
+      "Visibility is only half the story. We set up analytics and conversion tracking so you can see what's actually working, then turn that data into clear decisions: what to double down on, what to cut, and where the next bit of growth is hiding. Less guessing, more knowing.",
     ],
     capabilities: [
       "Technical SEO & Core Web Vitals",
@@ -232,17 +232,17 @@ export const SERVICES: Service[] = [
       "Clear, measurable growth signals",
       "Decisions backed by data, not guesses",
     ],
-    deliverables: ["SEO audit", "Schema markup", "Analytics dashboards", "Content plan"],
+    deliverables: ["SEO Audit", "Schema Markup", "Analytics Dashboards", "Content Plan"],
     faqs: [
       {
         question: "What is answer-engine optimisation (AEO)?",
         answer:
-          "AEO optimises your content to be cited by AI search engines like ChatGPT, Perplexity, and Google AI Overviews — using structured data, clear answers, and question-shaped content.",
+          "AEO optimises your content to be cited by AI search engines like ChatGPT, Perplexity, and Google AI Overviews, using structured data, clear answers, and question-shaped content.",
       },
       {
         question: "How soon will I see SEO results?",
         answer:
-          "Technical fixes can lift rankings within weeks, while content-driven growth typically compounds over 3–6 months. We report on measurable signals throughout.",
+          "Technical fixes can lift rankings within weeks, while content-driven growth typically compounds over 3 to 6 months. We report on measurable signals throughout.",
       },
     ],
     image: "seo",
@@ -283,14 +283,14 @@ export const PROJECTS: Project[] = [
     description:
       "Your health, our priority. General practice clinic in Taman Semarak, Nilai. Part of the Mediviron network.",
     challenge:
-      "A growing clinic needed a credible, fast website that patients could trust and find — without clinical jargon getting in the way of booking a visit.",
+      "A growing clinic needed a credible, fast website that patients could trust and find, without clinical jargon getting in the way of booking a visit.",
     approach:
       "We designed a warm, accessible site with clear service information, location details, and a calm visual identity aligned with the Mediviron network.",
     result:
       "A polished web presence that helps local patients find the clinic, understand its services, and reach out with confidence.",
-    tags: ["React", "Node.js", "TailwindCSS"],
+    tags: ["Next.js", "PostgreSQL", "TailwindCSS"],
     link: "https://klinikmediviron.my/",
-    year: "2024",
+    year: "2026",
     image: "mediviron",
     imageClassName: "object-contain object-center bg-[#072635]",
   },
@@ -305,41 +305,83 @@ export const PROJECTS: Project[] = [
       "We built a soft, welcoming website with gentle motion, clear information for parents, and imagery that captures the school's character.",
     result:
       "A warm, professional site that reflects the school's values and reassures prospective parents from the first scroll.",
-    tags: ["React", "Node.js", "TailwindCSS"],
+    tags: ["Next.js", "PostgreSQL", "TailwindCSS"],
     link: "https://thecradle.co.in/",
-    year: "2024",
+    year: "2026",
     image: "cradle",
   },
+  // {
+  //   slug: "codechoreo",
+  //   title: "CodeChoreo",
+  //   category: "Real-time Collaborative Platform",
+  //   description: "Built for teams who code together from different time zones.",
+  //   challenge:
+  //     "Distributed engineering teams needed a way to code together in real time, without the friction of fragile screen-sharing setups.",
+  //   approach:
+  //     "We built a real-time collaborative editor on Socket.IO with containerised infrastructure, designed for low-latency multi-user editing.",
+  //   result:
+  //     "A working platform that lets teams across time zones write and review code together as if they were in the same room.",
+  //   tags: ["React", "Node.js", "Socket.IO", "Render", "Docker"],
+  //   link: "https://codechoreo.onrender.com/",
+  //   year: "2026",
+  //   image: "codeChoreo",
+  // },
+  // {
+  //   slug: "gatepass",
+  //   title: "GatePass",
+  //   category: "Visitor Management Mobile App",
+  //   description: "Tighter security and less paperwork for visitor management on mobile.",
+  //   challenge:
+  //     "Manual visitor logbooks were slow, insecure, and impossible to audit. A real problem for sites that take security seriously.",
+  //   approach:
+  //     "We built a Flutter mobile app backed by Firebase, digitising check-in, host notifications, and visitor records end to end.",
+  //   result:
+  //     "A faster, more secure visitor experience that replaces paperwork with an auditable digital trail.",
+  //   tags: ["Flutter", "Firebase", "Dart"],
+  //   year: "2026",
+  //   image: "gatePass",
+  // },
   {
-    slug: "codechoreo",
-    title: "CodeChoreo",
-    category: "Real-time Collaborative Platform",
-    description: "Built for teams who code together from different time zones.",
-    challenge:
-      "Distributed engineering teams needed a way to code together in real time, without the friction of fragile screen-sharing setups.",
-    approach:
-      "We built a real-time collaborative editor on Socket.IO with containerised infrastructure, designed for low-latency multi-user editing.",
-    result:
-      "A working platform that lets teams across time zones write and review code together as if they were in the same room.",
-    tags: ["React", "Node.js", "Socket.IO", "Render", "Docker"],
-    link: "https://codechoreo.onrender.com/",
-    year: "2023",
-    image: "codeChoreo",
+    slug: "devit-learn",
+    title: "DevIt Learn",
+    category: "EdTech Platform",
+    description: "Project-based developer internships with real tasks and a verifiable certificate. Tracks in FDE, SDE, Frontend, Backend, GenAI and Rust.",
+    challenge: "We needed a platform to offer hands-on software engineering internships with practical project-based learning, moving away from theoretical-only approaches.",
+    approach: "We built a complete internship portal where students can enroll in tracks, complete tasks, take quizzes, and earn verifiable certificates.",
+    result: "A seamless learning experience that bridges the gap between academic learning and real-world development.",
+    tags: ["Next.js", "PostgreSQL", "TailwindCSS"],
+    link: "https://www.devitlearn.com/",
+    year: "2026",
+    image: "devitlearn",
+    imageClassName: "!object-contain !object-top bg-[#FFF6E5]",
   },
   {
-    slug: "gatepass",
-    title: "GatePass",
-    category: "Visitor Management Mobile App",
-    description: "Tighter security and less paperwork for visitor management on mobile.",
-    challenge:
-      "Manual visitor logbooks were slow, insecure, and impossible to audit — a real problem for sites that take security seriously.",
-    approach:
-      "We built a Flutter mobile app backed by Firebase, digitising check-in, host notifications, and visitor records end to end.",
-    result:
-      "A faster, more secure visitor experience that replaces paperwork with an auditable digital trail.",
-    tags: ["Flutter", "Firebase", "Dart"],
-    year: "2023",
-    image: "gatePass",
+    slug: "duebox",
+    title: "Duebox",
+    category: "Operations Platform",
+    description: "The operations platform for Malaysia's tuition centres. Billing, attendance, WhatsApp updates and compliance, handled in one place.",
+    challenge: "Tuition centres were struggling with fragmented tools for billing, attendance tracking, and parent communication, leading to administrative overhead.",
+    approach: "We built a unified platform that consolidates fee collection, attendance logging, automated WhatsApp notifications, and financial reconciliation.",
+    result: "A comprehensive operations hub that saves centre owners hours of manual work every week while improving parent communication.",
+    tags: ["Next.js", "PostgreSQL", "TailwindCSS"],
+    link: "https://duebox.my/",
+    year: "2026",
+    image: "duebox",
+
+  },
+  {
+    slug: "sedge",
+    title: "Sedge",
+    category: "ESG Compliance Tool",
+    description: "Turn scattered paperwork into a number a stranger will trust.",
+    challenge: "Malaysian SMEs face increasing ESG data requests from public-listed buyers, but lack the tools to easily compile and share this data.",
+    approach: "We developed a platform that takes raw bills and operational data, processing them into a Simplified ESG Disclosure Guide pack that is fully verifiable.",
+    result: "A seamless compliance tool that allows SMEs to easily generate trusted ESG figures backed by their original documents.",
+    tags: ["Next.js", "PostgreSQL", "TailwindCSS"],
+    link: "https://sedge-web.vercel.app/",
+    year: "2026",
+    image: "sedge",
+
   },
 ];
 
@@ -386,7 +428,7 @@ export const FAQS: { category: string; question: string; answer: string }[] = [
     category: "Timelines",
     question: "How long does it take?",
     answer:
-      "A marketing website usually takes 1–3 weeks. A full mobile app, 8–16 weeks. You get a detailed timeline upfront, and nothing moves forward without your sign-off.",
+      "A marketing website usually takes 1 to 3 weeks. A full mobile app takes 8 to 16 weeks. You get a detailed timeline upfront, and nothing moves forward without your approval.",
   },
   {
     category: "Clients",
@@ -415,10 +457,10 @@ export const FAQS: { category: string; question: string; answer: string }[] = [
 ];
 
 export const STATS: { value: string; suffix: string; label: string }[] = [
-  { value: "10", suffix: "+", label: "Projects Delivered" },
-  { value: "98", suffix: "%", label: "Client Satisfaction" },
-  { value: "1", suffix: "+", label: "Years Experience" },
-  { value: "24", suffix: "/7", label: "Support Available" },
+  { value: "10", suffix: "+", label: "Projects shipped" },
+  { value: "4", suffix: "", label: "Industries served" },
+  { value: "3", suffix: "", label: "Countries with active clients" },
+  { value: "24", suffix: "h", label: "Median first reply" },
 ];
 
 export function getService(slug: string): Service | undefined {

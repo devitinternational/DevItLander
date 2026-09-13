@@ -27,7 +27,7 @@ export async function generateMetadata({
   const service = getService(slug);
   if (!service) return {};
   return pageMeta({
-    title: `${service.title} Agency Malaysia — ${service.tagline}`,
+    title: `${service.title}`,
     description: service.intro,
     path: `/services/${service.slug}`,
     keywords: service.seoKeywords,

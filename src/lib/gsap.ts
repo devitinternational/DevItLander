@@ -33,6 +33,25 @@ export function prefersReducedMotion(): boolean {
   );
 }
 
+/**
+ * Scroll to an in-page target through ScrollSmoother when it's active.
+ * Native scrollIntoView fights the smoother's transform (content can arrive
+ * with its ScrollTriggers unfired, leaving sections invisible), so every
+ * anchor jump must go through here. `offsetY` clears the fixed navbar.
+ */
+export function scrollToSection(target: string | Element, offsetY = 110) {
+  const el =
+    typeof target === "string" ? document.querySelector(target) : target;
+  if (!el) return;
+  const smoother = ScrollSmoother.get();
+  if (smoother) {
+    smoother.scrollTo(el, true, `top ${offsetY}px`);
+  } else {
+    const y = el.getBoundingClientRect().top + window.scrollY - offsetY;
+    window.scrollTo({ top: y, behavior: "smooth" });
+  }
+}
+
 export {
   gsap,
   useGSAP,

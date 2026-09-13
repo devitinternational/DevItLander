@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 // Branded social-share card rendered at request time. Replaces the missing
 // static /og-image.png referenced in metadata. Served at /opengraph-image.
-export const alt = "DevIt — Software Without Limits";
+export const alt = "DevIt: Software Without Limits";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

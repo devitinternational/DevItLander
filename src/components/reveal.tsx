@@ -54,7 +54,7 @@ export default function Reveal({
           delay,
           ease: "power4.out",
           stagger: 0.06,
-          scrollTrigger: { trigger: ref.current, start },
+          scrollTrigger: { trigger: ref.current, start, once: true },
         });
         return () => split.revert();
       }
@@ -69,7 +69,7 @@ export default function Reveal({
         delay,
         ease: "power3.out",
         stagger: stagger ?? 0,
-        scrollTrigger: { trigger: ref.current, start },
+        scrollTrigger: { trigger: ref.current, start, once: true },
       });
     },
     { scope: ref }

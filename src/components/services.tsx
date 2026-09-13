@@ -17,17 +17,19 @@ export default function Services() {
       <DrawDivider />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <Reveal className="text-center mb-20" stagger={0.08}>
-          <span className="text-sm font-mono text-[#fcbd1c] tracking-wider uppercase" data-testid="text-services-label">
-            <DecodeText>What we do</DecodeText>
-          </span>
-          <h2 className="font-display font-[800] text-4xl md:text-6xl lg:text-7xl mt-4 tracking-[0.01em] leading-[1.05]" data-testid="text-services-title">
-            From Ideas To <br className="sm:hidden" /> <span className="font-serif italic font-medium text-[#fcbd1c]">Impact</span>
-          </h2>
-          <p className="mt-6 text-[16px] lg:text-[18px] text-[#ECECEC] max-w-2xl mx-auto">
-            Four services, one studio, zero compromises. From the first sketch to the final
-            deploy, our team designs, builds, and ships digital products that are fast,
-            reliable, and genuinely enjoyable to use.
+        <Reveal className="grid lg:grid-cols-[1fr_auto] gap-8 lg:gap-16 items-end mb-20" stagger={0.08}>
+          <div>
+            <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground tracking-wider uppercase" data-testid="text-services-label">
+              <span className="h-px w-8 bg-[#fcbd1c]" />
+              <DecodeText>What we do</DecodeText>
+            </span>
+            <h2 className="font-display font-[800] text-4xl md:text-6xl lg:text-7xl mt-4 tracking-[0.01em] leading-[1.05]" data-testid="text-services-title">
+              From Ideas To <span className="font-serif italic font-medium text-[#fcbd1c]">Impact</span>
+            </h2>
+          </div>
+          <p className="text-[16px] lg:text-[18px] text-muted-foreground max-w-sm lg:text-right lg:pb-2">
+            Four services, one studio. From the first sketch to the final deploy, designed,
+            built, and shipped by the same team.
           </p>
         </Reveal>
 
@@ -37,12 +39,10 @@ export default function Services() {
           {SERVICES.map((service, i) => {
             const on = activeIndex === i;
             return (
-              <Link
+              <div
                 key={service.number}
-                href={`/services/${service.slug}`}
                 onMouseEnter={() => setActiveIndex(i)}
-                onFocus={() => setActiveIndex(i)}
-                className="group relative block border-b border-border/30 outline-none focus-visible:ring-2 focus-visible:ring-[#fcbd1c]/50 focus-visible:rounded-md overflow-hidden"
+                className="group relative block border-b border-border/30 overflow-hidden"
                 data-testid={`card-service-${i}`}
               >
                 {/* Giant decorative index — purely visual */}
@@ -73,7 +73,13 @@ export default function Services() {
                     )}
                     data-testid={`text-service-title-${i}`}
                   >
-                    {service.title}
+                    <Link
+                      href={`/services/${service.slug}`}
+                      className="before:absolute before:inset-0 outline-none focus-visible:ring-2 focus-visible:ring-[#fcbd1c]/50 focus-visible:rounded-md"
+                      onFocus={() => setActiveIndex(i)}
+                    >
+                      {service.title}
+                    </Link>
                   </h3>
                 </div>
 
@@ -110,7 +116,7 @@ export default function Services() {
                     </div>
                   </div>
                 </div>
-              </Link>
+              </div>
             );
           })}
         </div>
@@ -119,9 +125,8 @@ export default function Services() {
         <div className="lg:hidden flex flex-col gap-6">
           {SERVICES.map((service, i) => (
             <Reveal key={service.number} delay={i * 0.05}>
-              <Link
-                href={`/services/${service.slug}`}
-                className="relative block overflow-hidden rounded-md"
+              <div
+                className="relative block overflow-hidden rounded-md group"
                 data-testid={`card-service-mobile-${i}`}
               >
                 <Image src={img(service.image)} alt={service.title} placeholder="blur" sizes="100vw" className="w-full h-64 object-cover" />
@@ -132,11 +137,16 @@ export default function Services() {
                 <div className="absolute bottom-0 left-0 right-0 p-6">
                   <span className="font-mono text-xs text-[#fcbd1c] tracking-wider" data-testid={`text-service-mobile-number-${i}`}>{`{${service.number}}`}</span>
                   <div className="font-display font-bold text-3xl text-white mt-1" data-testid={`text-service-mobile-title-${i}`}>
-                    {service.title}
+                    <Link
+                      href={`/services/${service.slug}`}
+                      className="before:absolute before:inset-0 outline-none focus-visible:ring-2 focus-visible:ring-[#fcbd1c]/50 focus-visible:rounded-md"
+                    >
+                      {service.title}
+                    </Link>
                   </div>
-                  <p className="text-white/70 text-sm mt-2">{service.excerpt}</p>
+                  <p className="text-white/70 text-sm mt-2">{service.tagline}</p>
                 </div>
-              </Link>
+              </div>
             </Reveal>
           ))}
         </div>

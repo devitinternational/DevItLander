@@ -131,19 +131,22 @@ export default function Contact() {
       </span>
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <Reveal className="text-center mb-20" stagger={0.08}>
-          <span className="text-base font-mono text-[#fcbd1c] tracking-wider uppercase">
-            <DecodeText>Get in touch</DecodeText>
-          </span>
-          <h2
-            className="font-display font-[800] text-4xl md:text-6xl lg:text-7xl mt-4 tracking-[0.01em] leading-[1.05]"
-            data-testid="text-contact-title"
-          >
-            Ready When <span className="font-serif italic font-medium text-[#fcbd1c]">You Are</span>
-          </h2>
-          <p className="mt-6 text-[16px] lg:text-[18px] text-[#ECECEC] max-w-2xl mx-auto">
-            Drop us a message and we reply within 24 hours. Tell us about your idea, your timeline,
-            and what success looks like, and we will get back to you with clear next steps.
+        <Reveal className="grid lg:grid-cols-[1fr_auto] gap-8 lg:gap-16 items-end mb-20" stagger={0.08}>
+          <div>
+            <span className="inline-flex items-center gap-3 text-base font-mono text-muted-foreground tracking-wider uppercase">
+              <span className="h-px w-8 bg-[#fcbd1c]" />
+              <DecodeText>Get in touch</DecodeText>
+            </span>
+            <h2
+              className="font-display font-[800] text-4xl md:text-6xl lg:text-7xl mt-4 tracking-[0.01em] leading-[1.05]"
+              data-testid="text-contact-title"
+            >
+              Let's Build <span className="font-serif italic font-medium text-[#fcbd1c]">Something Great</span>
+            </h2>
+          </div>
+          <p className="text-[16px] lg:text-[18px] text-muted-foreground max-w-sm lg:text-right lg:pb-2">
+            Tell us about your idea, your timeline, and what success looks like. We reply
+            within 24 hours with clear next steps.
           </p>
         </Reveal>
 

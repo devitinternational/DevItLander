@@ -15,6 +15,9 @@ import mediviron from "@/assets/images/project-healthsync.png";
 import cradle from "@/assets/images/cradle.png";
 import codeChoreo from "@/assets/images/CodeChoreo.jpeg";
 import gatePass from "@/assets/images/gatepass.jpeg";
+import devitlearn from "@/assets/images/devitlearn.jpg";
+import duebox from "@/assets/images/duebox.png";
+import sedge from "@/assets/images/sedge.png";
 
 export const IMAGES: Record<string, StaticImageData> = {
   branding,
@@ -25,6 +28,9 @@ export const IMAGES: Record<string, StaticImageData> = {
   cradle,
   codeChoreo,
   gatePass,
+  devitlearn,
+  duebox,
+  sedge,
 };
 
 export function img(key: string): StaticImageData {

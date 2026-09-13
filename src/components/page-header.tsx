@@ -64,7 +64,10 @@ export default function PageHeader({
 
   return (
     <header ref={root} className="relative pt-40 md:pt-48 pb-16 overflow-hidden">
-      <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-[#fcbd1c] rounded-full opacity-[0.04] blur-[120px] pointer-events-none" />
+      <div
+        data-speed="0.85"
+        className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-[#fcbd1c] rounded-full opacity-[0.04] blur-[120px] pointer-events-none"
+      />
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {crumbs && crumbs.length > 0 && (
           <nav aria-label="Breadcrumb" className="mb-6" data-fade>
@@ -87,8 +90,9 @@ export default function PageHeader({
 
         <span
           data-fade
-          className="text-sm font-mono text-[#fcbd1c] tracking-wider uppercase"
+          className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground tracking-wider uppercase"
         >
+          <span className="h-px w-8 bg-[#fcbd1c]" />
           {eyebrow}
         </span>
 
