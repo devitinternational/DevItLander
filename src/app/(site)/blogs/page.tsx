@@ -3,15 +3,15 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import PageHeader from "@/components/page-header";
 import RevealCTA from "@/components/reveal-cta";
-import { getAllPosts } from "@/lib/insights";
+import { getAllPosts } from "@/lib/blogs";
 import { pageMeta, breadcrumbLd, JsonLd } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "Insights",
+  title: "Blogs — Notes on Software, Design & Growth",
   description:
     "Practical articles from the DevIt team on web development, mobile apps, design, SEO, and answer-engine optimization.",
-  path: "/insights",
+  path: "/blogs",
   keywords: ["software blog", "web development insights", "SEO articles", "AEO"],
 });
 
@@ -23,19 +23,19 @@ function formatDate(iso: string) {
   });
 }
 
-export default function InsightsPage() {
-  const posts = getAllPosts();
+export default async function InsightsPage() {
+  const posts = await getAllPosts();
 
   const itemListLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "DevIt Insights",
+    name: "DevIt Blogs",
     description: "Practical articles from the DevIt team on web development, mobile apps, design, SEO, and answer-engine optimization.",
-    url: `${SITE.url}/insights`,
+    url: `${SITE.url}/blogs`,
     itemListElement: posts.map((p, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      url: `${SITE.url}/insights/${p.slug}`,
+      url: `${SITE.url}/blogs/${p.slug}`,
       name: p.title,
     })),
   };
@@ -46,20 +46,20 @@ export default function InsightsPage() {
         data={[
           breadcrumbLd([
             { name: "Home", path: "/" },
-            { name: "Insights", path: "/insights" },
+            { name: "Blogs", path: "/blogs" },
           ]),
           itemListLd,
         ]}
       />
 
       <PageHeader
-        eyebrow="Insights"
-        title="Notes On Building"
-        highlight="Better Software"
+        eyebrow="Blogs"
+        title="Notes on building"
+        highlight="better software"
         intro="Practical writing from the DevIt team on development, design, SEO, and answer-engine optimization."
         crumbs={[
           { name: "Home", path: "/" },
-          { name: "Insights", path: "/insights" },
+          { name: "Blogs", path: "/blogs" },
         ]}
       />
 
@@ -68,7 +68,7 @@ export default function InsightsPage() {
           {posts.map((p) => (
             <Link
               key={p.slug}
-              href={`/insights/${p.slug}`}
+              href={`/blogs/${p.slug}`}
               className="group block py-8 first:pt-0 transition-transform duration-300 hover:translate-x-2"
             >
               <div className="flex items-center gap-3 text-xs font-mono text-muted-foreground">

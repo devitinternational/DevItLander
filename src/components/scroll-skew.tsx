@@ -14,7 +14,7 @@ import { gsap, useGSAP, ScrollTrigger, prefersReducedMotion } from "@/lib/gsap";
  */
 export default function ScrollSkew() {
   const pathname = usePathname();
-  const idle = useRef<ReturnType<typeof setTimeout>>();
+  const idle = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useGSAP(
     () => {

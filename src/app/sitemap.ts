@@ -1,8 +1,8 @@
 import { MetadataRoute } from "next";
 import { SITE, SERVICES, PROJECTS } from "@/lib/site";
-import { getAllPosts } from "@/lib/insights";
+import { getAllPosts } from "@/lib/blogs";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   const entry = (
     path: string,
@@ -24,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...PROJECTS.map((p) => entry(`/work/${p.slug}`, 0.7)),
     entry("/about", 0.7),
     entry("/contact", 0.7),
-    entry("/insights", 0.8, "weekly"),
-    ...getAllPosts().map((p) => entry(`/insights/${p.slug}`, 0.6, "monthly", new Date(p.date))),
+    entry("/blogs", 0.8, "weekly"),
+    ...(await getAllPosts()).map((p) => entry(`/blogs/${p.slug}`, 0.6, "monthly", new Date(p.updated ?? p.date))),
   ];
 }

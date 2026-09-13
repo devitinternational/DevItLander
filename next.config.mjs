@@ -24,6 +24,11 @@ const nextConfig = {
   reactStrictMode: true,
   async redirects() {
     return [
+      // The blog moved from /insights to /blogs. Both posts were already
+      // indexed at the old paths, so redirect permanently rather than 404 —
+      // this preserves their ranking and any inbound links.
+      { source: "/insights", destination: "/blogs", permanent: true },
+      { source: "/insights/:slug*", destination: "/blogs/:slug*", permanent: true },
       {
         source: "/:path*",
         has: [{ type: "host", value: "devitinternational.com" }],

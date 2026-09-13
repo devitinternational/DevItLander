@@ -17,3 +17,5 @@ next-env.d.ts
 
 # Playwright MCP scratch output
 .playwright-mcp/
+# Sanity Studio local runtime artifacts
+.sanity/
