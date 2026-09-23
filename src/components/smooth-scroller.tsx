@@ -26,7 +26,9 @@ export default function SmoothScroller({ children }: { children: React.ReactNode
         content: content.current!,
         smooth: 1.2,
         effects: true, // enables data-speed / data-lag parallax attributes
-        normalizeScroll: true,
+        // allowNestedScroll lets inner scrollables (legal dialog, modals)
+        // receive wheel/touch natively instead of the page hijacking them.
+        normalizeScroll: { debounce: true, allowNestedScroll: true },
         smoothTouch: 0.1,
       });
 
