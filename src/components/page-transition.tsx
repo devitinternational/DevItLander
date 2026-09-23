@@ -58,7 +58,7 @@ export default function PageTransition() {
         className="absolute inset-0 flex items-center justify-center"
         style={{ opacity: 0 }}
       >
-        <Image src={logo} alt="DevIt Loading Logo" className="h-24 w-auto object-contain" />
+        <Image src={logo} alt="DevIt Loading Logo" sizes="96px" loading="eager" className="h-24 w-auto object-contain" />
       </div>
     </div>
   );

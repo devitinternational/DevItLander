@@ -26,7 +26,14 @@ export default function Magnetic() {
 
       const xTo = gsap.quickTo(el, "x", { duration: 0.5, ease: "power3.out" });
       const yTo = gsap.quickTo(el, "y", { duration: 0.5, ease: "power3.out" });
-      const sTo = gsap.quickTo(el, "scale", { duration: 0.4, ease: "power3.out" });
+      // quickTo needs a single property — "scale" is a shorthand, so drive the
+      // two axes separately.
+      const sxTo = gsap.quickTo(el, "scaleX", { duration: 0.4, ease: "power3.out" });
+      const syTo = gsap.quickTo(el, "scaleY", { duration: 0.4, ease: "power3.out" });
+      const sTo = (v: number) => {
+        sxTo(v);
+        syTo(v);
+      };
 
       const move = (e: PointerEvent) => {
         const r = el.getBoundingClientRect();
