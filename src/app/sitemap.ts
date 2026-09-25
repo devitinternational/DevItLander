@@ -2,6 +2,11 @@ import { MetadataRoute } from "next";
 import { SITE, SERVICES, PROJECTS } from "@/lib/site";
 import { getAllPosts } from "@/lib/blogs";
 
+// Without this the sitemap is emitted as a fully static file on Vercel and the
+// `blogs` tag revalidation never reaches it, so new posts only appeared after a
+// redeploy. ISR lets the Sanity webhook refresh it, with an hourly fallback.
+export const revalidate = 3600;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   const entry = (

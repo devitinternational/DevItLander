@@ -463,6 +463,18 @@ export const STATS: { value: string; suffix: string; label: string }[] = [
   { value: "24", suffix: "h", label: "Median first reply" },
 ];
 
+/**
+ * Blog tags surfaced on each service page. Posts link up to their service page;
+ * this links back down, so every post sits in a two-way cluster with the page
+ * it supports. Values must match TAGS in src/sanity/schemaTypes/blog.ts.
+ */
+export const SERVICE_BLOG_TAGS: Record<string, string[]> = {
+  branding: ["Branding", "Design"],
+  "web-development": ["Web Development", "Performance"],
+  "mobile-apps": ["Mobile Apps"],
+  "seo-analytics": ["SEO", "AEO", "Performance"],
+};
+
 export function getService(slug: string): Service | undefined {
   return SERVICES.find((s) => s.slug === slug);
 }

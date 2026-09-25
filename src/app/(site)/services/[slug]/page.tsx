@@ -5,7 +5,8 @@ import { Check, ArrowRight } from "lucide-react";
 import PageHeader from "@/components/page-header";
 import RevealCTA from "@/components/reveal-cta";
 import FaqList from "@/components/faq-list";
-import { SERVICES, getService } from "@/lib/site";
+import { SERVICES, SERVICE_BLOG_TAGS, getService } from "@/lib/site";
+import { getRelatedPosts } from "@/lib/blogs";
 import {
   pageMeta,
   breadcrumbLd,
@@ -44,6 +45,7 @@ export default async function ServiceDetailPage({
   if (!service) notFound();
 
   const path = `/services/${service.slug}`;
+  const posts = await getRelatedPosts("", SERVICE_BLOG_TAGS[service.slug] ?? [], 4);
 
   return (
     <>
@@ -132,6 +134,29 @@ export default async function ServiceDetailPage({
         </h2>
         <FaqList faqs={service.faqs} />
       </section>
+
+      {posts.length ? (
+        <section className="max-w-3xl mx-auto px-6 lg:px-8 pb-24">
+          <h2 className="font-display font-bold text-2xl md:text-3xl tracking-tight">
+            From the blog
+          </h2>
+          <ul className="mt-8 divide-y divide-border/40 border-t border-border/40">
+            {posts.map((p) => (
+              <li key={p.slug}>
+                <Link
+                  href={`/blogs/${p.slug}`}
+                  className="group block py-6 transition-transform duration-300 hover:translate-x-1"
+                >
+                  <span className="font-display font-semibold text-lg group-hover:text-[#fcbd1c] transition-colors">
+                    {p.title}
+                  </span>
+                  <span className="block text-sm text-muted-foreground mt-1">{p.description}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       <section className="max-w-7xl mx-auto px-6 lg:px-8 pb-8">
         <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-muted-foreground">

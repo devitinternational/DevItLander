@@ -12,14 +12,21 @@
 ## Work
 
 - [Klinik Mediviron](https://www.devitinternational.com/work/klinik-mediviron): Healthcare clinic website, part of the Mediviron network.
-- [The Cradle](https://www.devitinternational.com/work/the-cradle): Montessori school website.
-- [CodeChoreo](https://www.devitinternational.com/work/codechoreo): Real-time collaborative coding platform (Socket.IO, Docker).
-- [GatePass](https://www.devitinternational.com/work/gatepass): Visitor-management mobile app (Flutter, Firebase).
+- [The Cradle](https://www.devitinternational.com/work/the-cradle): Montessori school website, Mysuru, India.
+- [DevIt Learn](https://www.devitinternational.com/work/devit-learn): Project-based developer internship platform with verifiable certificates.
+- [Duebox](https://www.devitinternational.com/work/duebox): Operations platform for Malaysian tuition centres: billing, attendance and WhatsApp updates.
+- [Sedge](https://www.devitinternational.com/work/sedge): ESG compliance tool that turns SME bills into a verifiable Simplified ESG Disclosure Guide pack.
 
-## Insights
+## Blog
 
-- [How long does it take to build a website?](https://www.devitinternational.com/insights/how-long-does-it-take-to-build-a-website)
-- [What is answer engine optimization (AEO)?](https://www.devitinternational.com/insights/what-is-answer-engine-optimization)
+- [All posts](https://www.devitinternational.com/blogs) (RSS: https://www.devitinternational.com/blogs/feed.xml)
+- [Website cost in Malaysia and India (2026)](https://www.devitinternational.com/blogs/website-cost-malaysia-india)
+- [App development cost in Malaysia and India](https://www.devitinternational.com/blogs/app-development-cost-malaysia-india)
+- [Flutter vs React Native: which to pick in 2026](https://www.devitinternational.com/blogs/flutter-vs-react-native)
+- [Next.js vs WordPress for a business website](https://www.devitinternational.com/blogs/next-js-vs-wordpress)
+- [Brand guidelines: what to include (checklist)](https://www.devitinternational.com/blogs/brand-guidelines-checklist)
+- [How long does it take to build a website?](https://www.devitinternational.com/blogs/how-long-does-it-take-to-build-a-website)
+- [What is answer engine optimization (AEO)?](https://www.devitinternational.com/blogs/what-is-answer-engine-optimization)
 
 ## Contact
 
