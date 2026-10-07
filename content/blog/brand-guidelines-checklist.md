@@ -5,7 +5,7 @@ keyword: what to include in brand guidelines
 description: What to include in brand guidelines: logo, colour, type, voice and templates, plus multilingual and trademark rules for brands in Malaysia and India.
 tags: Branding, Design
 publishedAt: 2026-09-26T00:05:00+08:00
-updatedAt:
+updatedAt: 2026-10-08T00:57:00+08:00
 author:
 footnote:
 ---
@@ -18,7 +18,7 @@ Brand guidelines let people who aren't you produce work that looks and sounds li
 
 Most small and mid-sized businesses need 10 to 20 pages, not 80. A long document nobody opens protects the brand less than a short one everyone uses.
 
-When we deliver a [brand identity](/services/branding), the guidelines ship with the logo files, a design system and social templates, because a logo on its own doesn't tell anyone how to use it.
+When we deliver a [brand identity](/services/branding), the guidelines ship with the logo files, a design system and social templates, because a logo on its own doesn't tell anyone how to use it. If you're still budgeting for the logo itself, our [logo design cost guide](/blogs/logo-design-cost-malaysia-india) has RM and ₹ ranges.
 
 ## The checklist
 

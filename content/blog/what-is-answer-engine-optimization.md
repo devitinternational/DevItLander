@@ -5,7 +5,7 @@ keyword: answer engine optimization
 description: Answer engine optimisation (AEO) explained: how to get quoted by Google AI Overviews, ChatGPT and Perplexity, with steps for Malaysia and India.
 tags: AEO, SEO
 publishedAt: 2026-06-02T10:00:00+08:00
-updatedAt: 2026-09-25T23:00:00+08:00
+updatedAt: 2026-10-08T00:57:00+08:00
 author:
 footnote:
 ---
@@ -75,7 +75,7 @@ There's no single AEO dashboard yet, so combine three signals.
 
 It can't guarantee a citation. AI tools pick from pages they already trust, and big platforms take a large share: Pew found Wikipedia, YouTube and Reddit made up 15% of the sources listed in AI summaries.
 
-Small businesses win on specific questions the giants don't answer well: local prices, local regulations, niche comparisons, first-hand experience. That's where to focus.
+Small businesses win on specific questions the giants don't answer well: local prices, local regulations, niche comparisons, first-hand experience. That's where to focus, and it's what a good retainer should pay for. Our [SEO cost guide](/blogs/seo-cost-malaysia-india) breaks down what that costs in Malaysia and India.
 
 AEO is part of our [SEO and analytics](/services/seo-analytics) work, and it's cheapest to add while a site is being built, before the structure is set. If a build is coming up, our guide on [how long it takes to build a website](/blogs/how-long-does-it-take-to-build-a-website) covers when to plan it. To see where your site stands today, [get in touch](/contact).
 

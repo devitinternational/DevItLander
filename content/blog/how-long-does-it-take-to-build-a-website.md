@@ -5,7 +5,7 @@ keyword: how long does it take to build a website
 description: Marketing sites take 1 to 3 weeks and web apps 6 to 16. What drives a website timeline in Malaysia and India, phase by phase, and how to keep it short.
 tags: Web Development, Business
 publishedAt: 2026-05-12T10:00:00+08:00
-updatedAt: 2026-09-25T23:00:00+08:00
+updatedAt: 2026-10-08T00:57:00+08:00
 author:
 footnote:
 ---
@@ -95,7 +95,7 @@ A new site doesn't appear in search results the moment it goes live. Google says
 
 You can speed up discovery. Submit your [XML sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) in Google Search Console on launch day, link to the new site from your social profiles and Google Business Profile, and make sure the old site's URLs redirect to the new ones so you keep whatever rankings you had.
 
-If search traffic is the point of the site, plan the [SEO setup](/services/seo-analytics) alongside the build instead of after it. Choosing the platform matters here too: our [Next.js vs WordPress comparison](/blogs/next-js-vs-wordpress) covers the trade-offs.
+If search traffic is the point of the site, plan the [SEO setup](/services/seo-analytics) alongside the build instead of after it. Our [SEO cost guide](/blogs/seo-cost-malaysia-india) covers what ongoing SEO costs in each market. Choosing the platform matters here too: our [Next.js vs WordPress comparison](/blogs/next-js-vs-wordpress) covers the trade-offs.
 
 For a timeline on your own site, [send us the brief](/contact). We'll come back with a realistic range, usually within a day.
 

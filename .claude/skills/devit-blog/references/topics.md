@@ -30,7 +30,7 @@ Format: `keyword` | working title | service | intent | market angle
 ### SEO and AEO
 - `core web vitals` | Core Web Vitals for business owners in Malaysia and India | seo, web | informational | head term owned by Google/web.dev: narrow it (e.g. "why is my website slow", "core web vitals wordpress"). Verified sources: web.dev/articles/vitals (LCP 2.5s, INP 200ms, CLS 0.1 at p75), web.dev/blog/inp-cwv-march-12 (INP replaced FID 12 Mar 2024), almanac.httparchive.org/en/2025/performance (48% mobile / 56% desktop origins pass; 62% mobile good LCP; 16-17% lazy-load LCP image; 62% unsized images), developers.google.com/search/docs/appearance/page-experience (used in ranking; relevance still wins)
 - `local seo malaysia` | Local SEO for Malaysian businesses: Google Business Profile | seo | informational | Malay/English listings, reviews
-- `how long does seo take` | How long does SEO take to work? | seo | informational | realistic timelines, what moves first
+- `how long does seo take` | How long does SEO take for a new website? | seo | informational | head term owned by Ahrefs/Semrush/SEL (checked 2026-10-07): narrow to new sites or a local angle; timeline basics already sit in seo-cost-malaysia-india, so don't duplicate them. The popular Google "four months to a year" quote is from a video we couldn't verify, so don't use it
 - `what is llms.txt` | What is llms.txt and do you need one? | aeo | informational | honest take on adoption
 - `schema markup for small business` | Schema markup for small business websites | seo | informational | LocalBusiness, FAQ, Product
 - `multilingual seo hreflang` | SEO for multilingual sites: English, Malay, Hindi | seo | informational | hreflang, separate URLs, translation quality
@@ -40,8 +40,7 @@ Format: `keyword` | working title | service | intent | market angle
 - `ga4 setup` | GA4 setup for small business websites | seo | informational | consent under PDPA/DPDP, key events
 
 ### Branding and design
-- `logo design cost` | How much does a logo cost in Malaysia and India? | branding | commercial | RM and ₹, what you should get
-- `rebranding` | When a rebrand is worth it (and when it isn't) | branding | informational | trademark checks with MyIPO and IP India
+- `rebranding` | When a rebrand is worth it (and when it isn't) | branding | informational | trademark checks with MyIPO and IP India. Verified: IP India TM-A fee ₹4,500/class (individual, startup, small enterprise e-filing), ₹9,000 others (ipindia.gov.in/pages/trade-marks/learn/forms-and-official-fees). myipo.gov.my blocks automated fetches, so Malaysian fees can't be verified
 - `multilingual design` | Designing for Malay, Chinese, Tamil and Hindi readers | design | informational | scripts, line length, font support
 - `ui vs ux` | UI vs UX: what each one does | design | informational | who to hire for what
 - `brand colours accessibility` | Choosing brand colours that pass contrast checks | branding, design | informational | WCAG ratios
@@ -63,3 +62,5 @@ Format: `keyword` | working title | service | intent | market angle
 | 2026-09-25 | app-development-cost-malaysia-india | app development cost malaysia india |
 | 2026-09-25 | next-js-vs-wordpress | next.js vs wordpress |
 | 2026-09-25 | brand-guidelines-checklist | what to include in brand guidelines |
+| 2026-10-07 | seo-cost-malaysia-india | seo cost malaysia india |
+| 2026-10-07 | logo-design-cost-malaysia-india | logo design cost malaysia india |
