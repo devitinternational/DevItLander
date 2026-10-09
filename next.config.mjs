@@ -50,6 +50,13 @@ const nextConfig = {
         source: "/:path*",
         headers: securityHeaders,
       },
+      // Self-hosted fonts were served with max-age=0, so every repeat visit
+      // revalidated five font files before text could render. The names
+      // aren't content-hashed: if a font file ever changes, rename it.
+      {
+        source: "/fonts/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
     ];
   },
 };
