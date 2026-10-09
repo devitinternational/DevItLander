@@ -2,10 +2,12 @@ import { MetadataRoute } from "next";
 import { SITE, SERVICES, PROJECTS } from "@/lib/site";
 import { getAllPosts } from "@/lib/blogs";
 
-// Without this the sitemap is emitted as a fully static file on Vercel and the
-// `blogs` tag revalidation never reaches it, so new posts only appeared after a
-// redeploy. ISR lets the Sanity webhook refresh it, with an hourly fallback.
-export const revalidate = 3600;
+// Rendered per request. As a static or ISR route on Vercel, the sitemap kept
+// serving its build-time copy (neither the `blogs` tag nor `revalidate = 3600`
+// refreshed it), so new posts were missing until the next deploy. Crawlers
+// fetch it a few times a day, so the extra Sanity query is negligible. The
+// RSS feed is dynamic for the same reason and has always been current.
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
