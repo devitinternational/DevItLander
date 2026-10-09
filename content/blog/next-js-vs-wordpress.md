@@ -5,7 +5,7 @@ keyword: next.js vs wordpress
 description: Next.js vs WordPress for a business website in Malaysia or India: speed, security, editing and three-year cost compared, with a checklist to decide.
 tags: Web Development, Performance
 publishedAt: 2026-09-26T00:06:00+08:00
-updatedAt:
+updatedAt: 2026-10-09T15:57:00+08:00
 author:
 footnote: Usage, performance and security figures checked in September 2026.
 ---
@@ -35,6 +35,8 @@ Where the server sits matters for both. For a WordPress site, pick a host with s
 WordPress's weak point is plugins. Patchstack's [State of WordPress Security in 2026](https://patchstack.com/whitepaper/state-of-wordpress-security-in-2026/) counted 11,334 new vulnerabilities in the WordPress ecosystem during 2025, up 42% on 2024. 91% were in plugins, 9% in themes, and only 6 in WordPress core.
 
 Speed of patching is the real risk. Patchstack found 46% of those vulnerabilities had no fix available when they went public, and heavily targeted ones were mass-exploited a median of 5 hours after disclosure. A WordPress site needs someone updating it every week, not every quarter.
+
+Our [website maintenance cost guide](/blogs/website-maintenance-cost-malaysia-india) covers what that costs in Malaysia and India.
 
 Next.js has fewer moving parts to attack, because there's no plugin marketplace and many pages are static files. It isn't immune.
 

@@ -7,9 +7,7 @@ Format: `keyword` | working title | service | intent | market angle
 ## Backlog
 
 ### Web development
-- `ecommerce website cost` | How much does an e-commerce site cost in Malaysia and India? | web | commercial | RM and ₹ tiers, payment gateway fees (FPX, UPI)
-- `shopify vs woocommerce` | Shopify vs WooCommerce for Malaysian and Indian stores | web | comparison | local gateways, SST/GST on plans, shipping integrations
-- `website maintenance cost` | What website maintenance costs per month | web | commercial | RM and ₹ retainers, what's included
+- `shopify vs woocommerce` | Shopify vs WooCommerce for Malaysian and Indian stores | web | comparison | local gateways, SST/GST on plans, shipping integrations. Verified 2026-10-09: Shopify Payments unavailable in MY and IN (third-party fee always applies: 2%/1%/0.6%); MY billed in USD (Basic US$19 yearly), IN Basic ₹1,499 yearly; Grow break-even vs Basic ≈ RM12,300 or ₹4.1 lakh monthly sales. Link, don't repeat, ecommerce-website-cost-malaysia-india
 - `how to accept online payments on website` | Accepting online payments: FPX, DuitNow, UPI | web | informational | gateway options per country, onboarding paperwork, fees
 - `website redesign checklist` | Redesigning a website without losing SEO | web, seo | informational | redirects, content parity
 - `headless cms` | What is a headless CMS and when you need one | web | informational | Sanity vs WordPress for small teams
@@ -64,3 +62,5 @@ Format: `keyword` | working title | service | intent | market angle
 | 2026-09-25 | brand-guidelines-checklist | what to include in brand guidelines |
 | 2026-10-07 | seo-cost-malaysia-india | seo cost malaysia india |
 | 2026-10-07 | logo-design-cost-malaysia-india | logo design cost malaysia india |
+| 2026-10-09 | ecommerce-website-cost-malaysia-india | ecommerce website cost malaysia india |
+| 2026-10-09 | website-maintenance-cost-malaysia-india | website maintenance cost malaysia india |

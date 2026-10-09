@@ -5,7 +5,7 @@ keyword: website cost malaysia india
 description: Website cost in Malaysia and India for 2026, in RM and ₹: DIY, freelancer, studio and custom builds, plus the hosting, tax and content costs quotes skip.
 tags: Web Development, Business
 publishedAt: 2026-09-26T00:09:00+08:00
-updatedAt: 2026-10-08T00:57:00+08:00
+updatedAt: 2026-10-09T15:57:00+08:00
 author:
 footnote: Prices checked in September 2026 against published price guides and vendor pricing pages. Exchange rate used: RM1 to about ₹23.5. Prices move, so treat these as ranges, not quotes.
 ---
@@ -19,7 +19,7 @@ These ranges come from 2026 price guides published by agencies in both countries
 - **DIY builder**: from about RM426 a year in Malaysia, or about ₹18,000 a year in India on Shopify Basic.
 - **Freelancer, template-based**: RM1,500 to RM5,000, or ₹15,000 to ₹50,000.
 - **Small studio, custom design**: RM6,000 to RM15,000, or ₹80,000 to ₹1,50,000.
-- **E-commerce store**: RM8,000 to RM25,000, or ₹60,000 to ₹2,50,000 for most small and mid-sized shops.
+- **E-commerce store**: RM8,000 to RM20,000, or ₹1,50,000 to ₹5,00,000, for a professional small or mid-sized shop. Template stores start lower.
 - **Web app or platform**: RM30,000 and up, or ₹5,00,000 and up.
 
 The gap between the bottom and top of each band is mostly scope. A five-page site with your own photos and copy sits at the bottom. Twenty pages, two languages and a booking system sit at the top.
@@ -46,7 +46,7 @@ The extra money goes into the parts that decide whether the site brings in work:
 
 ### E-commerce stores
 
-Shops cost more because every product type, variant, shipping rule and payment method is something to build and test. Most small and mid-sized stores land between RM8,000 and RM25,000 in Malaysia, or ₹60,000 and ₹2,50,000 in India.
+Shops cost more because every product type, variant, shipping rule and payment method is something to build and test. A professional small or mid-sized store lands between RM8,000 and RM20,000 in Malaysia, or ₹1,50,000 and ₹5,00,000 in India. Our [ecommerce website cost guide](/blogs/ecommerce-website-cost-malaysia-india) breaks down platform and per-sale fees too.
 
 Payments are where the two markets differ most. Malaysian shoppers expect FPX online banking, DuitNow QR and e-wallets like Touch 'n Go. Indian shoppers expect UPI, usually through a gateway such as Razorpay, and each gateway has its own onboarding paperwork.
 
@@ -72,7 +72,7 @@ A build quote is rarely the full bill. These are the lines that surprise people 
 
 - **Tax**: IT services from an SST-registered Malaysian provider carry 8% service tax, in force since 1 March 2024 according to [KPMG Malaysia](https://kpmg.com/my/en/home/insights/2024/01/proposed-increase-in-service-tax-rate-and-expansion-of-taxable-services.html). In India, web development is charged at the [18% standard GST rate](https://www.ey.com/en_in/technical/alerts-hub/2025/09/gst-council-announces-major-rate-rationalization-and-trade-facilitation-measures). A RM10,000 quote becomes RM10,800; a ₹1,00,000 quote becomes ₹1,18,000.
 - **Hosting**: GoDaddy lists shared hosting in Malaysia at RM10.99 to RM49.99 a month. Custom sites often run on managed cloud hosting priced by usage instead.
-- **Maintenance**: GoDaddy puts ongoing care at RM50 to RM500 or more a month in Malaysia. Indian retainers are usually lower in ₹ terms, for the same salary reasons.
+- **Maintenance**: GoDaddy puts ongoing care at RM50 to RM500 or more a month in Malaysia. Indian retainers are usually lower in ₹ terms, for the same salary reasons. Our [website maintenance cost guide](/blogs/website-maintenance-cost-malaysia-india) covers what a plan should include.
 - **Content**: copywriting, translation and photography. If nobody has written the words yet, that's a real cost, in money or in weeks. If you don't have a logo yet, see our [logo design cost guide](/blogs/logo-design-cost-malaysia-india).
 - **SSL**: free on most modern hosts through Let's Encrypt. Don't pay extra for a basic certificate.
 - **Payment fees**: a percentage per transaction on every sale, on top of any platform fee.
