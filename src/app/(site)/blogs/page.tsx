@@ -8,9 +8,9 @@ import { pageMeta, breadcrumbLd, JsonLd } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "Blogs — Notes on Software, Design & Growth",
+  title: "Blog: Web, App & SEO Guides for Malaysia & India",
   description:
-    "Practical articles from the DevIt team on web development, mobile apps, design, SEO, and answer-engine optimization.",
+    "Practical guides on website, app, branding and SEO costs and decisions for businesses in Malaysia and India, with prices in RM and ₹.",
   path: "/blogs",
   keywords: ["software blog", "web development insights", "SEO articles", "AEO"],
 });

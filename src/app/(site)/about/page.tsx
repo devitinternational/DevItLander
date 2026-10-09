@@ -8,9 +8,9 @@ import { STATS, SITE } from "@/lib/site";
 import { pageMeta, breadcrumbLd, JsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "About DevIt",
+  title: "About Us: Software Studio in Malaysia",
   description:
-    "DevIt is an international software development studio based in Malaysia, partnering with startups and established brands worldwide on branding, web, mobile, and SEO.",
+    "DevIt is a software studio based in Malaysia, building websites, apps and brands for clients in Malaysia, India and beyond. How we work and what we value.",
   path: "/about",
   keywords: [
     "about DevIt International",

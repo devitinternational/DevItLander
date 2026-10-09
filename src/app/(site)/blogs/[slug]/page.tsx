@@ -9,7 +9,7 @@ import ArticleActions from "@/components/article-actions";
 import { getAllSlugs, getPost, getRelatedPosts, type PostMeta } from "@/lib/blogs";
 import { urlFor } from "@/sanity/lib/image";
 import { SITE } from "@/lib/site";
-import { pageMeta, breadcrumbLd, faqLd, JsonLd } from "@/lib/seo";
+import { pageMeta, breadcrumbLd, faqLd, JsonLd, ORG_ID } from "@/lib/seo";
 
 export async function generateStaticParams() {
   return (await getAllSlugs()).map((slug) => ({ slug }));
@@ -31,41 +31,57 @@ export async function generateMetadata({
     keywords: post.meta.tags,
   });
 
-  // A per-post cover beats the site-wide OG image for social click-through.
-  if (post.meta.coverImage) {
-    const url = urlFor(post.meta.coverImage).width(1200).height(630).fit("crop").url();
-    meta.openGraph = {
-      ...meta.openGraph,
-      images: [{ url, width: 1200, height: 630, alt: post.meta.title }],
-    };
-    meta.twitter = { ...meta.twitter, images: [url] };
-  }
+  // Every post gets its own share image: the Sanity cover if there is one,
+  // otherwise the generated title card. Unique images lift social
+  // click-through and give the Article schema the image Google recommends.
+  const url = postImage(post.meta);
+  meta.openGraph = {
+    ...meta.openGraph,
+    type: "article",
+    publishedTime: post.meta.date,
+    modifiedTime: post.meta.updated ?? post.meta.date,
+    tags: post.meta.tags,
+    images: [{ url, width: 1200, height: 630, alt: post.meta.title }],
+  };
+  meta.twitter = { ...meta.twitter, images: [url] };
   return meta;
 }
 
+function postImage(meta: PostMeta) {
+  return meta.coverImage
+    ? urlFor(meta.coverImage).width(1200).height(630).fit("crop").url()
+    : `${SITE.url}/blogs/${meta.slug}/og-image`;
+}
+
 function articleLd(meta: PostMeta) {
+  const url = `${SITE.url}/blogs/${meta.slug}`;
   return {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
     headline: meta.title,
     description: meta.description,
+    // The lede is the 40-55 word direct answer; exposing it as the abstract
+    // gives answer engines a clean, self-contained summary to quote.
+    abstract: meta.lede,
     datePublished: meta.date,
     dateModified: meta.updated ?? meta.date,
-    url: `${SITE.url}/blogs/${meta.slug}`,
+    url,
+    inLanguage: "en",
     keywords: meta.tags.join(", "),
-    ...(meta.coverImage
-      ? { image: urlFor(meta.coverImage).width(1200).height(630).fit("crop").url() }
-      : {}),
+    image: postImage(meta),
     author: meta.author
-      ? { "@type": "Person", name: meta.author }
-      : { "@type": "Organization", name: SITE.name, url: SITE.url },
+      ? { "@type": "Person", name: meta.author, worksFor: { "@id": ORG_ID } }
+      : { "@type": "Organization", "@id": ORG_ID, name: SITE.name, url: SITE.url },
     publisher: {
       "@type": "Organization",
+      "@id": ORG_ID,
       name: SITE.name,
       url: SITE.url,
       logo: { "@type": "ImageObject", url: `${SITE.url}/logo.png` },
     },
-    mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE.url}/blogs/${meta.slug}` },
+    isPartOf: { "@type": "Blog", "@id": `${SITE.url}/blogs#blog`, name: "DevIt Blog", url: `${SITE.url}/blogs` },
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
   };
 }
 

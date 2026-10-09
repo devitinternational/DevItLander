@@ -8,9 +8,9 @@ import { SERVICES } from "@/lib/site";
 import { pageMeta, breadcrumbLd, JsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Services",
+  title: "Web, App, Branding & SEO Services",
   description:
-    "DevIt's services: branding & marketing, web development, mobile apps, and SEO & analytics. One studio that designs, builds, and ships digital products end to end.",
+    "Branding, web development, mobile apps and SEO from one studio, for businesses in Malaysia and India. See what each service includes and how long it takes.",
   path: "/services",
   keywords: [
     "software development services",

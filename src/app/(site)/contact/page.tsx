@@ -6,9 +6,9 @@ import { FAQS, SITE } from "@/lib/site";
 import { pageMeta, breadcrumbLd, faqLd, JsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Contact DevIt",
+  title: "Contact Us: Start a Web or App Project",
   description:
-    "Get in touch with DevIt. Tell us about your idea, your timeline, and what success looks like. We reply within 24 hours.",
+    "Tell us about your website, app or brand project in Malaysia or India: what it's for, your timeline and budget. We reply within 24 hours.",
   path: "/contact",
   keywords: ["contact DevIt", "hire software studio", "start a project", "book a call"],
 });

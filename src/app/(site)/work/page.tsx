@@ -11,9 +11,9 @@ import { pageMeta, breadcrumbLd, JsonLd } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = pageMeta({
-  title: "Our Work",
+  title: "Our Work: Web & App Case Studies",
   description:
-    "Selected projects from DevIt: healthcare platforms, real-time collaboration tools, mobile apps, and more. See what we've designed, built, and shipped.",
+    "Case studies from DevIt: clinic and school websites, an edtech platform, a tuition centre operations system and an ESG tool, in Malaysia and India.",
   path: "/work",
   keywords: ["software portfolio", "case studies", "web development projects", "app development work"],
 });

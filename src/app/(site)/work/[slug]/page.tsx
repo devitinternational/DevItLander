@@ -7,7 +7,7 @@ import PageHeader from "@/components/page-header";
 import RevealCTA from "@/components/reveal-cta";
 import Parallax from "@/components/parallax";
 import ClipReveal from "@/components/clip-reveal";
-import { PROJECTS, getProject } from "@/lib/site";
+import { PROJECTS, PROJECT_META_DESCRIPTION, getProject } from "@/lib/site";
 import { img } from "@/lib/images";
 import { SITE } from "@/lib/site";
 import { pageMeta, breadcrumbLd, JsonLd } from "@/lib/seo";
@@ -26,8 +26,8 @@ export async function generateMetadata({
   const project = getProject(slug);
   if (!project) return {};
   return pageMeta({
-    title: `${project.title}`,
-    description: project.description,
+    title: `${project.title}: ${project.category} Case Study`,
+    description: PROJECT_META_DESCRIPTION[project.slug] ?? project.description,
     path: `/work/${project.slug}`,
     keywords: [project.title, project.category, ...project.tags],
   });

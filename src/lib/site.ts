@@ -97,6 +97,11 @@ export const SERVICES: Service[] = [
         answer:
           "Yes. Once the project is delivered and paid, every file, source artwork included, is fully yours with no licensing fees.",
       },
+      {
+        question: "How much does logo and brand design cost in Malaysia and India?",
+        answer:
+          "An experienced freelancer usually charges RM1,000 to RM3,000, or ₹15,000 to ₹50,000, for a logo. A studio identity with guidelines typically runs RM3,000 to RM10,000, or ₹25,000 to ₹75,000. Our logo design cost guide breaks down what each level includes.",
+      },
     ],
     image: "branding",
     seoKeywords: [
@@ -145,6 +150,11 @@ export const SERVICES: Service[] = [
         question: "Which tech stack do you build on?",
         answer:
           "We build modern web apps on React and Next.js with TypeScript and TailwindCSS, deployed on fast, scalable infrastructure.",
+      },
+      {
+        question: "How much does a website cost in Malaysia and India?",
+        answer:
+          "A custom-designed marketing site from a studio usually costs RM6,000 to RM15,000 in Malaysia, or ₹80,000 to ₹1,50,000 in India. Online stores and web apps cost more. Our website cost guide has the full ranges, including running costs.",
       },
     ],
     image: "web",
@@ -195,6 +205,11 @@ export const SERVICES: Service[] = [
         answer:
           "Both. We recommend the right approach for your product, native for platform-specific needs, or Flutter/React Native when a shared codebase makes sense.",
       },
+      {
+        question: "How much does app development cost in Malaysia and India?",
+        answer:
+          "A simple cross-platform app usually costs RM30,000 to RM60,000 in Malaysia, or ₹4 lakh to ₹8 lakh in India. Apps with payments, accounts and an admin panel typically run RM60,000 to RM150,000, or ₹8 lakh to ₹15 lakh.",
+      },
     ],
     image: "mobile",
     seoKeywords: [
@@ -243,6 +258,11 @@ export const SERVICES: Service[] = [
         question: "How soon will I see SEO results?",
         answer:
           "Technical fixes can lift rankings within weeks, while content-driven growth typically compounds over 3 to 6 months. We report on measurable signals throughout.",
+      },
+      {
+        question: "How much does SEO cost in Malaysia and India?",
+        answer:
+          "Ongoing SEO for a small business usually costs RM1,500 to RM5,000 a month in Malaysia, or ₹15,000 to ₹50,000 in India. Competitive industries and online stores pay more. Be wary of anyone who guarantees a first-place ranking.",
       },
     ],
     image: "seo",
@@ -468,6 +488,53 @@ export const STATS: { value: string; suffix: string; label: string }[] = [
  * this links back down, so every post sits in a two-way cluster with the page
  * it supports. Values must match TAGS in src/sanity/schemaTypes/blog.ts.
  */
+/**
+ * Search titles and meta descriptions for the service pages. Kept separate
+ * from the visible headings: the H1 stays short ("Web Development") while the
+ * title tag carries the query buyers type ("web development company Malaysia").
+ * The site template appends " | DevIt", so titles stay under ~52 characters.
+ */
+export const SERVICE_META: Record<string, { title: string; description: string }> = {
+  branding: {
+    title: "Branding Agency in Malaysia & India",
+    description:
+      "Brand identity, logo design and guidelines for businesses in Malaysia and India. Strategy, visual systems and templates, delivered in 2 to 4 weeks.",
+  },
+  "web-development": {
+    title: "Web Development Company in Malaysia & India",
+    description:
+      "Custom websites and web apps on Next.js for businesses in Malaysia and India. Fast, SEO-ready and fully yours. Marketing sites in 1 to 3 weeks.",
+  },
+  "mobile-apps": {
+    title: "Mobile App Development in Malaysia & India",
+    description:
+      "iOS and Android apps in Flutter or React Native for businesses in Malaysia and India, from design and backend to store launch in 8 to 16 weeks.",
+  },
+  "seo-analytics": {
+    title: "SEO & AEO Services in Malaysia & India",
+    description:
+      "Technical SEO, content and answer engine optimisation for businesses in Malaysia and India, so you rank on Google and get cited by AI search.",
+  },
+};
+
+/**
+ * Meta descriptions for case studies. The on-page taglines are written for
+ * mood ("A school that deserved a website as warm as its classrooms") and are
+ * too short and vague to work as search snippets.
+ */
+export const PROJECT_META_DESCRIPTION: Record<string, string> = {
+  "klinik-mediviron":
+    "How DevIt built a fast, trustworthy website for Klinik Mediviron, a general practice clinic in Taman Semarak, Nilai, part of the Mediviron network.",
+  "the-cradle":
+    "Case study: a warm, welcoming website for The Cradle, a Montessori school in Mysuru, India, built on Next.js with clear information for parents.",
+  "devit-learn":
+    "Case study: DevIt Learn, a project-based internship platform where students complete real tasks, take quizzes and earn verifiable certificates.",
+  duebox:
+    "Case study: Duebox, an operations platform for Malaysian tuition centres that handles billing, attendance, WhatsApp updates and compliance.",
+  sedge:
+    "Case study: Sedge turns Malaysian SMEs' bills and operating data into a verifiable Simplified ESG Disclosure Guide pack for their buyers.",
+};
+
 export const SERVICE_BLOG_TAGS: Record<string, string[]> = {
   branding: ["Branding", "Design"],
   "web-development": ["Web Development", "Performance"],

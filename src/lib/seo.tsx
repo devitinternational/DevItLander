@@ -2,8 +2,22 @@ import type { Metadata } from "next";
 import { SITE } from "@/lib/site";
 
 /** Absolute URLs to the dynamically generated social images at the app root. */
-const OG_IMAGE = `${SITE.url}/opengraph-image`;
-const TWITTER_IMAGE = `${SITE.url}/twitter-image`;
+export const OG_IMAGE = `${SITE.url}/opengraph-image`;
+export const TWITTER_IMAGE = `${SITE.url}/twitter-image`;
+
+/**
+ * Stable entity ids. Every schema block that mentions DevIt points at the same
+ * Organization node, so search and AI engines merge them into one entity
+ * instead of seeing a dozen anonymous "DevIt" organisations.
+ */
+export const ORG_ID = `${SITE.url}/#organization`;
+export const WEBSITE_ID = `${SITE.url}/#website`;
+
+/** The two markets every page targets. */
+export const AREA_SERVED = [
+  { "@type": "Country", name: "Malaysia" },
+  { "@type": "Country", name: "India" },
+];
 
 /** Build per-page metadata with sane DevIt defaults + canonical + social images. */
 export function pageMeta(opts: {
@@ -73,13 +87,15 @@ export function serviceLd(opts: {
     "@type": "Service",
     name: opts.name,
     description: opts.description,
+    serviceType: opts.name,
     url: `${SITE.url}${opts.path}`,
     provider: {
       "@type": "Organization",
+      "@id": ORG_ID,
       name: SITE.name,
       url: SITE.url,
     },
-    areaServed: "Worldwide",
+    areaServed: AREA_SERVED,
   };
 }
 

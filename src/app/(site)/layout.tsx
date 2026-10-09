@@ -5,6 +5,8 @@ import { Providers } from "@/components/providers";
 import SmoothScroller from "@/components/smooth-scroller";
 import SiteChrome from "@/components/site-chrome";
 import Footer from "@/components/footer";
+import { SITE } from "@/lib/site";
+import { ORG_ID, WEBSITE_ID, AREA_SERVED } from "@/lib/seo";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.devitinternational.com"), // Base URL for relative image paths
@@ -40,7 +42,8 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "en_MY",
+    alternateLocale: ["en_IN"],
     url: "https://www.devitinternational.com",
     title: "DevIt | Premium Web & Mobile App Development Studio",
     description: "Turning ideas into products people actually use. Premium software development studio offering web development, mobile apps, branding, and SEO.",
@@ -69,7 +72,9 @@ export const metadata: Metadata = {
 const organizationLd = {
   "@context": "https://schema.org",
   "@type": ["Organization", "ProfessionalService"],
+  "@id": ORG_ID,
   name: "DevIt",
+  alternateName: "DevIt International",
   legalName: "DevIt International",
   url: "https://www.devitinternational.com",
   logo: {
@@ -77,19 +82,28 @@ const organizationLd = {
     url: "https://www.devitinternational.com/logo.png",
   },
   description:
-    "DevIt is a premium software development studio offering branding, web development, mobile apps, and SEO. Based in Malaysia, serving clients worldwide.",
-  email: "tech@devitinternational.com",
+    "DevIt is a software development studio offering branding, web development, mobile apps, and SEO. Based in Malaysia, working with clients in Malaysia, India and worldwide.",
+  slogan: SITE.tagline,
+  email: SITE.email,
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    email: SITE.email,
+    url: `${SITE.url}/contact`,
+    areaServed: ["MY", "IN"],
+  },
   address: {
     "@type": "PostalAddress",
     addressCountry: "MY",
     addressLocality: "Malaysia",
   },
-  areaServed: "Worldwide",
+  areaServed: AREA_SERVED,
   knowsAbout: [
     "Web Development",
     "Mobile App Development",
     "Branding and Marketing",
     "SEO and Analytics",
+    "Answer Engine Optimization",
     "React",
     "Next.js",
     "Flutter",
@@ -114,15 +128,13 @@ const organizationLd = {
 const websiteLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": WEBSITE_ID,
   name: "DevIt",
+  inLanguage: "en",
   url: "https://www.devitinternational.com",
   description:
     "Premium software development studio for branding, web, mobile apps, and SEO.",
-  publisher: {
-    "@type": "Organization",
-    name: "DevIt",
-    url: "https://www.devitinternational.com",
-  },
+  publisher: { "@id": ORG_ID },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

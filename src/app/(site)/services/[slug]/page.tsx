@@ -5,7 +5,7 @@ import { Check, ArrowRight } from "lucide-react";
 import PageHeader from "@/components/page-header";
 import RevealCTA from "@/components/reveal-cta";
 import FaqList from "@/components/faq-list";
-import { SERVICES, SERVICE_BLOG_TAGS, getService } from "@/lib/site";
+import { SERVICES, SERVICE_BLOG_TAGS, SERVICE_META, getService } from "@/lib/site";
 import { getRelatedPosts } from "@/lib/blogs";
 import {
   pageMeta,
@@ -27,9 +27,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = getService(slug);
   if (!service) return {};
+  const seo = SERVICE_META[service.slug];
   return pageMeta({
-    title: `${service.title}`,
-    description: service.intro,
+    title: seo?.title ?? service.title,
+    description: seo?.description ?? service.intro,
     path: `/services/${service.slug}`,
     keywords: service.seoKeywords,
   });
