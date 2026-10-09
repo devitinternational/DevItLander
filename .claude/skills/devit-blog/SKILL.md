@@ -21,7 +21,7 @@ Do these in order. Don't skip the research or the lint.
 6. **Lint.** `node scripts/blog/lint.mjs content/blog/<slug>.md`. Fix every ✖ error. Treat ⚠ warnings as things to fix unless you have a reason (write the reason in your summary).
 7. **Voice pass.** Re-read the post against "Voice" below, out loud in your head. The linter catches banned words; it cannot catch a paragraph that says nothing. Cut those.
 8. **Publish.** `node scripts/blog/publish.mjs content/blog/<slug>.md` (needs `SANITY_API_WRITE_TOKEN`). Use `--update` only when deliberately overwriting an existing post, and set `updatedAt` when you do.
-9. **Verify.** `node scripts/blog/status.mjs` shows it live. Then `curl -s https://www.devitinternational.com/blogs/<slug>` should return 200 with the title. If it 404s, the Sanity webhook to `/api/revalidate` isn't firing; say so in your report (a redeploy also refreshes it).
+9. **Verify.** Publishing also submits the new URLs to IndexNow (Bing, which feeds ChatGPT search and Copilot); check the `indexnow:` line says 200 or 202. `node scripts/blog/status.mjs` shows it live. Then `curl -s https://www.devitinternational.com/blogs/<slug>` should return 200 with the title. If it 404s, the Sanity webhook to `/api/revalidate` isn't firing; say so in your report (a redeploy also refreshes it).
 10. **Link it in.** Add a link to the new post from 1 or 2 older posts in the same cluster where it genuinely helps, set their `updatedAt`, and re-publish them with `--update`. New posts with no internal links pointing at them get crawled late and rank late.
 11. **Record it.** Move the topic from Backlog to Published in `references/topics.md` (slug + date), add 2 fresh backlog ideas if the backlog has under 15 left, and commit `content/blog/` + `topics.md`.
 
@@ -138,6 +138,7 @@ Write like a senior developer at DevIt explaining something to a client they res
 | `node scripts/blog/status.mjs` | Live posts, local-only drafts |
 | `node scripts/blog/status.mjs --due 3` | `DUE` / `NOT_DUE`: has it been 3 days since the newest post? |
 | `node scripts/blog/lint.mjs [files]` | Enforces the mechanical rules above; exit 1 on errors |
-| `node scripts/blog/publish.mjs [--dry-run] [--update] files` | Lints, then writes to Sanity; optionally revalidates the site |
+| `node scripts/blog/publish.mjs [--dry-run] [--update] files` | Lints, then writes to Sanity, then pings IndexNow; optionally revalidates the site |
+| `node scripts/blog/indexnow.mjs [urls] [--sitemap]` | Re-submits URLs (or the whole live sitemap) to IndexNow |
 
 Environment: `SANITY_API_WRITE_TOKEN` (Sanity Editor token, required to publish), `SANITY_REVALIDATE_SECRET` (optional; lets publish bust the site cache itself if the Sanity webhook isn't set up). Both go in `.env.local` at the repo root (gitignored). Never commit them or print them.

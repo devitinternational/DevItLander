@@ -14,6 +14,7 @@ import { basename, resolve } from "node:path";
 import { parsePost, toSanityDoc } from "./post.mjs";
 import { lintFile, postFiles } from "./lint.mjs";
 import { query, mutate, revalidateSite } from "./sanity.mjs";
+import { indexNow } from "./indexnow.mjs";
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
@@ -63,3 +64,4 @@ const res = await mutate(docs.map((d) => ({ createOrReplace: d })));
 console.log(`✔ published ${res.results?.length ?? docs.length} post(s) to Sanity (transaction ${res.transactionId})`);
 for (const d of docs) console.log(`  https://www.devitinternational.com/blogs/${d.slug.current}`);
 console.log(`revalidate: ${await revalidateSite()}`);
+console.log(`indexnow: ${await indexNow([...docs.map((d) => `https://www.devitinternational.com/blogs/${d.slug.current}`), "https://www.devitinternational.com/blogs"])}`);
