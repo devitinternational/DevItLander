@@ -5,7 +5,7 @@ keyword: seo cost malaysia india
 description: SEO cost in Malaysia and India for 2026, in RM and ₹ per month: what retainers include, what cheap packages skip, and how to spot an SEO to avoid.
 tags: SEO, Business
 publishedAt: 2026-10-08T00:56:00+08:00
-updatedAt:
+updatedAt: 2026-10-11T03:55:00+08:00
 author:
 footnote: Prices checked in October 2026 against published price guides. Search share figures from StatCounter, September 2026. Treat prices as ranges, not quotes.
 ---
@@ -29,7 +29,7 @@ Most of an SEO budget should go into work you can see on your site. Ask any agen
 
 1. **Technical fixes.** Speed, crawl errors, broken redirects, structured data, mobile layout. These often move first, sometimes within weeks of being fixed.
 2. **Content.** New pages and posts that answer what your customers search, and rewrites of pages that already rank on page two. This is usually the biggest cost, because good content takes research and writing time.
-3. **Local SEO.** Your Google Business Profile, reviews, and consistent business details across directories. For a shop or clinic, this can matter more than everything else combined.
+3. **Local SEO.** Your Google Business Profile, reviews, and consistent business details across directories. For a shop or clinic, this can matter more than everything else combined. Our [Google Business Profile guide](/blogs/google-business-profile-malaysia-india) covers the setup.
 4. **Earning links and mentions.** Partnerships, local press, industry directories and useful resources other sites want to cite.
 5. **Reporting from real data.** Search Console clicks and impressions, plus leads or sales from organic search. Not a screenshot of 200 keyword positions.
 

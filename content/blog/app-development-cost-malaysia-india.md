@@ -5,7 +5,7 @@ keyword: app development cost malaysia india
 description: App development cost in Malaysia and India for 2026, in RM and ₹, by app size, plus store fees, upkeep and the choices that halve a first budget.
 tags: Mobile Apps, Business
 publishedAt: 2026-09-26T00:08:00+08:00
-updatedAt:
+updatedAt: 2026-10-11T03:55:00+08:00
 author:
 footnote: Prices checked in September 2026 against published price guides and official store pages. Exchange rate used: RM1 to about ₹23.5. Treat these as ranges, not quotes.
 ---
@@ -62,7 +62,7 @@ The build is a one-off. These come back every year:
 
 - **Store accounts.** Apple's Developer Program is [US$99 a year](https://developer.apple.com/programs/whats-included/), billed in local currency where available. Google Play charges a [one-time US$25 registration fee](https://support.google.com/googleplay/android-developer/answer/6112435?hl=en).
 - **Upkeep.** Apple and Google ship major OS updates every year, and SDKs deprecate old versions. Price guides in both countries put yearly maintenance at roughly 15% to 25% of the build cost.
-- **Running costs.** Servers, databases, push notifications, SMS one-time passwords and WhatsApp message fees all grow with your user count.
+- **Running costs.** Servers, databases, push notifications, SMS one-time passwords and WhatsApp message fees all grow with your user count. Our [WhatsApp API pricing guide](/blogs/whatsapp-api-pricing-malaysia-india) has Meta's per-message rates for both markets.
 - **Tax on services.** 8% SST from an SST-registered Malaysian provider, 18% GST from an Indian one. Our [website cost guide](/blogs/website-cost-malaysia-india) explains how this works when you hire across the border.
 
 ## Plan store review into the timeline

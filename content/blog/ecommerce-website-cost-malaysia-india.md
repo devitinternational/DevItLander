@@ -5,7 +5,7 @@ keyword: ecommerce website cost malaysia india
 description: Ecommerce website cost in Malaysia and India for 2026, in RM and ₹: build prices, Shopify plans, gateway fees and the per-sale costs quotes leave out.
 tags: Web Development, Business
 publishedAt: 2026-10-09T15:56:00+08:00
-updatedAt:
+updatedAt: 2026-10-11T03:55:00+08:00
 author:
 footnote: Prices and fees checked in October 2026 against published price guides and the vendors' own pricing pages. Exchange rates used: US$1 to RM4.09 (Bank Negara Malaysia reference rate, 9 October 2026) and RM1 to about ₹23.5. Fees change; check before you budget.
 ---
@@ -32,7 +32,7 @@ There's a catch that most price guides miss. [Shopify Payments isn't available](
 
 ## Payment gateway fees, per sale
 
-Every sale pays the gateway too. These are the standard published rates for two common gateways; negotiated rates for larger stores are lower.
+Every sale pays the gateway too. These are the standard published rates for two common gateways; negotiated rates for larger stores are lower. Our [payment gateway fees comparison](/blogs/payment-gateway-fees-malaysia-india) covers Billplz, Curlec, HitPay and Cashfree as well.
 
 - **Malaysia, Stripe**: [3% + RM1 per successful transaction](https://stripe.com/en-my/pricing) for domestic cards and for bank-based methods including FPX, with an extra 1% for international cards.
 - **India, Razorpay**: [2% per transaction](https://razorpay.com/pricing/) on the standard plan for cards. UPI and RuPay debit cards carry zero MDR, but Razorpay's standard plan still charges a 2% platform fee on them, and 18% GST applies to that fee.
