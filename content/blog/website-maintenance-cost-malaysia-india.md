@@ -5,7 +5,7 @@ keyword: website maintenance cost malaysia india
 description: Website maintenance cost in Malaysia and India, in RM and ₹ per month: what a plan should cover, what it leaves out, and why skipping it got riskier.
 tags: Web Development, Business
 publishedAt: 2026-10-09T15:55:00+08:00
-updatedAt:
+updatedAt: 2026-10-12T23:02:00+08:00
 author:
 footnote: Prices checked in October 2026 against published price guides; regulatory and version dates checked against the official documents linked in the post. Treat prices as ranges, not quotes.
 ---
@@ -74,7 +74,7 @@ How much maintenance a site needs depends heavily on what it's built on.
 
 Read the exclusions before you sign. These are the lines that most often appear as extra invoices:
 
-- **Domain renewals**, especially .my and .com.my or .in names registered in the developer's account instead of yours.
+- **Domain renewals**, especially .my and .com.my or .in names registered in the developer's account instead of yours. Our [domain name guide](/blogs/domain-name-malaysia-india) covers how to set them up properly.
 - **Premium plugin and theme licences**, which renew yearly.
 - **Hosting**, unless the plan explicitly says it's included.
 - **Emergency work** beyond the included hours, often at a higher rate.

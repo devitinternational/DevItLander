@@ -5,7 +5,7 @@ keyword: how long does it take to build a website
 description: Marketing sites take 1 to 3 weeks and web apps 6 to 16. What drives a website timeline in Malaysia and India, phase by phase, and how to keep it short.
 tags: Web Development, Business
 publishedAt: 2026-05-12T10:00:00+08:00
-updatedAt: 2026-10-08T00:57:00+08:00
+updatedAt: 2026-10-12T23:02:00+08:00
 author:
 footnote:
 ---
@@ -19,7 +19,7 @@ These are the ranges we quote for clients in Malaysia and India:
 - **Marketing or company website** (5 to 15 pages, contact forms, a CMS): 1 to 3 weeks.
 - **Online store**: somewhere between the two, depending on product count, variants and payment setup.
 - **Web application** (logins, dashboards, bookings, integrations): 6 to 16 weeks, delivered in milestones.
-- **Mobile app** alongside the site: 8 to 16 weeks. Our [app development cost guide](/blogs/app-development-cost-malaysia-india) covers what drives that.
+- **Mobile app** alongside the site: 8 to 16 weeks. See [how long it takes to build an app](/blogs/how-long-does-it-take-to-build-an-app) for the phases and store review.
 
 The same scope can take one week or six. The difference is almost never engineering speed. It's how quickly decisions, content and feedback arrive.
 
@@ -84,7 +84,7 @@ Most of what speeds up a website is on the client's side of the table. Before ki
 - **Write the content first**, or at least the homepage and service pages. If you need help, agree who writes what and by when.
 - **Name one decision-maker** who can approve designs without a meeting.
 - **Agree fixed feedback windows**, such as 48 hours per round, and a set number of rounds.
-- **Collect access early**: domain registrar, current hosting, Google accounts, social profiles.
+- **Collect access early**: domain registrar, current hosting, Google accounts, social profiles. If you don't have a domain yet, our [domain name guide](/blogs/domain-name-malaysia-india) helps you pick one.
 - **Keep a phase-two list.** Every good idea that arrives mid-project goes on it, so launch isn't held hostage by it.
 
 A brief that covers all of this also gets you a more accurate quote. Our [website cost guide](/blogs/website-cost-malaysia-india) explains what studios in Malaysia and India need to price a project properly.

@@ -13,12 +13,10 @@ Format: `keyword` | working title | service | intent | market angle
 - `progressive web app` | PWA vs native app: which to build first | web, mobile | comparison | low-end Android and patchy data in both markets
 - `choose web development company` | How to choose a web development company | web, business | commercial | red flags, questions to ask, contract terms
 - `website brief template` | How to write a website brief (with template) | web, business | informational | what agencies in MY/IN need to quote accurately
-- `domain name malaysia india` | .my, .com.my, .in or .com: which domain to pick | web | informational | registries (MYNIC, NIXI), eligibility, cost
 - `website privacy policy pdpa dpdp` | What your website privacy policy needs under PDPA and DPDP | business | informational | Malaysia PDPA 2010, India DPDP Act 2023
 - `website accessibility wcag` | Website accessibility basics for small businesses | web, design | informational | WCAG 2.2 AA, multilingual content
 
 ### Mobile apps
-- `how long to build an app` | How long does it take to build a mobile app? | mobile | informational | phases, store review times
 - `native vs cross platform` | Native vs cross-platform apps: how to choose | mobile | comparison | device mix in both markets
 - `mvp app features` | What to put in version 1 of your app | mobile, business | informational | scope cutting
 - `app store rejection reasons` | Why Apple and Google reject apps (and how to avoid it) | mobile | informational | local payment and login rules
@@ -66,3 +64,5 @@ Format: `keyword` | working title | service | intent | market angle
 | 2026-10-11 | freelancer-vs-agency | freelancer vs agency |
 | 2026-10-11 | rebranding-cost-malaysia-india | rebranding cost malaysia india |
 | 2026-10-11 | google-business-profile-malaysia-india | google business profile malaysia india |
+| 2026-10-12 | how-long-does-it-take-to-build-an-app | how long does it take to build an app |
+| 2026-10-12 | domain-name-malaysia-india | domain name malaysia india |
