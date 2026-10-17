@@ -7,7 +7,6 @@ Format: `keyword` | working title | service | intent | market angle
 ## Backlog
 
 ### Web development
-- `shopify vs woocommerce` | Shopify vs WooCommerce for Malaysian and Indian stores | web | comparison | local gateways, SST/GST on plans, shipping integrations. Verified 2026-10-09: Shopify Payments unavailable in MY and IN (third-party fee always applies: 2%/1%/0.6%); MY billed in USD (Basic US$19 yearly), IN Basic ₹1,499 yearly; Grow break-even vs Basic ≈ RM12,300 or ₹4.1 lakh monthly sales. Link, don't repeat, ecommerce-website-cost-malaysia-india
 - `website redesign checklist` | Redesigning a website without losing SEO | web, seo | informational | redirects, content parity
 - `headless cms` | What is a headless CMS and when you need one | web | informational | Sanity vs WordPress for small teams
 - `progressive web app` | PWA vs native app: which to build first | web, mobile | comparison | low-end Android and patchy data in both markets
@@ -26,7 +25,6 @@ Format: `keyword` | working title | service | intent | market angle
 - `how long does seo take` | How long does SEO take for a new website? | seo | informational | head term owned by Ahrefs/Semrush/SEL (checked 2026-10-07): narrow to new sites or a local angle; timeline basics already sit in seo-cost-malaysia-india, so don't duplicate them. The popular Google "four months to a year" quote is from a video we couldn't verify, so don't use it
 - `what is llms.txt` | What is llms.txt and do you need one? | aeo | informational | honest take on adoption
 - `schema markup for small business` | Schema markup for small business websites | seo | informational | LocalBusiness, FAQ, Product
-- `multilingual seo hreflang` | SEO for multilingual sites: English, Malay, Hindi | seo | informational | hreflang, separate URLs, translation quality
 - `google search console guide` | Setting up Google Search Console properly | seo | informational | first 30 days after launch
 - `technical seo checklist` | Technical SEO checklist before launch | seo, web | informational | Next.js specifics
 - `rank in ai overviews` | How to show up in Google AI Overviews | aeo | informational | India AI Mode languages, Malay AIO support
@@ -66,3 +64,5 @@ Format: `keyword` | working title | service | intent | market angle
 | 2026-10-11 | google-business-profile-malaysia-india | google business profile malaysia india |
 | 2026-10-12 | how-long-does-it-take-to-build-an-app | how long does it take to build an app |
 | 2026-10-12 | domain-name-malaysia-india | domain name malaysia india |
+| 2026-10-18 | shopify-vs-woocommerce-malaysia-india | shopify vs woocommerce malaysia india |
+| 2026-10-18 | multilingual-seo-malaysia-india | multilingual seo malaysia india |

@@ -5,7 +5,7 @@ keyword: domain name malaysia india
 description: .my, .com.my, .in or .com? Who can register each domain in Malaysia and India, how your choice affects Google rankings by country, and what to pick.
 tags: Web Development, SEO
 publishedAt: 2026-10-12T23:00:00+08:00
-updatedAt:
+updatedAt: 2026-10-18T00:16:00+08:00
 author:
 footnote: Registration rules checked against MYNIC's registrant policy and the .IN registry in October 2026. Prices vary by registrar; compare renewal prices, not first-year offers.
 ---
@@ -49,7 +49,7 @@ That's the whole decision for a business selling in both markets:
 - **A .in** does the reverse.
 - **A .com** is neutral. Google's guide describes subdirectories such as example.com/my/ as easy to set up and low maintenance, and recommends hreflang annotations to show which version is for which country.
 
-So if you sell in Malaysia and India with different prices, payment methods or languages, a .com with /my/ and /in/ sections and correct hreflang tags gives you one site that can rank in both. Our [SEO and analytics](/services/seo-analytics) work includes setting this up properly.
+So if you sell in Malaysia and India with different prices, payment methods or languages, a .com with /my/ and /in/ sections and correct hreflang tags gives you one site that can rank in both. Our [SEO and analytics](/services/seo-analytics) work includes setting this up properly. Our [multilingual SEO guide](/blogs/multilingual-seo-malaysia-india) shows the exact tags.
 
 If your content is identical for both markets, you don't need country sections at all. One .com site can rank in both.
 
