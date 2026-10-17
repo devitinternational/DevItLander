@@ -52,7 +52,6 @@ export default function Hero() {
           {/* Eyebrow — mono, quiet; the yellow lives in the headline's one word */}
           <div className="overflow-hidden" data-hero-fade>
             <span className="inline-flex items-center gap-3 font-mono text-xs md:text-sm uppercase tracking-[0.25em] text-muted-foreground">
-              <span className="h-px w-10 bg-[#fcbd1c]" />
               Software studio · Malaysia
             </span>
           </div>
@@ -90,9 +89,8 @@ export default function Hero() {
 
           <div className="mt-12 grid md:grid-cols-[1fr_auto] gap-10 md:gap-16 items-end w-full">
             <div className="max-w-2xl">
-              {/* Serif italic lede — the editorial accent voice */}
               <p
-                className="font-serif italic text-2xl md:text-3xl text-foreground/90 leading-snug"
+                className="font-display font-medium text-2xl md:text-3xl tracking-[0.01em] text-foreground/90 leading-snug [text-wrap:balance]"
                 data-hero-fade
                 data-testid="text-hero-description"
               >
@@ -113,7 +111,6 @@ export default function Hero() {
             >
               <Button
                 size="lg"
-                data-magnetic
                 onClick={() => scrollToSection("#contact")}
                 className="bg-[#fcbd1c] border-0 text-black font-semibold text-base px-8"
                 data-testid="button-hero-start"
@@ -124,7 +121,6 @@ export default function Hero() {
               <Button
                 size="lg"
                 variant="outline"
-                data-magnetic
                 onClick={() => scrollToSection("#work")}
                 className="text-base px-8"
                 data-testid="button-hero-work"

@@ -11,6 +11,7 @@ import DrawDivider from "@/components/draw-divider";
 import DecodeText from "@/components/decode-text";
 import { useToast } from "@/hooks/use-toast";
 import { useBookingModalStore } from "@/hooks/use-booking-modal";
+import { SITE } from "@/lib/site";
 import InteractiveGradient from "./interactive-gradient";
 
 function GradientCard({
@@ -134,14 +135,13 @@ export default function Contact() {
         <Reveal className="grid lg:grid-cols-[1fr_auto] gap-8 lg:gap-16 items-end mb-20" stagger={0.08}>
           <div>
             <span className="inline-flex items-center gap-3 text-base font-mono text-muted-foreground tracking-wider uppercase">
-              <span className="h-px w-8 bg-[#fcbd1c]" />
               <DecodeText>Get in touch</DecodeText>
             </span>
             <h2
               className="font-display font-[800] text-4xl md:text-6xl lg:text-7xl mt-4 tracking-[0.01em] leading-[1.05]"
               data-testid="text-contact-title"
             >
-              Let's Build <span className="font-serif italic font-medium text-[#fcbd1c]">Something Great</span>
+              Let's Build <span className="text-[#fcbd1c]">Something Great</span>
             </h2>
           </div>
           <p className="text-[16px] lg:text-[18px] text-muted-foreground max-w-sm lg:text-right lg:pb-2">
@@ -169,9 +169,23 @@ export default function Contact() {
                     <h3 className="font-medium text-foreground mb-1">
                       Reach Out
                     </h3>
-                    <p className="text-base text-[#ECECEC]">
-                      tech@devitinternational.com
+                    <a
+                      href={`mailto:${SITE.email}`}
+                      className="block text-base text-[#ECECEC] hover:text-[#fcbd1c] transition-colors break-all"
+                      data-testid="link-contact-email"
+                    >
+                      {SITE.email}
+                    </a>
+                    <p className="mt-3 font-mono text-xs uppercase tracking-wider text-muted-foreground">
+                      Careers
                     </p>
+                    <a
+                      href={`mailto:${SITE.careersEmail}`}
+                      className="block mt-1 text-base text-[#ECECEC] hover:text-[#fcbd1c] transition-colors break-all"
+                      data-testid="link-contact-careers"
+                    >
+                      {SITE.careersEmail}
+                    </a>
                   </div>
                 </div>
               </GradientCard>
@@ -277,7 +291,6 @@ export default function Contact() {
                 <Button
                   type="submit"
                   disabled={sending}
-                  data-magnetic
                   className="w-full bg-[#fcbd1c] border-0 text-black font-semibold"
                   data-testid="button-send-message"
                 >

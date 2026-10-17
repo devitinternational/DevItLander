@@ -20,24 +20,24 @@ export default async function LatestGuides({ limit = 4 }: { limit?: number }) {
         <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 lg:gap-20 items-start">
           <Reveal stagger={0.08}>
             <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground tracking-wider uppercase">
-              <span className="h-px w-8 bg-[#fcbd1c]" />
-              <DecodeText>Guides</DecodeText>
+              <DecodeText>Blogs</DecodeText>
             </span>
             <h2
               id="guides-title"
               className="font-display font-[800] text-4xl md:text-6xl mt-4 tracking-[0.01em] leading-[1.05]"
             >
-              Know the costs <span className="font-serif italic font-medium text-[#fcbd1c]">first</span>
+              Read Before You <span className="text-[#fcbd1c]">Build</span>
             </h2>
             <p className="mt-6 text-[16px] lg:text-[18px] text-muted-foreground max-w-sm font-body">
-              What websites, apps, branding and SEO cost in Malaysia and India, priced in RM and ₹.
+              Plain answers on planning, building and growing websites and apps, written by the
+              team that ships them.
             </p>
             <p className="mt-8 text-sm">
               <Link
                 href="/blogs"
                 className="text-[#fcbd1c] underline underline-offset-4 hover:opacity-80 transition-opacity duration-150 font-medium"
               >
-                All guides
+                All blogs
               </Link>
             </p>
           </Reveal>

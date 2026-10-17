@@ -141,7 +141,6 @@ export default function Navbar() {
               <div className="hidden lg:block" data-nav-item>
                 <Button
                   onClick={onBookDemoClick}
-                  data-magnetic
                   className="bg-transparent border border-[#fcbd1c] text-[#fcbd1c] font-semibold text-base px-6 py-2 hover:bg-[#fcbd1c] hover:text-black transition-colors"
                   data-testid="button-book-demo"
                 >
@@ -152,7 +151,6 @@ export default function Navbar() {
               <div className="hidden lg:block" data-nav-item>
                 <Button
                   asChild
-                  data-magnetic
                   className="bg-[#fcbd1c] border-0 text-black font-semibold text-base px-6 py-2"
                   data-testid="button-get-started"
                 >

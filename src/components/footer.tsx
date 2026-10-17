@@ -98,10 +98,10 @@ export default function Footer() {
                 <Image
                   src={logo}
                   alt="DevIt Logo"
-                  sizes="160px"
-                  className="h-20 lg:h-24 w-auto object-contain -ml-2"
+                  sizes="200px"
+                  className="h-28 lg:h-40 w-auto object-contain -ml-2 -my-6 lg:-my-10"
                 />
-                <p className="font-serif italic text-base text-[#fcbd1c]/90">
+                <p className="font-display font-medium text-base tracking-[0.01em] text-[#fcbd1c]/90">
                   Limitless Hustle, Measured Mastery.
                 </p>
               </div>

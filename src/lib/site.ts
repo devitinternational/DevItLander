@@ -14,6 +14,7 @@ export const SITE = {
   description:
     "DevIt is a premium software development studio offering branding, web development, mobile apps, and SEO. We turn ideas into products people actually use.",
   email: "tech@devitinternational.com",
+  careersEmail: "careers@devitinternational.com",
   country: "MY",
   locality: "Malaysia",
   brandColor: "#fcbd1c",
@@ -295,41 +296,8 @@ export type Project = {
   imageClassName?: string;
 };
 
+/** Order matters: our own products lead, client work follows. */
 export const PROJECTS: Project[] = [
-  {
-    slug: "klinik-mediviron",
-    title: "Klinik Mediviron",
-    category: "Healthcare",
-    description:
-      "Your health, our priority. General practice clinic in Taman Semarak, Nilai. Part of the Mediviron network.",
-    challenge:
-      "A growing clinic needed a credible, fast website that patients could trust and find, without clinical jargon getting in the way of booking a visit.",
-    approach:
-      "We designed a warm, accessible site with clear service information, location details, and a calm visual identity aligned with the Mediviron network.",
-    result:
-      "A polished web presence that helps local patients find the clinic, understand its services, and reach out with confidence.",
-    tags: ["Next.js", "PostgreSQL", "TailwindCSS"],
-    link: "https://klinikmediviron.my/",
-    year: "2026",
-    image: "mediviron",
-    imageClassName: "object-contain object-center bg-[#072635]",
-  },
-  {
-    slug: "the-cradle",
-    title: "The Cradle",
-    category: "Montessori School Website",
-    description: "A school that deserved a website as warm as its classrooms.",
-    challenge:
-      "A Montessori school wanted an online home that felt as nurturing and considered as the experience they give children every day.",
-    approach:
-      "We built a soft, welcoming website with gentle motion, clear information for parents, and imagery that captures the school's character.",
-    result:
-      "A warm, professional site that reflects the school's values and reassures prospective parents from the first scroll.",
-    tags: ["Next.js", "PostgreSQL", "TailwindCSS"],
-    link: "https://thecradle.co.in/",
-    year: "2026",
-    image: "cradle",
-  },
   // {
   //   slug: "codechoreo",
   //   title: "CodeChoreo",
@@ -373,7 +341,8 @@ export const PROJECTS: Project[] = [
     link: "https://www.devitlearn.com/",
     year: "2026",
     image: "devitlearn",
-    imageClassName: "!object-contain !object-top bg-[#FFF6E5]",
+    // Very wide screenshot (2.2:1): letterbox on its own cream instead of cropping.
+    imageClassName: "!object-contain !object-center bg-[#FFF6E5]",
   },
   {
     slug: "duebox",
@@ -402,6 +371,39 @@ export const PROJECTS: Project[] = [
     year: "2026",
     image: "sedge",
 
+  },
+  {
+    slug: "klinik-mediviron",
+    title: "Klinik Mediviron",
+    category: "Healthcare",
+    description:
+      "Your health, our priority. General practice clinic in Taman Semarak, Nilai. Part of the Mediviron network.",
+    challenge:
+      "A growing clinic needed a credible, fast website that patients could trust and find, without clinical jargon getting in the way of booking a visit.",
+    approach:
+      "We designed a warm, accessible site with clear service information, location details, and a calm visual identity aligned with the Mediviron network.",
+    result:
+      "A polished web presence that helps local patients find the clinic, understand its services, and reach out with confidence.",
+    tags: ["Next.js", "PostgreSQL", "TailwindCSS"],
+    link: "https://klinikmediviron.my/",
+    year: "2026",
+    image: "mediviron",
+  },
+  {
+    slug: "the-cradle",
+    title: "The Cradle",
+    category: "Montessori School Website",
+    description: "A school that deserved a website as warm as its classrooms.",
+    challenge:
+      "A Montessori school wanted an online home that felt as nurturing and considered as the experience they give children every day.",
+    approach:
+      "We built a soft, welcoming website with gentle motion, clear information for parents, and imagery that captures the school's character.",
+    result:
+      "A warm, professional site that reflects the school's values and reassures prospective parents from the first scroll.",
+    tags: ["Next.js", "PostgreSQL", "TailwindCSS"],
+    link: "https://thecradle.co.in/",
+    year: "2026",
+    image: "cradle",
   },
 ];
 

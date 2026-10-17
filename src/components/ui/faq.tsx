@@ -119,14 +119,13 @@ export default function FAQ() {
         <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 lg:gap-20 items-start">
           <Reveal stagger={0.08}>
             <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground tracking-wider uppercase">
-              <span className="h-px w-8 bg-[#fcbd1c]" />
               <DecodeText>FAQ</DecodeText>
             </span>
             <h2
               className="font-display font-[800] text-4xl md:text-6xl mt-4 tracking-[0.01em] leading-[1.05]"
               data-testid="text-faq-title"
             >
-              Got <span className="font-serif italic font-medium text-[#fcbd1c]">Questions?</span>
+              Got <span className="text-[#fcbd1c]">Questions?</span>
             </h2>
             <p className="mt-6 text-[16px] lg:text-[18px] text-muted-foreground max-w-sm font-body">
               The things every client asks before we start, answered straight.

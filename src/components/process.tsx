@@ -64,7 +64,6 @@ export default function Process() {
       <div className="w-full max-w-7xl mx-auto px-6 lg:px-8">
         <Reveal className="mb-14 lg:mb-16" stagger={0.1}>
           <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground tracking-wider uppercase">
-            <span className="h-px w-8 bg-[#fcbd1c]" />
             <DecodeText>How we work</DecodeText>
           </span>
           <div className="flex flex-wrap items-end justify-between gap-6 mt-4">
@@ -72,7 +71,7 @@ export default function Process() {
               className="font-display font-[800] text-4xl md:text-6xl lg:text-7xl tracking-[0.01em] leading-[1.05]"
               data-testid="text-process-title"
             >
-              The <span className="font-serif italic font-medium text-[#fcbd1c]">Playbook</span>
+              The <span className="text-[#fcbd1c]">Playbook</span>
             </h2>
             <p className="text-lg text-muted-foreground max-w-md lg:text-right">
               Four steps, no surprises. You always know what is happening and
