@@ -16,9 +16,14 @@ A professional ecommerce website costs about RM8,000 to RM20,000 in Malaysia, or
 
 These build ranges come from 2026 price guides published by developers and agencies in both countries. They cover the store itself, before monthly platform and payment fees.
 
-- **Template store** (a ready-made theme, up to about 50 products, one payment gateway, basic shipping): RM2,500 to RM6,000, or ₹50,000 to ₹1,50,000. Freelancers in India quote from about ₹20,000.
-- **Professional store** (custom design, local payment methods, courier integration, staff training): RM8,000 to RM20,000, or ₹1,50,000 to ₹5,00,000.
-- **Custom platform or marketplace** (multiple sellers, complex pricing, deep integrations): RM30,000 to RM50,000 and up, or ₹5,00,000 to ₹25,00,000 and up.
+Table: Online store build costs, 2026
+| Option | Malaysia (RM) | India (₹) |
+|---|---|---|
+| Template store (a ready-made theme, up to about 50 products, one payment gateway, basic shipping) | RM2,500 to RM6,000 | ₹50,000 to ₹1,50,000 |
+| Professional store (custom design, local payment methods, courier integration, staff training) | RM8,000 to RM20,000 | ₹1,50,000 to ₹5,00,000 |
+| Custom platform or marketplace (multiple sellers, complex pricing, deep integrations) | RM30,000 to RM50,000 and up | ₹5,00,000 to ₹25,00,000 and up |
+
+Freelancers in India quote from about ₹20,000.
 
 The platform logo matters less than the scope. Product count, variants, payment methods and integrations decide where in each band a quote lands.
 
@@ -102,3 +107,11 @@ A template store can launch in two to four weeks if products, photos and policie
 
 ### Do I need a payment gateway for UPI or FPX?
 In practice, yes. A gateway handles the payment flow, confirms the order to your store and settles the money to your bank. It also gives you refunds, reports and fraud checks that manual transfers don't.
+
+# Sources
+
+- [Shopify Pricing: Find the Right Plan for Your Business - Shopify India](https://www.shopify.com/in/pricing), Shopify, checked 2026-11-27
+- [Shopify Pricing: Find the Right Plan for Your Business - Shopify Malaysia](https://www.shopify.com/my/pricing), Shopify, checked 2026-11-27
+- [Shopify Payments isn't available](https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries), Shopify
+- [Pricing & Fees](https://stripe.com/en-my/pricing), Stripe, checked 2026-11-27
+- [Payment Gateway Charges - Simple & Transparent Pricing](https://razorpay.com/pricing/), Razorpay, checked 2026-11-27

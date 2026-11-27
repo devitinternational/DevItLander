@@ -106,3 +106,13 @@ Google created and maintains Flutter. Meta created React Native and maintains it
 
 ### Can I switch frameworks later?
 Yes, but it means rebuilding the app's interface from scratch. Your backend, APIs, designs and data carry over. That's why it's worth deciding on hiring and code sharing up front rather than switching after launch.
+
+# Sources
+
+- [Technology | 2024 Stack Overflow Developer Survey](https://survey.stackoverflow.co/2024/technology), Stack Overflow, checked 2026-11-27
+- [React Native 0.76 - New Architecture by default, React Native DevTools, and more · React Native](https://reactnative.dev/blog/2024/10/23/release-0.76-new-architecture), React Native, checked 2026-11-27
+- [Impeller rendering engine](https://docs.flutter.dev/perf/impeller), Flutter, checked 2026-11-27
+- [Mobile Operating System Market Share India | Statcounter Global Stats](https://gs.statcounter.com/os-market-share/mobile/india), StatCounter, checked 2026-11-27
+- [razorpay_flutter | Flutter package](https://pub.dev/packages/razorpay_flutter), pub.dev, checked 2026-11-27
+- [Technology | 2025 Stack Overflow Developer Survey](https://survey.stackoverflow.co/2025/technology), Stack Overflow, checked 2026-11-27
+- [Expo Update - Expo documentation](https://docs.expo.dev/eas-update/introduction/), Expo, checked 2026-11-27

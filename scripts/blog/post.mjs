@@ -55,7 +55,10 @@ export function parsePost(file) {
   }
   meta.tags = (meta.tags ?? "").split(",").map((t) => t.trim()).filter(Boolean);
 
-  const rest = raw.slice(fm[0].length);
+  // Optional trailing "# Sources" section: one "- [Title](url), Publisher, checked YYYY-MM-DD" per line.
+  const srcSplit = raw.slice(fm[0].length).split(/^# Sources\s*$/m);
+  const rest = srcSplit[0];
+  const sources = parseSources(srcSplit[1] ?? "", file);
   const faqSplit = rest.split(/^# FAQs?\s*$/m);
   const bodyText = faqSplit[0].trim();
   const faqText = (faqSplit[1] ?? "").trim();
@@ -72,7 +75,17 @@ export function parsePost(file) {
     faqs.push({ question: q.trim(), answer: a.join(" ").replace(/\s+/g, " ").trim() });
   }
 
-  return { meta, lede, blocks, faqs };
+  return { meta, lede, blocks, faqs, sources };
+}
+
+function parseSources(text, file) {
+  const out = [];
+  for (const line of text.split("\n").map((l) => l.trim()).filter(Boolean)) {
+    const m = line.match(/^[-*] \[([^\]]+)\]\((https?:\/\/[^)\s]+)\)(?:,\s*([^,]+?))?(?:,\s*checked (\d{4}-\d{2}-\d{2}))?\s*$/);
+    if (!m) throw new Error(`${file}: bad source line "${line}". Use: - [Title](https://url), Publisher, checked YYYY-MM-DD`);
+    out.push({ title: m[1].trim(), url: m[2], ...(m[3] ? { publisher: m[3].trim() } : {}), ...(m[4] ? { checked: m[4] } : {}) });
+  }
+  return out;
 }
 
 /** Markdown subset → [{type: p|h2|h3|quote|callout|bullet|number, text}] */
@@ -82,6 +95,22 @@ function parseBlocks(text) {
     const lines = chunk.split("\n").filter((l) => l.trim());
     if (!lines.length) continue;
     const first = lines[0];
+
+    // GFM pipe table, optionally preceded by a "Table: caption" line.
+    const capLine = /^Table:\s*/i.test(first) && lines[1]?.trim().startsWith("|");
+    const tl = capLine ? lines.slice(1) : lines;
+    if (tl[0]?.trim().startsWith("|") && /^\|?\s*:?-{3,}/.test(tl[1]?.trim() ?? "")) {
+      const rows = tl
+        .filter((_, i) => i !== 1)
+        .map((l) => l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => plain(c.trim())));
+      out.push({
+        type: "table",
+        caption: capLine ? first.replace(/^Table:\s*/i, "").trim() : undefined,
+        rows,
+        text: rows.map((r) => r.join(" | ")).join("\n"),
+      });
+      continue;
+    }
 
     if (/^### /.test(first)) out.push({ type: "h3", text: first.slice(4).trim() });
     else if (/^## /.test(first)) out.push({ type: "h2", text: first.slice(3).trim() });
@@ -166,6 +195,14 @@ export function toPortableText(blocks, slug) {
   return blocks.map((b, i) => {
     const seed = `${slug}:${i}`;
     if (b.type === "callout") return { _type: "callout", _key: key(seed), text: plain(b.text) };
+    if (b.type === "table") {
+      return {
+        _type: "table",
+        _key: key(seed),
+        ...(b.caption ? { caption: b.caption } : {}),
+        rows: b.rows.map((cells, ri) => ({ _type: "tableRow", _key: key(`${seed}:r${ri}`), cells })),
+      };
+    }
     const { children, markDefs } = inline(b.text, seed);
     const block = { _type: "block", _key: key(seed), style: "normal", markDefs, children };
     if (b.type === "h2" || b.type === "h3") block.style = b.type;
@@ -185,7 +222,7 @@ function iso(value) {
 
 /** The Sanity document for a parsed post. `_id` is stable per slug so re-publishing updates in place. */
 export function toSanityDoc(post) {
-  const { meta, lede, blocks, faqs } = post;
+  const { meta, lede, blocks, faqs, sources = [] } = post;
   return {
     _id: `blog-${meta.slug}`,
     _type: "blog",
@@ -194,6 +231,7 @@ export function toSanityDoc(post) {
     lede,
     body: toPortableText(blocks, meta.slug),
     faqs: faqs.map((f, i) => ({ _type: "faq", _key: key(`${meta.slug}:faq${i}`), ...f })),
+    sources: sources.map((src, i) => ({ _type: "source", _key: key(`${meta.slug}:src${i}`), ...src })),
     description: meta.description,
     tags: meta.tags,
     publishedAt: iso(meta.publishedAt),

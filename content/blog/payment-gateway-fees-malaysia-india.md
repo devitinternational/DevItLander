@@ -120,3 +120,12 @@ Yes, through gateways that support it. Curlec by Razorpay lists UPI on its Malay
 
 ### How long does payment gateway approval take?
 Typically a few working days to a couple of weeks, depending on the provider and how complete your business documents are. Apply early in the project, because a site can't take live payments until approval comes through.
+
+# Sources
+
+- [Pricing & Fees](https://stripe.com/en-my/pricing), Stripe, checked 2026-11-27
+- [Pricing • Billplz](https://main.billplz.com/pricing), Billplz, checked 2026-11-27
+- [Payment Gateway Pricing Malaysia | Razorpay Curlec Fees](https://curlec.com/pricing/), Curlec, checked 2026-11-27
+- [HitPay MY Pricing: Cards 1.2% + RM1, DuitNow 1.2%, FPX RM2.50](https://hitpayapp.com/my/pricing), HitPay, checked 2026-11-27
+- [Payment Gateway Charges - Simple & Transparent Pricing](https://razorpay.com/pricing/), Razorpay, checked 2026-11-27
+- [Payment Gateway Charges | Best Pricing & UPI Payment Gateway Fees in India | Cashfree](https://www.cashfree.com/payment-gateway-charges/), Cashfree, checked 2026-11-27

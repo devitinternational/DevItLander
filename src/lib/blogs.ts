@@ -34,7 +34,11 @@ export type PostMeta = {
   footnote?: string;
   coverImage?: SanityImage;
   faqs: Faq[];
+  /** Where the prices and facts come from (rendered + emitted as schema citations). */
+  sources: Source[];
 };
+
+export type Source = { title: string; url: string; publisher?: string; checked?: string };
 
 export type Post = { meta: PostMeta; body: PortableTextBlock[] };
 
@@ -52,7 +56,8 @@ const META_FIELDS = /* groq */ `
   coverImage,
   "faqs": coalesce(faqs, []),
   author,
-  footnote
+  footnote,
+  "sources": coalesce(sources[]{ title, url, publisher, checked }, [])
 `;
 
 /** ~225 wpm over the plain-text content of the body blocks. */

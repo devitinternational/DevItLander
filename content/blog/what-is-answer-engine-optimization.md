@@ -92,3 +92,12 @@ No. AI answers are built from pages that are indexed and trusted, which is what 
 
 ### How long does AEO take to show results?
 Google's AI features draw on its normal index, so improvements usually show after pages are recrawled, from a few days to a few weeks. Earning citations on competitive questions takes longer and depends on how much authority your site has built.
+
+# Sources
+
+- [AI 功能和您的网站 | Google 搜索中心 | Documentation | Google for Developers](https://developers.google.com/search/docs/appearance/ai-features), Google, checked 2026-11-27
+- [Alphabet Q2 earnings call: CEO’s remarks](https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q2-2025/), Google, checked 2026-11-27
+- [Do people click on links in Google AI summaries? | Pew Research Center](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/), Pew Research Center, checked 2026-11-27
+- [AI Overviews expand to over 200 countries and territories, more than 40 languages](https://blog.google/products-and-platforms/products/search/ai-overview-expansion-may-2025-update/), Google, checked 2026-11-27
+- [Supercharging Search for India: New Languages in AI Mode & Search Live debuts](https://blog.google/intl/en-in/products/supercharging-search-for-india-new-languages-in-ai-mode-search-live-debuts/), Google, checked 2026-11-27
+- [2311.09735 GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735), arXiv, checked 2026-11-27

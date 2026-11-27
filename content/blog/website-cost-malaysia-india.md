@@ -16,11 +16,16 @@ A basic business website costs about RM1,500 to RM5,000 in Malaysia and ₹15,00
 
 These ranges come from 2026 price guides published by agencies in both countries and from the vendors' own pricing pages. They cover the first build, before hosting and running costs.
 
-- **DIY builder**: from about RM426 a year in Malaysia, or about ₹18,000 a year in India on Shopify Basic.
-- **Freelancer, template-based**: RM1,500 to RM5,000, or ₹15,000 to ₹50,000.
-- **Small studio, custom design**: RM6,000 to RM15,000, or ₹80,000 to ₹1,50,000.
-- **E-commerce store**: RM8,000 to RM20,000, or ₹1,50,000 to ₹5,00,000, for a professional small or mid-sized shop. Template stores start lower.
-- **Web app or platform**: RM30,000 and up, or ₹5,00,000 and up.
+Table: Website build costs, 2026 (first build, before running costs)
+| Option | Malaysia (RM) | India (₹) |
+|---|---|---|
+| DIY builder | From about RM426 a year | About ₹18,000 a year on Shopify Basic |
+| Freelancer, template-based | RM1,500 to RM5,000 | ₹15,000 to ₹50,000 |
+| Small studio, custom design | RM6,000 to RM15,000 | ₹80,000 to ₹1,50,000 |
+| E-commerce store | RM8,000 to RM20,000 | ₹1,50,000 to ₹5,00,000, for a professional small or mid-sized shop |
+| Web app or platform | RM30,000 and up | ₹5,00,000 and up |
+
+Template stores start lower.
 
 The gap between the bottom and top of each band is mostly scope. A five-page site with your own photos and copy sits at the bottom. Twenty pages, two languages and a booking system sit at the top.
 
@@ -112,3 +117,10 @@ Usually at the start, because themes and plugins cover common features. Running 
 
 ### Do I pay SST or GST on a website?
 In Malaysia, IT services from an SST-registered provider carry 8% service tax. In India, web development is charged 18% GST. Indian providers billing clients outside India can usually zero-rate it as an export of services.
+
+# Sources
+
+- [How much does a website cost in Malaysia in 2026? - GoDaddy Resources - Asia](https://www.godaddy.com/resources/asia/skills/how-much-does-a-website-cost-in-malaysia), GoDaddy, checked 2026-11-27
+- [Shopify's Basic plan](https://www.shopify.com/in/pricing), Shopify, checked 2026-11-27
+- [Proposed Increase in Service Tax Rate and Expansion of Taxable Services](https://kpmg.com/my/en/home/insights/2024/01/proposed-increase-in-service-tax-rate-and-expansion-of-taxable-services.html), KPMG, checked 2026-11-27
+- [GST Council announces major rate rationalization and trade facilitation measures | EY - India](https://www.ey.com/en_in/technical/alerts-hub/2025/09/gst-council-announces-major-rate-rationalization-and-trade-facilitation-measures), EY, checked 2026-11-27

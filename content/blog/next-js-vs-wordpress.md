@@ -117,3 +117,12 @@ The software is free and open source. You still pay for hosting, a domain, premi
 
 ### Can I move from WordPress to Next.js later?
 Yes. Content can be exported through the WordPress API, and the new site can keep the same URLs. Where URLs must change, set up permanent 301 redirects from every old address so you keep your rankings.
+
+# Sources
+
+- [Usage Statistics and Market Share of WordPress, November 2026](https://w3techs.com/technologies/details/cm-wordpress), W3Techs, checked 2026-11-27
+- [Technology | 2025 Stack Overflow Developer Survey](https://survey.stackoverflow.co/2025/technology), Stack Overflow, checked 2026-11-27
+- [CMS | 2025 | The Web Almanac by HTTP Archive](https://almanac.httparchive.org/en/2025/cms), HTTP Archive, checked 2026-11-27
+- [Global network and regions](https://vercel.com/docs/regions), Vercel, checked 2026-11-27
+- [State of WordPress Security in 2026 - Security Whitepaper](https://patchstack.com/whitepaper/state-of-wordpress-security-in-2026/), Patchstack, checked 2026-11-27
+- [Postmortem on Next.js Middleware bypass - Vercel](https://vercel.com/blog/postmortem-on-next-js-middleware-bypass), Vercel, checked 2026-11-27

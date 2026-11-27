@@ -105,3 +105,13 @@ Only slightly with a cross-platform framework like Flutter or React Native, sinc
 
 ### How long does it take to update an app after launch?
 Small fixes can ship within days, depending on store review. Larger features follow the same design, build and test cycle as the original app, scaled to the size of the change.
+
+# Sources
+
+- [App Review - Distribute - Apple Developer](https://developer.apple.com/distribute/app-review/), Apple, checked 2026-11-27
+- [Publish your app - Play Console Help](https://support.google.com/googleplay/android-developer/answer/9859751), Google, checked 2026-11-27
+- [App testing requirements for new personal developer accounts - Play Console Help](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en), Google, checked 2026-11-27
+- [App Review Guidelines - Apple Developer](https://developer.apple.com/app-store/review/guidelines/), Apple, checked 2026-11-27
+- [Upcoming Requirements - Apple Developer](https://developer.apple.com/news/upcoming-requirements/), Apple, checked 2026-11-27
+- [Meet Google Play's target API level requirement | Other Play guides | Android Developers](https://developer.android.com/google/play/requirements/target-sdk), Google, checked 2026-11-27
+- [Mobile Operating System Market Share India | Statcounter Global Stats](https://gs.statcounter.com/os-market-share/mobile/india), StatCounter, checked 2026-11-27

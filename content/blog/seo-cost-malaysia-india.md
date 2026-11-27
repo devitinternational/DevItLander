@@ -16,10 +16,13 @@ SEO for a small business costs about RM1,500 to RM5,000 a month in Malaysia, or 
 
 These monthly ranges come from 2026 price guides published by SEO agencies in both countries. They're for ongoing retainers, the most common way SEO is sold.
 
-- **Local business, one city** (clinic, salon, contractor): RM1,500 to RM3,000, or ₹8,000 to ₹25,000.
-- **Small business competing across a region or the whole country**: RM3,000 to RM5,000, or ₹15,000 to ₹40,000.
-- **E-commerce or a competitive niche** (property, finance, healthcare): RM5,000 to RM7,000 and up, or ₹25,000 to ₹80,000.
-- **Large sites and enterprise programmes**: above that, often ₹75,000 to ₹2,00,000 a month in India.
+Table: Monthly SEO retainers, 2026
+| Option | Malaysia (RM) | India (₹) |
+|---|---|---|
+| Local business, one city (clinic, salon, contractor) | RM1,500 to RM3,000 | ₹8,000 to ₹25,000 |
+| Small business competing across a region or the whole country | RM3,000 to RM5,000 | ₹15,000 to ₹40,000 |
+| E-commerce or a competitive niche (property, finance, healthcare) | RM5,000 to RM7,000 and up | ₹25,000 to ₹80,000 |
+| Large sites and enterprise programmes | Above that | Often ₹75,000 to ₹2,00,000 a month |
 
 Two other pricing models are common. A one-off technical audit and fix-up is priced as a project, and some consultants sell advice by the hour while your own team does the work.
 
@@ -112,3 +115,11 @@ For one location, about RM1,500 to RM3,000 a month in Malaysia or ₹8,000 to �
 
 ### Does SEO cost more for a multilingual website?
 Usually, yes. Each language needs its own pages written for how people search in that language, plus correct hreflang setup so Google shows the right version. Expect content costs to grow with each language you add.
+
+# Sources
+
+- [Spam Policies for Google Web Search | Google Search Central | Documentation | Google for Developers](https://developers.google.com/search/docs/essentials/spam-policies), Google, checked 2026-11-27
+- [Search Engine Market Share Malaysia | Statcounter Global Stats](https://gs.statcounter.com/search-engine-market-share/all/malaysia), StatCounter, checked 2026-11-27
+- [Search Engine Market Share India | Statcounter Global Stats](https://gs.statcounter.com/search-engine-market-share/all/india), StatCounter, checked 2026-11-27
+- [Google'dan Web Sitenizi Tekrar Taramasını İsteme | Google Arama Merkezi | Documentation | Google for Developer](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl), Google, checked 2026-11-27
+- [Avez-vous besoin d'un référenceur ? Conseils pour embaucher un référenceur | Google Search Central | Documenta](https://developers.google.com/search/docs/fundamentals/do-i-need-seo), Google, checked 2026-11-27

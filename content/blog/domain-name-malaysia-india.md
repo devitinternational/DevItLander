@@ -102,3 +102,12 @@ Yes. The .IN registry says .in domains are available to anyone on a first-come, 
 
 ### What happens if my domain expires?
 Your website and email stop working until it's renewed. After a grace period, the name can be released and registered by someone else. Turn on auto-renew and keep the registrar account in your company's name.
+
+# Sources
+
+- [MYNIC | .MY TOP LEVEL DOMAIN TO LAUNCH GLOBALLY ON JUNE 13](https://mynic.my/media/press-releases/my-top-level-domain-to-launch-globally-on-june-13), MYNIC, checked 2026-11-27
+- [Registrant policy](https://mynic.my/storage/pdf/MYNIC_Registrant_Policy.pdf), MYNIC, checked 2026-11-27
+- [About the .IN Registry](https://www.registry.in/about-registry), NIXI .IN Registry, checked 2026-11-27
+- [Internationalized Domain Names](https://www.registry.in/internationalized-domain-names-idns), NIXI .IN Registry, checked 2026-11-27
+- [إدارة المواقع الإلكترونية المتعددة المناطق واللغات | مجموعة خدمات بحث Google | Documentation | Google for Deve](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites), Google, checked 2026-11-27
+- [Site Moves and Migrations | Google Search Central | Documentation | Google for Developers](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes), Google, checked 2026-11-27

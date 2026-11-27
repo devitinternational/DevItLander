@@ -78,6 +78,16 @@ function articleLd(meta: PostMeta) {
       : { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     isPartOf: { "@id": `${SITE.url}/blogs#blog` },
+    ...(meta.sources.length
+      ? {
+          citation: meta.sources.map((src) => ({
+            "@type": "CreativeWork",
+            name: src.title,
+            url: src.url,
+            ...(src.publisher ? { publisher: { "@type": "Organization", name: src.publisher } } : {}),
+          })),
+        }
+      : {}),
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
   };
 }
@@ -139,6 +149,35 @@ export default async function PostPage({
             <div className="mt-12 max-w-[68ch]">
               <PortableBody value={body} />
             </div>
+
+            {meta.sources.length ? (
+              <section className="mt-14 max-w-[68ch]" aria-labelledby="post-sources">
+                <h2 id="post-sources" className="font-display text-xl font-bold">
+                  Sources
+                </h2>
+                <ol className="mt-4 border-t-[1.5px] rule-ink">
+                  {meta.sources.map((src, i) => (
+                    <li key={src.url} className="grid grid-cols-[2rem_1fr] border-b rule-hair py-3 text-sm">
+                      <span aria-hidden className="annot pt-0.5 text-[10px] text-muted-foreground">
+                        S{i + 1}
+                      </span>
+                      <span>
+                        <a href={src.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-dim underline underline-offset-4">
+                          {src.title}
+                        </a>
+                        {src.publisher ? <span className="text-muted-foreground"> · {src.publisher}</span> : null}
+                        {src.checked ? (
+                          <span className="text-muted-foreground">
+                            {" "}
+                            · checked {formatDate(src.checked)}
+                          </span>
+                        ) : null}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            ) : null}
 
             {meta.faqs.length ? (
               <section className="mt-16" aria-labelledby="post-faq">

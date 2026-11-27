@@ -101,3 +101,10 @@ Common causes include adding extra keywords to the business name, using an addre
 
 ### How long does it take to rank on Google Maps?
 New or newly optimised profiles often see changes within a few weeks, but it depends on competition and distance. Steady reviews, complete details and a strong website matter more over time than any one-off change.
+
+# Sources
+
+- [Tips to improve your local ranking on Google - Google Business Profile Help](https://support.google.com/business/answer/7091), Google, checked 2026-11-27
+- [Guidelines for representing your business on Google - Google Business Profile Help](https://support.google.com/business/answer/3038177), Google, checked 2026-11-27
+- [Verify your business on Google - Google Business Profile Help](https://support.google.com/business/answer/7107242), Google, checked 2026-11-27
+- [Prohibited & restricted content - Maps User Generated Content Policy Help](https://support.google.com/contributionpolicy/answer/7400114), Google, checked 2026-11-27

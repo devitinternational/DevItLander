@@ -116,3 +116,9 @@ Whoever the contract says. Don't rely on defaults, which vary between countries.
 
 ### Should I hire an agency from India if I'm in Malaysia?
 It can save money, and the 2.5 hour time difference is easy to manage. Check they've shipped work for Malaysian customers, understand local payment methods and language needs, and agree a contract and support terms before starting.
+
+# Sources
+
+- [CBIC](https://cbic-gst.gov.in/pdf/01052019-GST-An-Update.pdf), CBIC India, checked 2026-11-27
+- [Registering Business - MySST](https://mysst.customs.gov.my/registering-business/), Royal Malaysian Customs, checked 2026-11-27
+- [Proposed Increase in Service Tax Rate and Expansion of Taxable Services](https://kpmg.com/my/en/home/insights/2024/01/proposed-increase-in-service-tax-rate-and-expansion-of-taxable-services.html), KPMG, checked 2026-11-27

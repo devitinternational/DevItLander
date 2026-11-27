@@ -16,10 +16,13 @@ Website maintenance costs about RM150 to RM800 a month in Malaysia, or ₹2,500 
 
 These monthly ranges come from 2026 price guides published by web agencies and developers in both countries.
 
-- **Basic brochure site** (a few pages, few changes): RM100 to RM300, or ₹2,000 to ₹5,000.
-- **Small business site** (updates, backups, security checks, a couple of content edits): RM300 to RM800, or ₹3,000 to ₹10,000.
-- **Corporate or content-heavy site** (more pages, more editors, SEO checks): RM800 to RM1,500, or ₹8,000 to ₹25,000 from an agency.
-- **Online store** (payments, stock, plugins that touch money): RM1,500 to RM5,000 and up, or ₹10,000 to ₹40,000.
+Table: Monthly website maintenance, 2026
+| Option | Malaysia (RM) | India (₹) |
+|---|---|---|
+| Basic brochure site (a few pages, few changes) | RM100 to RM300 | ₹2,000 to ₹5,000 |
+| Small business site (updates, backups, security checks, a couple of content edits) | RM300 to RM800 | ₹3,000 to ₹10,000 |
+| Corporate or content-heavy site (more pages, more editors, SEO checks) | RM800 to RM1,500 | ₹8,000 to ₹25,000 from an agency |
+| Online store (payments, stock, plugins that touch money) | RM1,500 to RM5,000 and up | ₹10,000 to ₹40,000 |
 
 Without a plan, Malaysian developers typically bill ad-hoc fixes at RM120 to RM350 an hour. That's fine for a site that rarely changes, and expensive for one that breaks.
 
@@ -112,3 +115,11 @@ Check for updates at least weekly, and apply security updates as soon as they're
 
 ### What happens if I stop paying for maintenance?
 The site keeps running until something changes: a plugin needs a security patch, the host upgrades PHP, or a certificate fails to renew. Then problems arrive without anyone watching for them, and fixing them ad hoc usually costs more than the plan would have.
+
+# Sources
+
+- [State of WordPress Security in 2026 - Security Whitepaper](https://patchstack.com/whitepaper/state-of-wordpress-security-in-2026/), Patchstack, checked 2026-11-27
+- [PHP: Supported Versions](https://www.php.net/supported-versions.php), PHP, checked 2026-11-27
+- [Ballot SC081v3: Introduce Schedule of Reducing Validity and Data Reuse Periods | CA/Browser Forum](https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/), CA/Browser Forum, checked 2026-11-27
+- [Data breach notification guideline](https://www.pdp.gov.my/ppdpv1/wp-content/uploads/2025/02/GARIS-PANDUAN-PERLINDUNGAN-DATA-PERIBADI_-PEMBERITAHUAN-PELANGGARAN-DATA.pdf), PDP Malaysia, checked 2026-11-27
+- [2022 directions](https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf), CERT-In, checked 2026-11-27

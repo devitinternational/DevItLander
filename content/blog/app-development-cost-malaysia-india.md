@@ -16,9 +16,12 @@ A simple app with a handful of screens costs roughly RM30,000 to RM60,000 in Mal
 
 These ranges come from 2026 price guides published by development agencies in both countries. They assume one cross-platform app for iOS and Android, including design, the backend and launch on both stores.
 
-- **Simple app or MVP** (a few core screens, login, basic backend): RM30,000 to RM60,000, or ₹4 lakh to ₹8 lakh.
-- **Mid-sized app** (accounts, payments, notifications, an admin panel): RM60,000 to RM150,000, or ₹8 lakh to ₹15 lakh.
-- **Complex or regulated app** (fintech, health, marketplaces, live tracking): RM150,000 to RM300,000 and up, or ₹15 lakh to ₹25 lakh and up.
+Table: App development costs, 2026
+| Option | Malaysia (RM) | India (₹) |
+|---|---|---|
+| Simple app or MVP (a few core screens, login, basic backend) | RM30,000 to RM60,000 | ₹4 lakh to ₹8 lakh |
+| Mid-sized app (accounts, payments, notifications, an admin panel) | RM60,000 to RM150,000 | ₹8 lakh to ₹15 lakh |
+| Complex or regulated app (fintech, health, marketplaces, live tracking) | RM150,000 to RM300,000 and up | ₹15 lakh to ₹25 lakh and up |
 
 For Malaysian readers: one lakh is ₹1,00,000, so ₹8 lakh is ₹8,00,000, or about RM34,000 at September 2026 rates.
 
@@ -116,3 +119,12 @@ Budget roughly 15% to 25% of the build cost a year for updates and fixes, plus h
 
 ### Can I get a fixed price for an app?
 Yes, when the scope is clearly defined: screens, user types, integrations and what's out of scope. Fixed prices work well for a first version. Later features are usually quoted per milestone as priorities change.
+
+# Sources
+
+- [Mobile Operating System Market Share India | Statcounter Global Stats](https://gs.statcounter.com/os-market-share/mobile/india), StatCounter, checked 2026-11-27
+- [Mobile Operating System Market Share Malaysia | Statcounter Global Stats](https://gs.statcounter.com/os-market-share/mobile/malaysia), StatCounter, checked 2026-11-27
+- [Membership Details - Apple Developer Program - Apple Developer](https://developer.apple.com/programs/whats-included/), Apple, checked 2026-11-27
+- [Get started with Play Console - Play Console Help](https://support.google.com/googleplay/android-developer/answer/6112435?hl=en), Google, checked 2026-11-27
+- [90% of submissions are reviewed in under 24 hours](https://developer.apple.com/distribute/app-review/), Apple, checked 2026-11-27
+- [App testing requirements for new personal developer accounts - Play Console Help](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en), Google, checked 2026-11-27

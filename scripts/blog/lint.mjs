@@ -180,6 +180,12 @@ export function lintFile(file, knownSlugs) {
   if (hasRM !== hasINR) warns.push("prices appear in only one market's currency; give both RM and ₹");
   if (/(?<![A-Z])\$\s?\d|\bUSD\b/.test(allText) && !(hasRM && hasINR)) warns.push("dollar prices without RM and ₹ equivalents");
 
+  // ---- sources: any price claim must be sourced ("# Sources" section)
+  const sources = post.sources ?? [];
+  if ((hasRM || hasINR) && !sources.length) errors.push('quotes RM or ₹ figures but has no "# Sources" section');
+  for (const src of sources) if (!src.url.startsWith("https://")) errors.push(`source must be https: ${src.url}`);
+  if (sources.some((src) => !src.checked)) warns.push('some sources have no "checked YYYY-MM-DD" date');
+
   // ---- FAQs
   if (faqs.length < 3 || faqs.length > 5) (faqs.length < 2 || faqs.length > 6 ? errors : warns).push(`${faqs.length} FAQs; use 3-5`);
   for (const f of faqs) {

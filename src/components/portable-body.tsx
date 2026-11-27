@@ -73,10 +73,61 @@ const components: PortableTextComponents = {
       </figure>
     ),
     callout: ({ value }) => (
-      <aside className="mt-8 rounded-lg border border-brand/20 bg-brand/[0.06] p-6 text-lg text-foreground leading-relaxed">
+      <aside className="mt-8 border-[1.5px] rule-ink bg-brand/25 p-6 text-lg leading-relaxed text-foreground">
         {value?.text}
       </aside>
     ),
+    // Price / comparison tables. First row is the header; numbers align on
+    // tabular figures. Scrolls sideways inside its own frame on small screens.
+    table: ({ value }) => {
+      const rows: string[][] = (value?.rows ?? []).map((r: { cells?: string[] }) => r.cells ?? []);
+      if (rows.length < 2) return null;
+      const [head, ...body] = rows;
+      const label = value?.caption || "Table";
+      return (
+        <figure className="mt-10">
+          <div
+            role="region"
+            aria-label={label}
+            tabIndex={0}
+            className="overflow-x-auto border-[1.5px] rule-ink bg-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-dim"
+          >
+            <table className="w-full min-w-[32rem] border-collapse text-left text-[0.9375rem] tabular-nums">
+              {value?.caption ? <caption className="sr-only">{value.caption}</caption> : null}
+              <thead>
+                <tr className="border-b-[1.5px] rule-ink bg-muted">
+                  {head.map((c, i) => (
+                    <th key={i} scope="col" className="annot px-4 py-3 text-[10px] font-semibold">
+                      {c}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {body.map((r, ri) => (
+                  <tr key={ri} className="border-b rule-hair last:border-b-0">
+                    {r.map((c, ci) =>
+                      ci === 0 ? (
+                        <th key={ci} scope="row" className="px-4 py-3 font-semibold">
+                          {c}
+                        </th>
+                      ) : (
+                        <td key={ci} className="px-4 py-3 text-foreground/85">
+                          {c}
+                        </td>
+                      )
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {value?.caption ? (
+            <figcaption className="annot mt-2 text-[10px] text-muted-foreground">{value.caption}</figcaption>
+          ) : null}
+        </figure>
+      );
+    },
   },
 };
 

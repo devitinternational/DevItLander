@@ -16,10 +16,13 @@ Choose Shopify if you want a store running in weeks with hosting, security and s
 
 The two platforms solve the same problem in opposite ways. Shopify rents you a finished, hosted store. WooCommerce is a free plugin that turns a WordPress site you host into a store.
 
-- **What you pay for**: Shopify charges a monthly plan plus a fee per sale on third-party gateways. WooCommerce has no platform fee, but you pay for hosting, extensions and upkeep.
-- **Who keeps it running**: Shopify handles hosting, security and platform updates. With WooCommerce, you or your developer do.
-- **Speed**: Shopify stores pass Google's Core Web Vitals far more often (figures below).
-- **Flexibility**: WooCommerce lets you change almost anything, because you own the code and the server. Shopify limits you to what its themes, apps and APIs allow.
+Table: Shopify and WooCommerce compared
+|  | Shopify | WooCommerce |
+|---|---|---|
+| What you pay for | A monthly plan, plus a fee per sale on third-party gateways | No platform fee; you pay for hosting, extensions and upkeep |
+| Who keeps it running | Shopify handles hosting, security and platform updates | You or your developer |
+| Speed | Passes Google's Core Web Vitals far more often (figures below) | Passes less often (figures below) |
+| Flexibility | Limited to what its themes, apps and APIs allow | Change almost anything: you own the code and the server |
 
 ## What each costs to run
 
@@ -119,3 +122,13 @@ Not automatically. WooCommerce gives more control over URLs and content, but Sho
 
 ### Can I move from Shopify to WooCommerce later?
 Yes. Products, customers and orders can be exported and imported, though themes and apps don't carry over. Plan permanent redirects from every old product and category URL so you keep your search rankings.
+
+# Sources
+
+- [Shopify Pricing: Find the Right Plan for Your Business - Shopify India](https://www.shopify.com/in/pricing), Shopify, checked 2026-11-27
+- [Shopify Pricing: Find the Right Plan for Your Business - Shopify Malaysia](https://www.shopify.com/my/pricing), Shopify, checked 2026-11-27
+- [What is WooCommerce? - WooCommerce](https://woocommerce.com/woocommerce/), WooCommerce, checked 2026-11-27
+- [Supported countries list](https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries), Shopify
+- [WooPayments in Your Country Documentation - WooCommerce](https://woocommerce.com/document/woopayments/compatibility/countries/), WooCommerce, checked 2026-11-27
+- [Ecommerce | 2025 | The Web Almanac by HTTP Archive](https://almanac.httparchive.org/en/2025/ecommerce), HTTP Archive, checked 2026-11-27
+- [State of WordPress Security in 2026 - Security Whitepaper](https://patchstack.com/whitepaper/state-of-wordpress-security-in-2026/), Patchstack, checked 2026-11-27

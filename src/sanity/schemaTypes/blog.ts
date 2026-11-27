@@ -128,6 +128,40 @@ export const blog = defineType({
           ],
           preview: { select: { title: "text" }, prepare: ({ title }: any) => ({ title: title, subtitle: "Callout" }) },
         }),
+        defineArrayMember({
+          type: "object",
+          name: "table",
+          title: "Table",
+          description: "Price or comparison table. The first row is the header.",
+          fields: [
+            { name: "caption", type: "string", title: "Caption", description: "One line, e.g. 'Website prices, 2026'." },
+            {
+              name: "rows",
+              type: "array",
+              title: "Rows",
+              validation: (r: any) => r.required().min(2),
+              of: [
+                {
+                  type: "object",
+                  name: "tableRow",
+                  title: "Row",
+                  fields: [{ name: "cells", type: "array", title: "Cells", of: [{ type: "string" }] }],
+                  preview: {
+                    select: { cells: "cells" },
+                    prepare: ({ cells }: any) => ({ title: (cells ?? []).join(" | ") }),
+                  },
+                },
+              ],
+            },
+          ],
+          preview: {
+            select: { caption: "caption", rows: "rows" },
+            prepare: ({ caption, rows }: any) => ({
+              title: caption || "Table",
+              subtitle: `${(rows ?? []).length} rows`,
+            }),
+          },
+        }),
       ],
       validation: (r) => r.required().min(1),
     }),
@@ -211,6 +245,27 @@ export const blog = defineType({
       group: "meta",
       description:
         "Small print shown at the very bottom of the article, e.g. a scope or pricing caveat. Optional.",
+    }),
+    defineField({
+      name: "sources",
+      title: "Sources",
+      type: "array",
+      group: "meta",
+      description:
+        "Where the prices and facts come from. Required for any post that quotes RM or ₹ figures (the lint script enforces it). Shown under the article and emitted as schema citations.",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "source",
+          fields: [
+            { name: "title", type: "string", title: "Title", validation: (r: any) => r.required() },
+            { name: "url", type: "url", title: "URL", validation: (r: any) => r.required() },
+            { name: "publisher", type: "string", title: "Publisher" },
+            { name: "checked", type: "date", title: "Checked on" },
+          ],
+          preview: { select: { title: "title", subtitle: "publisher" } },
+        }),
+      ],
     }),
     defineField({
       name: "updatedAt",

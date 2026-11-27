@@ -112,3 +112,8 @@ Google says crawling can take from a few days to a few weeks. Submitting your si
 
 ### What should I prepare before a website project starts?
 A short brief with goals, pages and features, your logo and brand colours, the copy and photos you already have, access to your domain and hosting, and the name of the person who approves designs.
+
+# Sources
+
+- [Ask Google to Recrawl Your Website | Google Search Central | Documentation | Google for Developers](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl), Google, checked 2026-11-27
+- [Membuat dan Mengirimkan Peta Situs | Pusat Google Penelusuran | Documentation | Google for Developers](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap), Google, checked 2026-11-27

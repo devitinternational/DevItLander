@@ -83,7 +83,7 @@ A brand in Malaysia might publish in English, Bahasa Malaysia, Chinese and Tamil
 
 ## Protect the brand before you print it
 
-Search for existing trademarks before you finalise a name or logo, not after the signage is made. In Malaysia, trademarks are registered with MyIPO under the Trademarks Act 2019. In India, applications go to the Controller General of Patents, Designs and Trade Marks, which accepts [e-filing through IP India](https://ipindia.gov.in/pages/trade-marks).
+Search for existing trademarks before you finalise a name or logo, not after the signage is made. In Malaysia, trademarks are registered with MyIPO under the Trademarks Act 2019. In India, applications go to the Controller General of Patents, Designs and Trade Marks, which accepts [e-filing through IP India](https://ipindiaonline.gov.in/trademarkefiling/).
 
 Trademarks are territorial, so a Malaysian registration doesn't protect you in India. Both countries belong to the Madrid System, which [Malaysia joined in 2019](https://www.wipo.int/en/web/madrid-system/w/news/2019/news_0027), so one international application through WIPO can cover several countries at once.
 
@@ -108,3 +108,11 @@ Yes, even a one-page version. List the logo files, clear space, colours with the
 
 ### Should brand guidelines cover every language we use?
 Yes, if you publish in it. Set the typeface, size adjustments and tone for each language and script, and fix how your name is written in each. Without that, translated material drifts off-brand fastest.
+
+# Sources
+
+- [Understanding Success Criterion 1.4.3: Contrast (Minimum) | WAI | W3C](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), W3C, checked 2026-11-27
+- [Voice and Tone | Mailchimp Content Style Guide](https://styleguide.mailchimp.com/voice-and-tone/), Mailchimp, checked 2026-11-27
+- [Noto Dashboard](https://notofonts.github.io/), Noto Fonts, checked 2026-11-27
+- [Intellectual Property India](https://ipindiaonline.gov.in/trademarkefiling/), IP India, checked 2026-11-27
+- [Malaysia Joins the Madrid System](https://www.wipo.int/en/web/madrid-system/w/news/2019/news_0027), WIPO, checked 2026-11-27

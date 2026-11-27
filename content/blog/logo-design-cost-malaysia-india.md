@@ -16,11 +16,16 @@ A professional logo costs about RM1,000 to RM3,000 from an experienced freelance
 
 These ranges come from 2026 price guides published by designers and agencies in both countries. They cover the logo and its files, before printing or trademark fees.
 
-- **DIY logo maker or template**: free to a few hundred ringgit or rupees, but you don't get an original mark.
-- **Budget freelancer or marketplace gig**: RM300 to RM1,000, or ₹2,000 to ₹10,000.
-- **Experienced freelancer**: RM1,000 to RM3,000, or ₹15,000 to ₹50,000.
-- **Design studio, logo plus basic guidelines**: RM3,000 to RM10,000, or ₹25,000 to ₹75,000.
-- **Full brand identity** (strategy, logo system, guidelines, templates): RM10,000 and up, or ₹75,000 to ₹2,00,000 and more.
+Table: Logo design costs, 2026 (before printing and trademark fees)
+| Option | Malaysia (RM) | India (₹) |
+|---|---|---|
+| DIY logo maker or template | Free to a few hundred ringgit | Free to a few hundred rupees |
+| Budget freelancer or marketplace gig | RM300 to RM1,000 | ₹2,000 to ₹10,000 |
+| Experienced freelancer | RM1,000 to RM3,000 | ₹15,000 to ₹50,000 |
+| Design studio, logo plus basic guidelines | RM3,000 to RM10,000 | ₹25,000 to ₹75,000 |
+| Full brand identity (strategy, logo system, guidelines, templates) | RM10,000 and up | ₹75,000 to ₹2,00,000 and more |
+
+You don't get an original mark.
 
 For Malaysian readers, ₹1,00,000 is one lakh, about RM4,250 at roughly ₹23.5 to the ringgit. Like-for-like work in India usually costs less in ringgit terms, for the same salary reasons that make Indian development cheaper.
 
@@ -120,3 +125,10 @@ It's difficult. Template and stock elements aren't exclusive to you, and registe
 
 ### How many logo concepts should a designer show?
 Two or three distinct directions is normal for a professional brief. Ten quick options usually means less thought behind each one. What matters is that every concept answers the brief, not how many there are.
+
+# Sources
+
+- [Official fee for a trademark application](https://ipindia.gov.in/pages/trade-marks/learn/forms-and-official-fees), IP India, checked 2026-11-27
+- [Malaysia joined in 2019](https://www.wipo.int/en/web/madrid-system/w/news/2019/news_0027), WIPO, checked 2026-11-27
+- [Proposed Increase in Service Tax Rate and Expansion of Taxable Services](https://kpmg.com/my/en/home/insights/2024/01/proposed-increase-in-service-tax-rate-and-expansion-of-taxable-services.html), KPMG, checked 2026-11-27
+- [GST Council announces major rate rationalization and trade facilitation measures | EY - India](https://www.ey.com/en_in/technical/alerts-hub/2025/09/gst-council-announces-major-rate-rationalization-and-trade-facilitation-measures), EY, checked 2026-11-27

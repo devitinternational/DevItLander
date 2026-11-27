@@ -16,17 +16,12 @@ WhatsApp API pricing is per delivered template message. In Malaysia, Meta charge
 
 These are Meta's own rates, from the calculator on its [WhatsApp Business Platform pricing page](https://whatsappbusiness.com/products/platform-pricing/), checked in October 2026. Meta bills Malaysian businesses in ringgit (an option since 1 April 2026) and Indian businesses in rupees.
 
-**Malaysia, per delivered message:**
-
-- **Marketing**: RM0.3467
-- **Utility**: RM0.0564
-- **Authentication** (one-time passwords): RM0.0564
-
-**India, per delivered message:**
-
-- **Marketing**: ₹0.8631
-- **Utility**: ₹0.115
-- **Authentication**: ₹0.115
+Table: Meta's WhatsApp Business Platform rates, checked October 2026
+| Message category | Malaysia, per delivered message | India, per delivered message |
+|---|---|---|
+| Marketing | RM0.3467 | ₹0.8631 |
+| Utility | RM0.0564 | ₹0.115 |
+| Authentication (one-time passwords) | RM0.0564 | ₹0.115 |
 
 Marketing is the expensive category in both markets: about six times the utility rate in Malaysia and seven and a half times in India. Most of a typical bill comes from promotions, not from order updates or OTPs.
 
@@ -124,3 +119,9 @@ Meta categorises templates by intent. A delivery update that includes a discount
 
 ### Do I need the API to send bulk WhatsApp messages?
 For business messaging at scale, yes. The free Business app has broadcast limits and no automation or integrations. Unofficial bulk-sending tools break WhatsApp's terms and risk getting your number banned.
+
+# Sources
+
+- [WhatsApp Business Platform Pricing | WhatsApp API Pricing](https://whatsappbusiness.com/products/platform-pricing/), Meta, checked 2026-11-27
+- [Pricing on the WhatsApp Business Platform | Meta for Developers](https://developers.facebook.com/docs/whatsapp/pricing), Meta, checked 2026-11-27
+- [Authentication-international rates | Meta for Developers](https://developers.facebook.com/docs/whatsapp/pricing/authentication-international-rates), Meta, checked 2026-11-27

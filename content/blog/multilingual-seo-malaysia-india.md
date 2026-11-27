@@ -111,3 +111,11 @@ Not translation itself. Google's spam policies target pages mass-produced throug
 
 ### Should my site redirect visitors to their language automatically?
 No. Google advises against automatic redirects based on a guess about the visitor's language. Show a clear language switcher, remember the visitor's choice if you like, and let search engines reach every language version.
+
+# Sources
+
+- [AI Overviews expand to over 200 countries and territories, more than 40 languages](https://blog.google/products-and-platforms/products/search/ai-overview-expansion-may-2025-update/), Google, checked 2026-11-27
+- [Supercharging Search for India: New Languages in AI Mode & Search Live debuts](https://blog.google/intl/en-in/products/supercharging-search-for-india-new-languages-in-ai-mode-search-live-debuts/), Google, checked 2026-11-27
+- [Managing Multi-Regional and Multilingual Sites | Google Search Central | Documentation | Google for Developers](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites), Google, checked 2026-11-27
+- [Localized Versions of your Pages | Google Search Central | Documentation | Google for Developers](https://developers.google.com/search/docs/specialty/international/localized-versions), Google, checked 2026-11-27
+- [Spam Policies for Google Web Search | Google Search Central | Documentation | Google for Developers](https://developers.google.com/search/docs/essentials/spam-policies), Google, checked 2026-11-27

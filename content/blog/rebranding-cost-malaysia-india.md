@@ -16,9 +16,12 @@ A small-business rebranding costs about RM5,000 to RM15,000 in Malaysia, or ₹1
 
 These ranges come from 2026 price guides published by branding studios in both countries. They cover the design work, before rollout.
 
-- **Visual refresh** (updated logo, colours, type and templates; same name): RM5,000 to RM15,000, or ₹1,50,000 to ₹5,00,000.
-- **Full rebrand for an SME** (strategy, positioning, new identity system, guidelines): RM15,000 to RM50,000, or ₹5,00,000 to ₹15,00,000.
-- **Strategic rebrand for a larger company** (research, naming, architecture across several brands): RM80,000 to RM150,000 and up in Malaysia, and similar multiples in India.
+Table: Rebranding costs, 2026
+| Option | Malaysia (RM) | India (₹) |
+|---|---|---|
+| Visual refresh (updated logo, colours, type and templates; same name) | RM5,000 to RM15,000 | ₹1,50,000 to ₹5,00,000 |
+| Full rebrand for an SME (strategy, positioning, new identity system, guidelines) | RM15,000 to RM50,000 | ₹5,00,000 to ₹15,00,000 |
+| Strategic rebrand for a larger company (research, naming, architecture across several brands) | RM80,000 to RM150,000 and up | Similar multiples |
 
 Large organisations sit in a different league. Lembaga Tabung Haji said in 2025 that its rebranding consortium's fee was [RM5.9 million over three years](https://www.freemalaysiatoday.com/category/nation/2025/08/27/rebranding-cost-rm5-9mil-no-other-contracts-involved-says-tabung-haji), covering research, market studies, audits and branding plans.
 
@@ -111,3 +114,9 @@ If the name or logo changes meaningfully, yes. Search the register first, then f
 
 ### How long does rebranding take?
 The identity design typically takes 2 to 4 weeks. Rolling it out across signage, packaging, print and digital usually takes another two to three months, depending on how many places the old brand appears.
+
+# Sources
+
+- [Rebranding cost RM5.9mil, no other contracts involved, says Tabung Haji | FMT](https://www.freemalaysiatoday.com/category/nation/2025/08/27/rebranding-cost-rm5-9mil-no-other-contracts-involved-says-tabung-haji), Free Malaysia Today, checked 2026-11-27
+- [Forms & Official Fees | Before You Apply | Trade Marks | IP India](https://ipindia.gov.in/pages/trade-marks/learn/forms-and-official-fees), IP India, checked 2026-11-27
+- [Pemindahan dan Migrasi Situs | Pusat Google Penelusuran | Documentation | Google for Developers](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes), Google, checked 2026-11-27
