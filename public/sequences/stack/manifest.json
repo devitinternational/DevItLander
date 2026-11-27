@@ -1,0 +1,8 @@
+{
+  "frames": 48,
+  "width": 1200,
+  "height": 960,
+  "pattern": "/sequences/stack/f%03d.webp",
+  "poster": "/sequences/stack/poster.webp",
+  "bytesTotal": 623120
+}
