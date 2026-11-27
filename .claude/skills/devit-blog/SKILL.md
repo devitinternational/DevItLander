@@ -62,18 +62,30 @@ Body copy...
 > a quote
 > [!NOTE] a callout box (plain text only, no links or bold)
 
+Table: Website build costs, 2026 (first build, before running costs)
+| Option | Malaysia (RM) | India (₹) |
+|---|---|---|
+| Freelancer, template-based | RM1,500 to RM5,000 | ₹15,000 to ₹50,000 |
+| Small studio, custom design | RM6,000 to RM15,000 | ₹80,000 to ₹1,50,000 |
+
 Inline: **bold**, *italic*, `code`, [anchor text](/services/web-development), [source name](https://...).
 
 # FAQ
 
 ### A question someone actually searches?
 A direct answer under 50 words. Plain text, no links.
+
+# Sources
+
+- [Exact page title](https://primary-source.example/page), Publisher, checked 2026-11-27
 ```
 
 - The file name must equal the slug. The body must not contain `#` H1s; the title is the page's H1. `# FAQ` is the one exception and marks the FAQ section.
 - `publishedAt`: the real time you publish, with the `+08:00` offset. Never a future date (the site shows posts immediately, future date and all). In a batch, stagger by a minute per post in the order you want them listed (newest on top).
 - `author`: leave empty unless the user names a real DevIt person. Never invent a byline. Empty means the post is credited to DevIt.
 - `tags`: 1 to 4 from exactly this list: SEO, AEO, Web Development, Mobile Apps, Design, Branding, Performance, Business.
+- **Tables**: put price ranges and side-by-side comparisons in a GFM pipe table, not a bullet list. The first row is the header; an optional `Table: caption` line goes directly above it (no blank line). Cells are plain text (no links or bold), ranges written "RM1,500 to RM5,000" (no dashes). The site renders them as ruled, scrollable tables.
+- **`# Sources`** (after `# FAQ`): one line per primary source you actually used: `- [Exact page title](https://url), Publisher, checked YYYY-MM-DD`. Required for any post that quotes RM or ₹ figures (lint fails without it), and expected on every post. Sources render under the article and become `citation` entries in the BlogPosting schema. Only list pages you opened this session; never a source you didn't read.
 - `footnote`: optional small print, e.g. "Prices checked September 2026. They move; ask us for a current quote."
 
 ## SEO rules
