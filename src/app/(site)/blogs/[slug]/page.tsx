@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "@/components/sheet/icons";
 import PageHeader from "@/components/page-header";
-import RevealCTA from "@/components/reveal-cta";
+import ClosingBrief from "@/components/closing-brief";
+import BriefButton from "@/components/brief/brief-button";
+import NoteList from "@/components/sheet/note-list";
+import { Sheet, TitleBlock } from "@/components/sheet/primitives";
 import PortableBody from "@/components/portable-body";
 import ArticleActions from "@/components/article-actions";
 import { getAllSlugs, getPost, getRelatedPosts, type PostMeta } from "@/lib/blogs";
 import { urlFor } from "@/sanity/lib/image";
-import { SITE } from "@/lib/site";
+import { SITE, SERVICES, SERVICE_BLOG_TAGS, SERVICE_BRIEF_TYPE } from "@/lib/site";
 import { pageMeta, breadcrumbLd, faqLd, JsonLd, ORG_ID } from "@/lib/seo";
 
 export async function generateStaticParams() {
@@ -86,7 +89,7 @@ function articleLd(meta: PostMeta) {
 }
 
 function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+  return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 }
 
 export default async function PostPage({
@@ -101,6 +104,11 @@ export default async function PostPage({
   const { meta, body } = post;
   const path = `/blogs/${slug}`;
   const related = await getRelatedPosts(slug, meta.tags);
+
+  // The service this guide supports (first service whose tags overlap).
+  const service = SERVICES.find((sv) => (SERVICE_BLOG_TAGS[sv.slug] ?? []).some((t) => meta.tags.includes(t)));
+  const briefType = service ? SERVICE_BRIEF_TYPE[service.slug] ?? null : null;
+  const updated = meta.updated && meta.updated.slice(0, 10) !== meta.date.slice(0, 10) ? meta.updated : null;
 
   return (
     <>
@@ -117,7 +125,7 @@ export default async function PostPage({
       />
 
       <PageHeader
-        eyebrow={meta.tags.join(" · ")}
+        eyebrow={meta.tags[0] ?? "Guide"}
         title={meta.title}
         crumbs={[
           { name: "Home", path: "/" },
@@ -126,83 +134,90 @@ export default async function PostPage({
         ]}
       />
 
-      <article className="max-w-2xl mx-auto px-6 lg:px-8 pb-24">
-        {/* Answer-first lede — the snippet engines lift. */}
-        <p className="text-xl text-foreground leading-relaxed border-l-2 border-brand pl-6">
-          {meta.lede}
-        </p>
+      <Sheet number="A-710" title="Guide" labelledBy="post-lede">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <article className="min-w-0 lg:col-span-8">
+            {/* Answer-first lede: the passage answer engines lift. */}
+            <p id="post-lede" className="border-l-[3px] border-brand pl-6 text-xl leading-relaxed text-foreground">
+              {meta.lede}
+            </p>
 
-        <div className="mt-8 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-          {meta.author ? (
-            <>
-              <span>by {meta.author}</span>
-              <span className="text-brand-text/50">·</span>
-            </>
-          ) : null}
-          <time dateTime={meta.date}>{formatDate(meta.date)}</time>
-          <span className="text-brand-text/50">·</span>
-          <span>{meta.readingTime} read</span>
-        </div>
+            <div className="mt-12 max-w-[68ch]">
+              <PortableBody value={body} />
+            </div>
 
-        <div className="mt-12">
-          <PortableBody value={body} />
-        </div>
-
-        {meta.faqs.length ? (
-          <section className="mt-16 pt-8 border-t border-border/40">
-            <h2 className="font-display font-bold text-2xl md:text-3xl tracking-tight">
-              Frequently asked questions
-            </h2>
-            <dl className="mt-8 space-y-8">
-              {meta.faqs.map((f) => (
-                <div key={f.question}>
-                  <dt className="font-display font-semibold text-xl tracking-tight">{f.question}</dt>
-                  <dd className="mt-3 text-lg text-foreground/80 leading-relaxed">{f.answer}</dd>
+            {meta.faqs.length ? (
+              <section className="mt-16" aria-labelledby="post-faq">
+                <h2 id="post-faq" className="drawing-title text-[clamp(1.75rem,3vw,2.5rem)]">
+                  Frequently asked questions
+                </h2>
+                <div className="mt-8">
+                  <NoteList notes={meta.faqs} />
                 </div>
-              ))}
-            </dl>
-          </section>
-        ) : null}
+              </section>
+            ) : null}
 
-        {related.length ? (
-          <section className="mt-16 pt-8 border-t border-border/40">
-            <h2 className="font-display font-semibold text-xl tracking-tight">Related reading</h2>
-            <ul className="mt-6 space-y-4">
-              {related.map((r) => (
-                <li key={r.slug}>
-                  <Link
-                    href={`/blogs/${r.slug}`}
-                    className="group block transition-transform duration-300 hover:translate-x-1"
-                  >
-                    <span className="font-display font-semibold text-lg group-hover:text-brand-text transition-colors">
-                      {r.title}
-                    </span>
-                    <span className="block text-sm text-muted-foreground mt-1">{r.description}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
+            <ArticleActions slug={slug} title={meta.title} />
 
-        <ArticleActions slug={slug} title={meta.title} />
+            {meta.footnote ? <p className="mt-6 text-sm leading-relaxed text-muted-foreground">{meta.footnote}</p> : null}
 
-        {meta.footnote ? (
-          <p className="mt-6 text-sm text-muted-foreground leading-relaxed">{meta.footnote}</p>
-        ) : null}
+            <Link href="/blogs" className="mt-12 inline-flex items-center gap-2 font-semibold hover:underline">
+              <ArrowLeft /> All guides
+            </Link>
+          </article>
 
-        <div className="mt-16 pt-8 border-t border-border/40">
-          <Link
-            href="/blogs"
-            className="inline-flex items-center gap-2 text-brand-text hover:underline underline-offset-4"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            All blogs
-          </Link>
+          <aside className="lg:col-span-4" aria-label="Guide details">
+            <div className="grid gap-8 lg:sticky lg:top-24">
+              <TitleBlock
+                rows={[
+                  { label: "Published", value: <time dateTime={meta.date}>{formatDate(meta.date)}</time> },
+                  ...(updated ? [{ label: "Updated", value: <time dateTime={updated}>{formatDate(updated)}</time> }] : []),
+                  { label: "Read", value: meta.readingTime },
+                  ...(meta.author ? [{ label: "By", value: meta.author }] : [{ label: "By", value: "The DevIt team" }]),
+                  { label: "Topics", value: meta.tags.join(" · ") || "—" },
+                ]}
+              >
+                <div className="border-t-[1.5px] rule-ink p-4">
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    Ranges help you plan. For a quote on your own scope, send a brief.
+                  </p>
+                  <BriefButton from={`post_${slug}`} type={briefType} className="mt-4 w-full" variant="trace" label="Get a quote" />
+                  {service && (
+                    <Link href={`/services/${service.slug}`} className="mt-3 flex items-center justify-between text-sm font-semibold hover:underline">
+                      {service.title} at DevIt <ArrowRight />
+                    </Link>
+                  )}
+                </div>
+              </TitleBlock>
+
+              {related.length ? (
+                <nav aria-labelledby="post-related">
+                  <h2 id="post-related" className="font-display text-xl font-bold">
+                    Related guides
+                  </h2>
+                  <ul className="mt-4 border-t-[1.5px] rule-ink">
+                    {related.map((r) => (
+                      <li key={r.slug} className="border-b rule-hair">
+                        <Link href={`/blogs/${r.slug}`} className="block py-3 font-semibold leading-snug hover:underline">
+                          {r.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              ) : null}
+            </div>
+          </aside>
         </div>
-      </article>
+      </Sheet>
 
-      <RevealCTA />
+      <ClosingBrief
+        number="A-799"
+        title="Ready to price your own project?"
+        body="Five short questions. We reply within 24 hours with a plan, a timeline and a quote."
+        from={`post_close_${slug}`}
+        type={briefType}
+      />
     </>
   );
 }

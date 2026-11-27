@@ -1,4 +1,4 @@
-import { SITE, SERVICES, SERVICE_META, PROJECTS, FAQS } from "@/lib/site";
+import { SITE, SERVICES, SERVICE_META, PROJECTS, PROJECT_META_DESCRIPTION, INDUSTRIES, FAQS } from "@/lib/site";
 import { getAllPosts } from "@/lib/blogs";
 
 /**
@@ -19,7 +19,7 @@ export async function GET() {
   const lines = [
     `# ${SITE.name}`,
     "",
-    `> ${SITE.name} (${SITE.legalName}) is a software development studio based in Malaysia, working with businesses in Malaysia, India and worldwide on branding, websites, web apps, mobile apps, SEO and answer engine optimisation. Tagline: "${SITE.tagline}"`,
+    `> ${SITE.name} (${SITE.legalName}) is a software studio based in Malaysia that designs, builds and ranks websites, web apps and mobile apps for businesses in Malaysia and India. One team covers brand, design, engineering and search. It also builds and runs its own products, including Duebox for tuition centres and karao in Bengaluru.`,
     "",
     "Typical timelines: marketing websites 1 to 3 weeks, web applications 6 to 16 weeks, mobile apps 8 to 16 weeks, brand identities 2 to 4 weeks. Clients own all code and design once a project is delivered and paid. Median first reply: 24 hours.",
     "",
@@ -29,7 +29,14 @@ export async function GET() {
     "",
     "## Work",
     "",
-    ...PROJECTS.map((p) => `- [${p.title}](${abs(`/work/${p.slug}`)}): ${p.category}. ${p.description}`),
+    ...PROJECTS.map(
+      (p) =>
+        `- [${p.title}](${abs(`/work/${p.slug}`)}) (${p.owner === "product" ? "DevIt product" : "client project"}, ${p.location}): ${PROJECT_META_DESCRIPTION[p.slug] ?? p.description}`
+    ),
+    "",
+    "## Industries",
+    "",
+    ...INDUSTRIES.map((i) => `- [${i.name}](${abs(`/industries/${i.slug}`)}): ${i.metaDescription}`),
     "",
     "## Blog",
     "",

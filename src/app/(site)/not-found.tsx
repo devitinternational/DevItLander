@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Sheet, Stamp } from "@/components/sheet/primitives";
+import { ArrowLeft, ArrowRight } from "@/components/sheet/icons";
 import { NAV_LINKS } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -15,43 +15,37 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section className="relative min-h-[80vh] flex items-center justify-center overflow-hidden px-6">
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-brand rounded-full opacity-[0.05] blur-[120px] pointer-events-none" />
-      <div className="relative text-center max-w-xl">
-        <span className="font-mono text-sm text-brand-text tracking-wider uppercase">
-          Error 404
-        </span>
-        <h1 className="font-display font-bold text-6xl md:text-8xl tracking-tighter mt-4">
-          Lost the <span className="text-brand-text">thread</span>
-        </h1>
-        <p className="mt-6 text-lg text-foreground/80">
-          This page doesn&apos;t exist or has moved. Let&apos;s get you back to something useful.
-        </p>
-
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Button asChild size="lg" className="bg-brand border-0 text-black font-semibold">
-            <Link href="/">
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Back home
+    <Sheet number="A-404" title="Missing" labelledBy="nf-title" className="pt-[4.25rem] lg:pt-[4.75rem]">
+      <div className="grid gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <Stamp sub="Error 404">Sheet missing</Stamp>
+          <h1 id="nf-title" className="drawing-title mt-8 text-[clamp(2.5rem,6vw,5rem)]">
+            This sheet isn&apos;t in the set
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+            The page doesn&apos;t exist or has moved. Pick a sheet from the register, or go back to the cover.
+          </p>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Link href="/" className="btn btn-ink">
+              <ArrowLeft /> Back to the cover
             </Link>
-          </Button>
-          <Button asChild size="lg" variant="outline">
-            <Link href="/contact">Contact us</Link>
-          </Button>
+            <Link href="/contact" className="btn btn-line">
+              Start a brief
+            </Link>
+          </div>
         </div>
-
-        <nav className="mt-12" aria-label="Site sections">
-          <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
+        <nav aria-label="Drawing register" className="lg:col-span-5">
+          <ul className="border-t-[1.5px] rule-ink">
             {NAV_LINKS.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} className="hover:text-brand-text transition-colors">
-                  {l.label}
+              <li key={l.href} className="border-b rule-hair">
+                <Link href={l.href} className="flex items-center justify-between py-4 font-display text-xl font-bold hover:underline">
+                  {l.label} <ArrowRight />
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
       </div>
-    </section>
+    </Sheet>
   );
 }

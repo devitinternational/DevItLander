@@ -149,13 +149,13 @@ export default function SheetMotion() {
     >
       <div className="grid grid-cols-[1fr_auto] border-b rule-hair">
         <div className="px-3 py-2">
-          <p className="annot text-[9px] text-muted-foreground">DevIt International</p>
+          <p className="annot text-[10px] text-muted-foreground">DevIt International</p>
           <p className="mt-0.5 truncate font-display text-sm font-bold" data-hud-title>
             Cover
           </p>
         </div>
         <div className="border-l rule-hair px-3 py-2 text-right">
-          <p className="annot text-[9px] text-muted-foreground" data-hud-index>
+          <p className="annot text-[10px] text-muted-foreground" data-hud-index>
             1 of 8
           </p>
           <p className="mt-0.5 font-display text-sm font-extrabold font-wide" data-hud-number>
@@ -163,7 +163,7 @@ export default function SheetMotion() {
           </p>
         </div>
       </div>
-      <p className="annot flex justify-between border-b rule-hair px-3 py-1.5 text-[9px] text-muted-foreground">
+      <p className="annot flex justify-between border-b rule-hair px-3 py-1.5 text-[10px] text-muted-foreground">
         <span>Rev A</span>
         <span>Issued {SITE.issued}</span>
       </p>

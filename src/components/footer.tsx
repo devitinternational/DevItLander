@@ -8,10 +8,7 @@ import dynamic from "next/dynamic";
 import type { PolicyType } from "@/components/legal-dialog";
 
 const LegalDialog = dynamic(() => import("@/components/legal-dialog").then((m) => m.LegalDialog), { ssr: false });
-import { WhatsAppIcon, whatsappHref } from "@/components/navbar";
-import { ArrowRight } from "@/components/sheet/icons";
-import { useStartBrief } from "@/hooks/use-brief";
-import { track } from "@/lib/track";
+import ContactLinks from "@/components/contact-links";
 import logoInk from "@/assets/images/logo-ink.png";
 import logoYellow from "@/assets/images/logo-yellow.png";
 
@@ -21,37 +18,13 @@ import logoYellow from "@/assets/images/logo-yellow.png";
  */
 export default function Footer() {
   const [policy, setPolicy] = useState<PolicyType>(null);
-  const startBrief = useStartBrief();
   const year = new Date().getFullYear();
 
   return (
     <footer className="bg-background px-2 pb-24 pt-2 sm:px-4 md:pb-4 lg:px-6" data-testid="section-footer">
       <div className="border-[1.5px] rule-ink">
-        {/* Closing call */}
-        <div className="grid gap-8 border-b-[1.5px] rule-ink px-4 py-12 sm:px-8 md:grid-cols-12 md:px-12 md:py-16 lg:px-16">
-          <p className="drawing-title text-[clamp(2.25rem,5.4vw,5rem)] md:col-span-8">
-            Have a project? Send the brief, get a plan in 24 hours.
-          </p>
-          <div className="flex flex-col items-start justify-end gap-3 md:col-span-4 md:items-end">
-            <button type="button" onClick={() => startBrief("footer")} className="btn btn-trace">
-              Start your brief <ArrowRight />
-            </button>
-            <a
-              href={whatsappHref()}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => track("whatsapp_click", { from: "footer" })}
-              className="inline-flex items-center gap-2 font-semibold hover:underline"
-            >
-              <WhatsAppIcon className="size-4" /> {SITE.phoneDisplay}
-            </a>
-            <a href={`mailto:${SITE.email}`} onClick={() => track("email_click", { from: "footer" })} className="font-semibold hover:underline">
-              {SITE.email}
-            </a>
-          </div>
-        </div>
-
-        {/* Title block grid */}
+        {/* Title block grid. (The closing call lives in each page's own closing
+            brief sheet, so the footer stays a quiet title block.) */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-12">
           <div className="border-b rule-hair p-5 sm:border-r lg:col-span-4 lg:border-b-0">
             <Image src={logoInk} alt="DevIt" sizes="140px" className="h-10 w-auto classic:hidden" />
@@ -60,6 +33,9 @@ export default function Footer() {
               DevIt International designs, builds and ranks websites, web apps and mobile apps for businesses in Malaysia and
               India.
             </p>
+            <div className="mt-5">
+              <ContactLinks from="footer" />
+            </div>
             <p className="annot mt-4 text-[10px] text-muted-foreground">{SITE.tagline}</p>
           </div>
 

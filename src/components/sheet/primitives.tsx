@@ -59,28 +59,28 @@ export function Sheet({
         {/* Zone rulers. Decorative coordinates, like a drawing border. */}
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 hidden h-4 grid-cols-8 border-b rule-hair md:grid">
           {COLS.map((c) => (
-            <span key={c} className="annot grid place-items-center border-l rule-hair text-[9px] opacity-60 first:border-l-0">
+            <span key={c} className="annot grid place-items-center border-l rule-hair text-[10px] opacity-60 first:border-l-0">
               {c}
             </span>
           ))}
         </div>
         <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-4 grid-cols-8 border-t rule-hair md:grid">
           {COLS.map((c) => (
-            <span key={c} className="annot grid place-items-center border-l rule-hair text-[9px] opacity-60 first:border-l-0">
+            <span key={c} className="annot grid place-items-center border-l rule-hair text-[10px] opacity-60 first:border-l-0">
               {c}
             </span>
           ))}
         </div>
         <div aria-hidden className="pointer-events-none absolute inset-y-4 left-0 hidden w-4 grid-rows-6 border-r rule-hair lg:grid">
           {ROWS.map((r) => (
-            <span key={r} className="annot grid place-items-center border-t rule-hair text-[9px] opacity-60 first:border-t-0">
+            <span key={r} className="annot grid place-items-center border-t rule-hair text-[10px] opacity-60 first:border-t-0">
               {r}
             </span>
           ))}
         </div>
         <div aria-hidden className="pointer-events-none absolute inset-y-4 right-0 hidden w-4 grid-rows-6 border-l rule-hair lg:grid">
           {ROWS.map((r) => (
-            <span key={r} className="annot grid place-items-center border-t rule-hair text-[9px] opacity-60 first:border-t-0">
+            <span key={r} className="annot grid place-items-center border-t rule-hair text-[10px] opacity-60 first:border-t-0">
               {r}
             </span>
           ))}
@@ -170,7 +170,7 @@ export function Balloon({ n, className }: { n: number | string; className?: stri
     <span
       aria-hidden
       className={cn(
-        "inline-grid size-6 shrink-0 place-items-center rounded-full border-[1.5px] border-foreground bg-card font-display text-[11px] font-bold font-semicondensed",
+        "inline-grid size-6 shrink-0 place-items-center rounded-full border-[1.5px] border-foreground bg-card font-display text-[10px] font-bold font-semicondensed",
         className
       )}
     >

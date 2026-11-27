@@ -99,7 +99,7 @@ export default function Hero() {
             ))}
           </ol>
           <div className="mt-6 flex justify-end">
-            <Link href="/work/karao" className="annot inline-flex items-center gap-1.5 text-[11px] text-dim underline decoration-dim/50 underline-offset-4 hover:decoration-dim">
+            <Link href="/work/karao" className="annot inline-flex items-center gap-1.5 text-[10px] text-dim underline decoration-dim/50 underline-offset-4 hover:decoration-dim">
               Read the karao case study <ArrowRight className="size-3.5" />
             </Link>
           </div>

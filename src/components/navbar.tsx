@@ -15,6 +15,7 @@ import logoYellow from "@/assets/images/logo-yellow.png";
 const SHEET_NO: Record<string, string> = {
   "/services": "A-300",
   "/work": "A-200",
+  "/industries": "A-900",
   "/about": "A-800",
   "/blogs": "A-700",
   "/contact": "A-500",
@@ -93,7 +94,7 @@ export default function Navbar() {
                   aria-current={isActive(l.href) ? "page" : undefined}
                   className="group flex flex-col justify-center px-4 transition-colors duration-150 hover:bg-foreground/5 aria-[current=page]:bg-brand aria-[current=page]:text-brand-ink lg:px-5"
                 >
-                  <span className="annot text-[9px] opacity-60">{SHEET_NO[l.href]}</span>
+                  <span className="annot text-[10px] opacity-60">{SHEET_NO[l.href]}</span>
                   <span className="text-[0.9375rem] font-semibold leading-tight">{l.label}</span>
                 </Link>
               </li>

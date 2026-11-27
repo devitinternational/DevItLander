@@ -24,3 +24,11 @@ export function Check({ className = "size-4" }: P) {
     </svg>
   );
 }
+
+export function ArrowLeft({ className = "size-4" }: P) {
+  return (
+    <svg aria-hidden viewBox="0 0 16 16" className={className} fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="square">
+      <path d="M14 8H3M7 4L3 8l4 4" />
+    </svg>
+  );
+}

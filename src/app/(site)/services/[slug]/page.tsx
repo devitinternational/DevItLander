@@ -1,11 +1,22 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { Check, ArrowRight } from "lucide-react";
 import PageHeader from "@/components/page-header";
-import RevealCTA from "@/components/reveal-cta";
-import FaqList from "@/components/faq-list";
-import { SERVICES, SERVICE_BLOG_TAGS, SERVICE_META, getService } from "@/lib/site";
+import ClosingBrief from "@/components/closing-brief";
+import CaseList from "@/components/sheet/case-list";
+import NoteList from "@/components/sheet/note-list";
+import { Sheet, TitleBlock, Dimension } from "@/components/sheet/primitives";
+import { ArrowRight } from "@/components/sheet/icons";
+import {
+  SERVICES,
+  SERVICE_BLOG_TAGS,
+  SERVICE_META,
+  SERVICE_BRIEF_TYPE,
+  PROJECTS,
+  PROJECT_SERVICES,
+  INDUSTRIES,
+  getService,
+} from "@/lib/site";
 import { getRelatedPosts } from "@/lib/blogs";
 import {
   pageMeta,
@@ -36,6 +47,13 @@ export async function generateMetadata({
   });
 }
 
+const TIMELINE: Record<string, string> = {
+  branding: "2–4 weeks",
+  "web-development": "1–3 weeks for a site · 6–16 for a web app",
+  "mobile-apps": "8–16 weeks",
+  "seo-analytics": "Fixes in weeks · growth over 3–6 months",
+};
+
 export default async function ServiceDetailPage({
   params,
 }: {
@@ -47,6 +65,9 @@ export default async function ServiceDetailPage({
 
   const path = `/services/${service.slug}`;
   const posts = await getRelatedPosts("", SERVICE_BLOG_TAGS[service.slug] ?? [], 4);
+  const work = PROJECTS.filter((p) => PROJECT_SERVICES[p.slug]?.includes(service.slug)).slice(0, 3);
+  const industries = INDUSTRIES.filter((i) => i.serviceSlugs.includes(service.slug));
+  const others = SERVICES.filter((s) => s.slug !== service.slug);
 
   return (
     <>
@@ -63,8 +84,9 @@ export default async function ServiceDetailPage({
       />
 
       <PageHeader
-        eyebrow={`Service ${service.number}`}
+        eyebrow={service.title}
         title={service.title}
+        highlight="in Malaysia and India"
         intro={service.intro}
         crumbs={[
           { name: "Home", path: "/" },
@@ -73,111 +95,126 @@ export default async function ServiceDetailPage({
         ]}
       />
 
-      <section className="max-w-3xl mx-auto px-6 lg:px-8 pb-20">
-        <div className="space-y-5">
-          {service.overview.map((p, i) => (
-            <p key={i} className="text-lg text-foreground/80 leading-relaxed">
-              {p}
-            </p>
-          ))}
-        </div>
-      </section>
-
-      <section className="max-w-7xl mx-auto px-6 lg:px-8 pb-24">
-        <div className="grid lg:grid-cols-2 gap-12">
-          <div>
-            <h2 className="font-display font-bold text-2xl md:text-3xl tracking-tight">
-              What's included
+      <Sheet number={`A-31${service.number.slice(-1)}`} title="Scope" labelledBy="scope-title">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <h2 id="scope-title" className="drawing-title text-[clamp(2rem,4vw,3.25rem)]">
+              {service.tagline}
             </h2>
-            <ul className="mt-8 space-y-4">
-              {service.capabilities.map((c) => (
-                <li key={c} className="flex items-start gap-3">
-                  <span className="mt-1 w-5 h-5 rounded-md bg-brand/15 flex items-center justify-center flex-shrink-0">
-                    <Check className="w-3 h-3 text-brand-text" />
-                  </span>
-                  <span className="text-foreground/80">{c}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h2 className="font-display font-bold text-2xl md:text-3xl tracking-tight">
-              What you get
-            </h2>
-            <ul className="mt-8 space-y-4">
-              {service.outcomes.map((o) => (
-                <li
-                  key={o}
-                  className="rounded-xl border border-border/50 bg-card/40 p-5 text-foreground/80"
-                >
-                  {o}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {service.deliverables.map((d) => (
-                <span
-                  key={d}
-                  className="text-xs font-mono px-2.5 py-1 rounded-md bg-brand/10 border border-brand/20 text-brand-text"
-                >
-                  {d}
-                </span>
+            <div className="mt-8 grid max-w-[65ch] gap-5 text-lg leading-relaxed text-muted-foreground">
+              {service.overview.map((para) => (
+                <p key={para.slice(0, 24)}>{para}</p>
               ))}
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="max-w-5xl mx-auto px-6 lg:px-8 pb-24">
-        <h2 className="font-display font-bold text-3xl md:text-4xl tracking-tight text-center mb-12">
-          Questions about <span className="text-brand-text">{service.title}</span>
-        </h2>
-        <FaqList faqs={service.faqs} />
-      </section>
-
-      {posts.length ? (
-        <section className="max-w-3xl mx-auto px-6 lg:px-8 pb-24">
-          <h2 className="font-display font-bold text-2xl md:text-3xl tracking-tight">
-            From the blog
-          </h2>
-          <ul className="mt-8 divide-y divide-border/40 border-t border-border/40">
-            {posts.map((p) => (
-              <li key={p.slug}>
-                <Link
-                  href={`/blogs/${p.slug}`}
-                  className="group block py-6 transition-transform duration-300 hover:translate-x-1"
-                >
-                  <span className="font-display font-semibold text-lg group-hover:text-brand-text transition-colors">
-                    {p.title}
+            <h3 className="mt-12 font-display text-xl font-bold">What you can expect</h3>
+            <ol className="mt-4 border-t-[1.5px] rule-ink">
+              {service.outcomes.map((o, i) => (
+                <li key={o} className="grid grid-cols-[2rem_1fr] border-b rule-hair py-3">
+                  <span aria-hidden className="font-display font-extrabold text-muted-foreground">
+                    {i + 1}.
                   </span>
-                  <span className="block text-sm text-muted-foreground mt-1">{p.description}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      <section className="max-w-7xl mx-auto px-6 lg:px-8 pb-8">
-        <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
-          <span>Explore other services:</span>
-          {SERVICES.filter((s) => s.slug !== service.slug).map((s) => (
-            <Link
-              key={s.slug}
-              href={`/services/${s.slug}`}
-              className="inline-flex items-center gap-1 text-brand-text hover:underline underline-offset-4"
-            >
-              {s.title}
-              <ArrowRight className="w-3 h-3" />
-            </Link>
-          ))}
+                  <span>{o}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <aside className="lg:col-span-5" aria-label="Service title block">
+            <div className="lg:sticky lg:top-24">
+              <Dimension className="mb-3" label={`Typical · ${TIMELINE[service.slug]}`} />
+              <TitleBlock
+                rows={[
+                  { label: "Includes", value: service.capabilities.join(" · ") },
+                  { label: "You get", value: service.deliverables.join(" · ") },
+                  { label: "You own", value: "All code and design, once delivered and paid" },
+                  { label: "Quote", value: "Tailored to your brief, within 24 hours" },
+                ]}
+              />
+            </div>
+          </aside>
         </div>
-      </section>
+      </Sheet>
 
-      <RevealCTA
-        title={`Ready to start your ${service.title.toLowerCase()} project?`}
-        highlight="Let's talk."
+      {work.length > 0 && (
+        <Sheet number="A-320" title="Work" labelledBy="service-work">
+          <div className="flex flex-wrap items-end justify-between gap-6 border-b-[1.5px] rule-ink pb-6">
+            <h2 id="service-work" className="drawing-title text-[clamp(2rem,4vw,3.25rem)]">
+              {service.title} we have shipped
+            </h2>
+            <Link href="/work" className="btn btn-line">
+              All work
+            </Link>
+          </div>
+          <CaseList projects={work} />
+        </Sheet>
+      )}
+
+      <Sheet number="A-330" title="Notes" labelledBy="service-notes">
+        <div className="grid gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <h2 id="service-notes" className="drawing-title text-[clamp(2rem,4vw,3.25rem)]">
+              Questions about {service.title.toLowerCase()}
+            </h2>
+            <div className="mt-8">
+              <NoteList notes={service.faqs} />
+            </div>
+          </div>
+          <aside className="grid content-start gap-12 lg:col-span-5">
+            {industries.length > 0 && (
+              <nav aria-labelledby="svc-industries">
+                <h2 id="svc-industries" className="font-display text-xl font-bold">
+                  Industries
+                </h2>
+                <ul className="mt-4 border-t-[1.5px] rule-ink">
+                  {industries.map((ind) => (
+                    <li key={ind.slug} className="border-b rule-hair">
+                      <Link href={`/industries/${ind.slug}`} className="flex items-center justify-between py-3 font-semibold hover:underline">
+                        {ind.name} <ArrowRight />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+            {posts.length > 0 && (
+              <nav aria-labelledby="svc-guides">
+                <h2 id="svc-guides" className="font-display text-xl font-bold">
+                  Guides
+                </h2>
+                <ul className="mt-4 border-t-[1.5px] rule-ink">
+                  {posts.map((p) => (
+                    <li key={p.slug} className="border-b rule-hair">
+                      <Link href={`/blogs/${p.slug}`} className="block py-3 font-semibold leading-snug hover:underline">
+                        {p.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+            <nav aria-labelledby="svc-others">
+              <h2 id="svc-others" className="font-display text-xl font-bold">
+                Other services
+              </h2>
+              <ul className="mt-4 border-t-[1.5px] rule-ink">
+                {others.map((o) => (
+                  <li key={o.slug} className="border-b rule-hair">
+                    <Link href={`/services/${o.slug}`} className="flex items-center justify-between py-3 font-semibold hover:underline">
+                      {o.title} <ArrowRight />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </aside>
+        </div>
+      </Sheet>
+
+      <ClosingBrief
+        number="A-399"
+        title={`Start a ${service.title.toLowerCase()} brief`}
+        body="Five short questions. We reply within 24 hours with a plan, a timeline and a quote for your project."
+        from={`service_${service.slug}`}
+        type={SERVICE_BRIEF_TYPE[service.slug] ?? null}
       />
     </>
   );

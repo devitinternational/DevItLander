@@ -29,6 +29,9 @@ const nextConfig = {
       // this preserves their ranking and any inbound links.
       { source: "/insights", destination: "/blogs", permanent: true },
       { source: "/insights/:slug*", destination: "/blogs/:slug*", permanent: true },
+      // Sedge was retired from the portfolio (2026-11); its case study URL was
+      // indexed, so send it to the product that took its place.
+      { source: "/work/sedge", destination: "/work/devit-learn", permanent: true },
       {
         source: "/:path*",
         has: [{ type: "host", value: "devitinternational.com" }],

@@ -20,7 +20,7 @@ DevIt International is a software studio based in Malaysia. It serves clients in
 ## Positioning
 
 - One team covers brand, build and search. The same people design, engineer and rank the product.
-- DevIt ships its own products (Duebox, Sedge, DevIt Learn) as well as client work.
+- DevIt ships its own products (Duebox, karao, DevIt Learn) as well as client work.
 - Clients own all code and design once the project is delivered and paid. There is no lock-in and no licensing fees.
 - Median first reply is 24 hours. Nothing moves forward without client sign-off.
 
@@ -46,7 +46,7 @@ DevIt International is a software studio based in Malaysia. It serves clients in
 
 ## Evidence on Hand
 
-- Case studies (src/lib/site.ts): Klinik Mediviron (MY clinic), The Cradle (Montessori school, India), Duebox (tuition-centre operations, MY), Sedge (ESG compliance, MY), DevIt Learn (internship platform).
+- Case studies (src/lib/site.ts): Klinik Mediviron (MY clinic), The Cradle (Montessori school, India), Duebox (tuition-centre operations, MY), DevIt Learn (internship platform).
 - Not yet on the site: **TKO Malaysia** (Shopify store, owner Lynn).
 - Named testimonial sources: Hima Bindu (Directress/owner, The Cradle), Lynn (owner, TKO Malaysia), Dr. Chandran a/l Vengedason (doctor/owner, Klinik Mediviron), Pranav (Duebox user). **Quotes must be approved by each person before publishing. Never ship unapproved words under a real name.**
 - The user says client logos (with permission) and real outcome numbers are available. Nothing has been received yet, so no numbers or logos may be invented.

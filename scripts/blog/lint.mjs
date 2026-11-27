@@ -22,7 +22,7 @@ export const CONTENT_DIR = join(ROOT, "content/blog");
 const STATIC_PATHS = new Set([
   "/", "/services", "/work", "/about", "/contact", "/blogs",
   "/services/branding", "/services/web-development", "/services/mobile-apps", "/services/seo-analytics",
-  "/work/klinik-mediviron", "/work/the-cradle", "/work/devit-learn", "/work/duebox", "/work/sedge",
+  "/work/klinik-mediviron", "/work/the-cradle", "/work/devit-learn", "/work/duebox",
 ]);
 
 const STOP = new Set(

@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import PageHeader from "@/components/page-header";
 import Programme from "@/components/home/programme";
-import RevealCTA from "@/components/reveal-cta";
-import Reveal from "@/components/reveal";
-import { STATS, SITE } from "@/lib/site";
+import ClosingBrief from "@/components/closing-brief";
+import NoteList from "@/components/sheet/note-list";
+import { Sheet, TitleBlock } from "@/components/sheet/primitives";
+import { PROJECTS, SERVICES, STATS, SITE } from "@/lib/site";
 import { pageMeta, breadcrumbLd, JsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
   title: "About Us: Software Studio in Malaysia",
   description:
-    "DevIt is a software studio based in Malaysia, building websites, apps and brands for clients in Malaysia, India and beyond. How we work and what we value.",
+    "DevIt International is a software studio based in Malaysia, building websites, web apps, mobile apps and brands for businesses in Malaysia and India. How we work and what we commit to.",
   path: "/about",
   keywords: [
     "about DevIt International",
@@ -17,111 +19,119 @@ export const metadata: Metadata = pageMeta({
     "software development agency Malaysia",
     "web development company India",
     "DevIt International",
-    "digital product studio",
-    "remote software agency",
-    "startup development partner",
   ],
 });
 
-const values = [
+/** The one quotable definition of the business (reuse it, don't paraphrase it). */
+const DEFINITION = `${SITE.legalName} is a software studio based in Malaysia that designs, builds and ranks websites, web apps and mobile apps for businesses in Malaysia and India. One team covers brand, design, engineering and search. We also build and run our own products, including Duebox for tuition centres and karao in Bengaluru. Clients own the code and design once a project is delivered and paid.`;
+
+const COMMITMENTS = [
   {
-    title: "Craft Over Shortcuts",
-    body: "We write clean, maintainable code and design with intent. No throwaway work, no technical debt handed to you on day one.",
+    question: "You sign off before we build",
+    answer:
+      "You approve the scope and the key designs before any production code is written, so what gets built is what you agreed to.",
   },
   {
-    title: "Clarity At Every Step",
-    body: "You always know what's happening and what comes next. Detailed timelines, sign-offs, and honest communication throughout.",
+    question: "You own what you paid for",
+    answer: "Code, design and source files are yours once the project is delivered and paid. No licence fees and no lock-in.",
   },
   {
-    title: "Built To Last",
-    body: "We build products that scale and stay maintainable, and we stick around after launch to keep them growing.",
+    question: "We run products of our own",
+    answer:
+      "Duebox, karao and DevIt Learn are ours. Running them is how we know what a product needs after launch day.",
   },
   {
-    title: "Outcomes, Not Output",
-    body: "Shipping isn't the goal, results are. We measure success by what your product actually does for real users.",
+    question: "You always know the timeline",
+    answer: "The quote comes with a detailed timeline, and you see working progress at every milestone.",
   },
 ];
 
 export default function AboutPage() {
+  const products = PROJECTS.filter((p) => p.owner === "product");
+
   return (
     <>
       <JsonLd
-        data={breadcrumbLd([
-          { name: "Home", path: "/" },
-          { name: "About", path: "/about" },
-        ])}
+        data={[
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: "About", path: "/about" },
+          ]),
+          {
+            "@context": "https://schema.org",
+            "@type": "AboutPage",
+            url: `${SITE.url}/about`,
+            name: "About DevIt International",
+            description: DEFINITION,
+            about: { "@id": `${SITE.url}/#organization` },
+          },
+        ]}
       />
 
       <PageHeader
-        eyebrow="Who we are"
-        title="A Studio Built On"
-        highlight="Hustle & Mastery"
-        intro={`${SITE.legalName} is an international software development studio based in Malaysia, partnering with startups and established brands worldwide. We turn ambitious ideas into polished digital products that real people use every day.`}
+        eyebrow="About"
+        title="A software studio for businesses in"
+        highlight="Malaysia and India"
+        intro={DEFINITION}
         crumbs={[
           { name: "Home", path: "/" },
           { name: "About", path: "/about" },
         ]}
       />
 
-      <section className="max-w-7xl mx-auto px-6 lg:px-8 pb-24">
-        <Reveal
-          className="grid grid-cols-2 lg:grid-cols-4 gap-y-10 border-t border-border/40 pt-10"
-          stagger={0.08}
-        >
-          {STATS.map((s) => (
-            <div key={s.label} className="border-l border-border/40 pl-5 lg:pl-6">
-              <p className="font-display text-[clamp(2.25rem,5vw,3rem)] font-extrabold font-wide leading-none tabular-nums">
-                {s.value}
-                {s.suffix}
-              </p>
-              <div className="annot mt-3 max-w-[16ch] text-[10px] text-muted-foreground">
-                {s.label}
-              </div>
-            </div>
-          ))}
-        </Reveal>
-      </section>
-
-      <section className="max-w-7xl mx-auto px-6 lg:px-8 pb-24">
-        <Reveal className="grid lg:grid-cols-[1fr_auto] gap-8 lg:gap-16 items-end mb-14" stagger={0.08}>
-          <div>
-            <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground tracking-wider uppercase">
-              <span className="h-px w-8 bg-brand" />
-              Principles
-            </span>
-            <h2 className="font-display font-[800] text-3xl md:text-5xl mt-4 tracking-[0.01em] leading-[1.05]">
-              What We <span className="mark">Stand For</span>
+      <Sheet number="A-801" title="Studio" labelledBy="studio-title">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <h2 id="studio-title" className="drawing-title text-[clamp(2rem,4vw,3.25rem)]">
+              What we commit to
             </h2>
-          </div>
-          <p className="text-base lg:text-lg text-muted-foreground max-w-sm lg:text-right lg:pb-2">
-            Four principles behind every engagement, and how we work when nobody is watching.
-          </p>
-        </Reveal>
-        <Reveal className="grid md:grid-cols-2 gap-x-16" stagger={0.1}>
-          {values.map((v, i) => (
-            <div key={v.title} className="group border-t border-border/40 py-8 md:py-10">
-              <div className="flex items-baseline gap-5">
-                <span
-                  aria-hidden="true"
-                  className="font-mono text-sm text-brand-text/50 group-hover:text-brand-text transition-colors tabular-nums"
-                >
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="font-display font-[800] text-xl md:text-2xl tracking-tight">
-                  {v.title}
-                </h3>
-              </div>
-              <p className="mt-4 pl-10 text-muted-foreground leading-relaxed max-w-md">
-                {v.body}
-              </p>
+            <div className="mt-8">
+              <NoteList notes={COMMITMENTS} />
             </div>
-          ))}
-        </Reveal>
-      </section>
+          </div>
+          <aside className="lg:col-span-5" aria-label="Studio title block">
+            <TitleBlock
+              rows={[
+                { label: "Name", value: SITE.legalName },
+                { label: "Based", value: "Malaysia" },
+                { label: "Clients in", value: "Malaysia, India and beyond" },
+                {
+                  label: "Services",
+                  value: SERVICES.map((s, i) => (
+                    <span key={s.slug}>
+                      {i > 0 && " · "}
+                      <Link href={`/services/${s.slug}`} className="underline underline-offset-4">
+                        {s.title}
+                      </Link>
+                    </span>
+                  )),
+                },
+                {
+                  label: "Products",
+                  value: products.map((p, i) => (
+                    <span key={p.slug}>
+                      {i > 0 && " · "}
+                      <Link href={`/work/${p.slug}`} className="underline underline-offset-4">
+                        {p.title}
+                      </Link>
+                    </span>
+                  )),
+                },
+                { label: "Record", value: STATS.map((s) => `${s.value}${s.suffix} ${s.label.toLowerCase()}`).join(" · ") },
+              ]}
+            />
+          </aside>
+        </div>
+      </Sheet>
 
       <Programme />
 
-      <RevealCTA />
+      <ClosingBrief
+        number="A-899"
+        title="Tell us what you're building"
+        body="Five short questions. We reply within 24 hours with a plan, a timeline and a quote."
+        from="about"
+      />
     </>
   );
 }

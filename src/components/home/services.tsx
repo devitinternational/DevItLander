@@ -172,7 +172,7 @@ export default function Services() {
               data-active={active === i ? "" : undefined}
               className="group border-t-[1.5px] rule-ink py-10 first:border-t-0 lg:min-h-[62vh] lg:py-14"
             >
-              <h3 className="drawing-title flex items-center gap-3 text-3xl md:text-[2.6rem]">
+              <h3 className="drawing-title flex items-center gap-3 text-3xl md:text-5xl">
                 <Balloon n={i + 1} className="size-7 text-xs group-data-[active]:bg-brand group-data-[active]:text-brand-ink" />
                 {s.title}
               </h3>

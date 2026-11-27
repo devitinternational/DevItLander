@@ -10,7 +10,7 @@ related_targets: []
 Scope: home page; the world extends to every route. Mode: Persuade.
 Audience: SMB owners and founders in Malaysia and India (clinics, schools, tuition centres, retail and Shopify, startups) comparing studios against freelancers, often on mobile.
 Action: start a project brief, which ends in booking a discovery call. Secondary: WhatsApp +60 12-247 2506.
-Proof: real shipped sites (Mediviron, The Cradle, Duebox, Sedge, DevIt Learn), TKO Malaysia by name only, measured performance numbers, and testimonials only once each client approves them.
+Proof: real shipped sites (Mediviron, The Cradle, Duebox, karao, DevIt Learn), TKO Malaysia by name only, measured performance numbers, and testimonials only once each client approves them.
 Constraints: no prices on main pages; palette switchable back to "classic"; no serif-italic accents, eyebrow hairlines or magnetic CTAs.
 
 ## Direction contract

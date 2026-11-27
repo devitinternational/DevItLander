@@ -38,6 +38,7 @@ export const SITE = {
 export const NAV_LINKS: { label: string; href: string }[] = [
   { label: "Services", href: "/services" },
   { label: "Work", href: "/work" },
+  { label: "Industries", href: "/industries" },
   { label: "About", href: "/about" },
   { label: "Blogs", href: "/blogs" },
   { label: "Contact", href: "/contact" },
@@ -401,26 +402,6 @@ export const PROJECTS: Project[] = [
     location: "Mysuru, India",
   },
   {
-    slug: "sedge",
-    title: "Sedge",
-    category: "ESG Compliance Tool",
-    description: "Turn scattered paperwork into a number a stranger will trust.",
-    challenge:
-      "Malaysian SMEs face increasing ESG data requests from public-listed buyers, but lack the tools to easily compile and share this data.",
-    approach:
-      "We developed a platform that takes raw bills and operational data, processing them into a Simplified ESG Disclosure Guide pack that is fully verifiable.",
-    result:
-      "SMEs generate ESG figures their buyers can check, each one backed by the original documents.",
-    tags: ["Next.js", "PostgreSQL", "TailwindCSS"],
-    link: "https://sedge-web.vercel.app/",
-    year: "2026",
-    image: "sedgeDesktop",
-    shots: { desktop: "sedgeDesktop", mobile: "sedgeMobile" },
-    owner: "product",
-    location: "Malaysia",
-    measured: { kb: 587, cls: "0.00" },
-  },
-  {
     slug: "devit-learn",
     title: "DevIt Learn",
     category: "EdTech Platform",
@@ -539,7 +520,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     title: "Deploy",
     icon: "Rocket",
     description:
-      "We launch, hand over the code and accounts, and stay on for fixes, monitoring and changes after go-live.",
+      "We launch, hand over the code, and stay on for fixes, monitoring and changes after go-live.",
   },
 ];
 
@@ -633,8 +614,6 @@ export const PROJECT_META_DESCRIPTION: Record<string, string> = {
     "Case study: Duebox, an operations platform for India's tuition centres: billing over WhatsApp, UPI payments, attendance and GST e-invoicing.",
   karao:
     "Case study: karao, a Bengaluru errands marketplace where verified Taskers stand in queues, check on flats and collect forms, in English and Kannada.",
-  sedge:
-    "Case study: Sedge turns Malaysian SMEs' bills and operating data into a verifiable Simplified ESG Disclosure Guide pack for their buyers.",
 };
 
 export const SERVICE_BLOG_TAGS: Record<string, string[]> = {
@@ -651,3 +630,178 @@ export function getService(slug: string): Service | undefined {
 export function getProject(slug: string): Project | undefined {
   return PROJECTS.find((p) => p.slug === slug);
 }
+
+/* ───────────────────────── Industries (2026-11) ─────────────────────────
+ * Each industry page is backed by at least one real, live case study. Claims
+ * stay within what DevIt's services and shipped work show; prices only repeat
+ * the ranges already published in the service FAQs and cost guides.
+ * E-commerce is held until a store case study (TKO Malaysia) is ready.
+ */
+export type Industry = {
+  slug: string;
+  name: string;
+  /** H1 is `title` + highlighted `highlight`. */
+  title: string;
+  highlight: string;
+  metaTitle: string;
+  metaDescription: string;
+  intro: string;
+  /** What we build for this kind of business. */
+  builds: string[];
+  caseSlugs: string[];
+  serviceSlugs: string[];
+  blogTags: string[];
+  briefType: "website" | "web-app" | "mobile-app" | "brand" | "seo";
+  faqs: { question: string; answer: string }[];
+};
+
+export const INDUSTRIES: Industry[] = [
+  {
+    slug: "clinics",
+    name: "Clinics & healthcare",
+    title: "Websites for clinics that",
+    highlight: "patients can find",
+    metaTitle: "Clinic Website Design in Malaysia & India",
+    metaDescription:
+      "Websites for GP clinics and healthcare practices in Malaysia and India: services, hours, location and booking that patients find on Google. See our Klinik Mediviron build.",
+    intro:
+      "Patients search on their phone, often in a hurry. A clinic site has to show services, hours, location and how to book within seconds, and show up when someone nearby searches.",
+    builds: [
+      "Services and doctors, written for patients rather than in clinical jargon",
+      "Opening hours, a location map and click-to-call on every page",
+      "Appointment requests or online booking, with WhatsApp follow-up",
+      "Local SEO: Google Business Profile, clinic schema and location details",
+      "Fast pages on mid-range phones and patchy mobile data",
+      "Consent and privacy notices for patient enquiries (PDPA in Malaysia, DPDP Act in India)",
+    ],
+    caseSlugs: ["klinik-mediviron"],
+    serviceSlugs: ["web-development", "seo-analytics", "branding"],
+    blogTags: ["SEO", "Web Development"],
+    briefType: "website",
+    faqs: [
+      {
+        question: "How much does a clinic website cost in Malaysia and India?",
+        answer:
+          "Most clinic sites fall in the marketing-site range: a custom studio site usually costs RM6,000 to RM15,000 in Malaysia, or ₹80,000 to ₹1,50,000 in India. Online booking or a patient portal adds to that. We quote for your scope after the brief.",
+      },
+      {
+        question: "How long does a clinic website take?",
+        answer:
+          "A marketing site takes 1 to 3 weeks. Booking integrations add time and are scoped upfront, so you get the full timeline with the quote.",
+      },
+      {
+        question: "Can patients book appointments online?",
+        answer:
+          "Yes. We can add a booking request form, connect a booking tool you already use, or build booking into the site. We recommend the simplest option your front desk will actually use.",
+      },
+    ],
+  },
+  {
+    slug: "schools",
+    name: "Schools & preschools",
+    title: "Websites for schools that",
+    highlight: "parents trust",
+    metaTitle: "School & Preschool Website Design in Malaysia & India",
+    metaDescription:
+      "Websites for schools, preschools and Montessoris in Malaysia and India: admissions, visit booking and updates parents can find. See our build for The Cradle, Mysuru.",
+    intro:
+      "Parents compare schools online before they visit. The site has to feel like the school, answer admissions questions plainly, and make booking a visit easy.",
+    builds: [
+      "Admissions pages: programmes, age groups and the steps to enrol",
+      "Enquiry and visit-booking forms that reach your inbox or WhatsApp",
+      "Photo galleries that load fast on phones",
+      "Calendars, announcements and downloadable forms your staff can update",
+      "A brand and site that match the feel of your classrooms",
+      "Local SEO so parents nearby find you first",
+    ],
+    caseSlugs: ["the-cradle"],
+    serviceSlugs: ["web-development", "branding", "seo-analytics"],
+    blogTags: ["Web Development", "Branding", "Design"],
+    briefType: "website",
+    faqs: [
+      {
+        question: "How much does a school website cost in Malaysia and India?",
+        answer:
+          "A custom studio site usually costs RM6,000 to RM15,000 in Malaysia, or ₹80,000 to ₹1,50,000 in India. Parent portals or online fee payment add to that. We quote for your scope after the brief.",
+      },
+      {
+        question: "Can our staff update the website themselves?",
+        answer:
+          "Yes. We set up a content management system so staff can post announcements, events and photos without a developer.",
+      },
+      {
+        question: "How long does it take?",
+        answer:
+          "A school website usually takes 1 to 3 weeks once content and photos are ready. A brand refresh alongside it takes 2 to 4 weeks.",
+      },
+    ],
+  },
+  {
+    slug: "tuition-centres",
+    name: "Tuition & enrichment centres",
+    title: "Software for tuition centres that",
+    highlight: "stops the fee chasing",
+    metaTitle: "Software & Websites for Tuition Centres",
+    metaDescription:
+      "Fee billing, attendance and parent updates for tuition and enrichment centres. We build Duebox, our own platform for centres in India, plus custom websites and apps.",
+    intro:
+      "Fees, attendance and parent updates eat a centre owner's week. We build Duebox, our own operations platform for tuition centres, and custom websites and tools for centres that need more.",
+    builds: [
+      "Fee billing and receipts sent over WhatsApp",
+      "UPI and net-banking payments for centres in India",
+      "Attendance in a tap, with updates to parents",
+      "GST e-invoicing for centres in India",
+      "A website with class schedules and enquiry forms",
+      "Custom web or mobile apps when an off-the-shelf tool doesn't fit",
+    ],
+    caseSlugs: ["duebox"],
+    serviceSlugs: ["web-development", "mobile-apps"],
+    blogTags: ["Web Development", "Mobile Apps", "Business"],
+    briefType: "web-app",
+    faqs: [
+      {
+        question: "Do you only offer Duebox, or build custom software too?",
+        answer:
+          "Both. Duebox is our own product for centre operations. If you need something it doesn't do, we scope a custom web app or mobile app.",
+      },
+      {
+        question: "How long does a custom web app take?",
+        answer:
+          "A web application usually takes 6 to 16 weeks, built in milestones. You get the scope, timeline and quote before work starts.",
+      },
+      {
+        question: "Who owns the code?",
+        answer:
+          "You do. Once a custom project is delivered and paid, the code and design are yours, with no licensing fees.",
+      },
+    ],
+  },
+];
+
+export function getIndustry(slug: string): Industry | undefined {
+  return INDUSTRIES.find((i) => i.slug === slug);
+}
+
+/** Which services each project used (for two-way links). */
+export const PROJECT_SERVICES: Record<string, string[]> = {
+  karao: ["web-development"],
+  duebox: ["web-development"],
+  "klinik-mediviron": ["web-development"],
+  "the-cradle": ["web-development"],
+  "devit-learn": ["web-development"],
+};
+
+/** Industry page each project belongs to, if any. */
+export const PROJECT_INDUSTRY: Record<string, string> = {
+  "klinik-mediviron": "clinics",
+  "the-cradle": "schools",
+  duebox: "tuition-centres",
+};
+
+/** Brief type preset for each service page's call to action. */
+export const SERVICE_BRIEF_TYPE: Record<string, "website" | "web-app" | "mobile-app" | "brand" | "seo"> = {
+  branding: "brand",
+  "web-development": "website",
+  "mobile-apps": "mobile-app",
+  "seo-analytics": "seo",
+};

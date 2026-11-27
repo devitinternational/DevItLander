@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import PageHeader from "@/components/page-header";
-import RevealCTA from "@/components/reveal-cta";
-import Reveal from "@/components/reveal";
-import { SERVICES } from "@/lib/site";
+import ClosingBrief from "@/components/closing-brief";
+import { Sheet, Balloon, TitleBlock } from "@/components/sheet/primitives";
+import { ArrowRight } from "@/components/sheet/icons";
+import { INDUSTRIES, SERVICES } from "@/lib/site";
 import { pageMeta, breadcrumbLd, JsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -21,6 +21,13 @@ export const metadata: Metadata = pageMeta({
   ],
 });
 
+const TIMELINE: Record<string, string> = {
+  branding: "2–4 weeks",
+  "web-development": "1–3 weeks for a site · 6–16 for a web app",
+  "mobile-apps": "8–16 weeks",
+  "seo-analytics": "Fixes in weeks · growth over 3–6 months",
+};
+
 export default function ServicesPage() {
   return (
     <>
@@ -30,50 +37,76 @@ export default function ServicesPage() {
           { name: "Services", path: "/services" },
         ])}
       />
+
       <PageHeader
-        eyebrow="What we do"
-        title="From Ideas to"
-        highlight="Impact"
-        intro="Four services, one studio. From the first sketch to the final deploy, we design, build, and ship digital products that are fast, reliable, and genuinely enjoyable to use."
+        eyebrow="Services"
+        title="Brand, web, apps and search, from"
+        highlight="one team"
+        intro="Four services drawn up and built by the same people, for businesses in Malaysia and India. Each one can run on its own or as part of a bigger project."
         crumbs={[
           { name: "Home", path: "/" },
           { name: "Services", path: "/services" },
         ]}
       />
 
-      <section className="max-w-7xl mx-auto px-6 lg:px-8 pb-32">
-        <Reveal className="border-t border-border/40" stagger={0.1}>
-          {SERVICES.map((s) => (
-            <Link
-              key={s.slug}
-              href={`/services/${s.slug}`}
-              className="group relative grid md:grid-cols-[auto_1fr_auto] items-start gap-x-8 gap-y-4 border-b border-border/40 py-10 md:py-12 outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
-            >
-              <span
-                aria-hidden="true"
-                className="hidden md:block font-display font-[900] leading-none text-5xl lg:text-6xl text-foreground/[0.07] group-hover:text-brand-text/25 transition-colors duration-300 tabular-nums w-20"
-              >
-                {s.number}
-              </span>
-              <div className="min-w-0">
-                <h2 className="font-display font-[800] text-2xl md:text-4xl tracking-tight transition-transform duration-300 origin-left group-hover:translate-x-2">
-                  <span className="md:hidden font-mono text-sm text-brand-text mr-3 align-middle">{`{${s.number}}`}</span>
-                  {s.title}
-                </h2>
-                <p className="mt-3 text-muted-foreground leading-relaxed max-w-2xl">{s.excerpt}</p>
-                <p className="mt-4 font-mono text-xs uppercase tracking-wider text-muted-foreground/80">
-                  {s.deliverables.join("  ·  ")}
-                </p>
+      <Sheet number="A-301" title="Services" labelledBy="services-list">
+        <h2 id="services-list" className="sr-only">
+          Our services
+        </h2>
+        <ol>
+          {SERVICES.map((s, i) => (
+            <li key={s.slug} className="grid gap-8 border-b rule-hair py-12 first:pt-0 last:border-b-0 last:pb-0 lg:grid-cols-12 lg:gap-12">
+              <div className="lg:col-span-7">
+                <h3 className="drawing-title flex items-center gap-3 text-3xl md:text-5xl">
+                  <Balloon n={i + 1} className="size-8 text-sm" />
+                  <Link href={`/services/${s.slug}`} className="hover:underline">
+                    {s.title}
+                  </Link>
+                </h3>
+                <p className="mt-5 max-w-2xl text-lg leading-relaxed">{s.tagline}</p>
+                <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">{s.intro}</p>
+                <Link href={`/services/${s.slug}`} className="btn btn-ink mt-8">
+                  {s.title} in detail <ArrowRight />
+                </Link>
               </div>
-              <span className="hidden md:flex items-center justify-center w-12 h-12 rounded-full border border-border/60 text-muted-foreground transition-all duration-300 group-hover:bg-brand group-hover:border-brand group-hover:text-black">
-                <ArrowUpRight className="w-5 h-5" strokeWidth={2.5} />
-              </span>
-            </Link>
+              <div className="lg:col-span-5">
+                <TitleBlock
+                  rows={[
+                    { label: "Includes", value: s.capabilities.join(" · ") },
+                    { label: "You get", value: s.deliverables.join(" · ") },
+                    { label: "Typical", value: TIMELINE[s.slug] },
+                  ]}
+                />
+              </div>
+            </li>
           ))}
-        </Reveal>
-      </section>
+        </ol>
+      </Sheet>
 
-      <RevealCTA />
+      <Sheet number="A-302" title="Industries" labelledBy="industries-title">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <h2 id="industries-title" className="drawing-title text-[clamp(2rem,4vw,3.25rem)] lg:col-span-4">
+            Built for these businesses
+          </h2>
+          <ul className="border-t-[1.5px] rule-ink lg:col-span-8">
+            {INDUSTRIES.map((ind) => (
+              <li key={ind.slug} className="border-b rule-hair">
+                <Link href={`/industries/${ind.slug}`} className="group grid gap-1 py-5 sm:grid-cols-[1fr_auto] sm:items-baseline">
+                  <span className="font-display text-xl font-bold group-hover:underline">{ind.name}</span>
+                  <span className="text-sm text-muted-foreground">{ind.intro.split(". ")[0]}.</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Sheet>
+
+      <ClosingBrief
+        number="A-399"
+        title="Not sure which service you need?"
+        body="Describe the problem in the brief. We reply within 24 hours with the mix that fits, a timeline and a quote."
+        from="services_hub"
+      />
     </>
   );
 }
