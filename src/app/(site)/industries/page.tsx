@@ -7,6 +7,7 @@ import { ArrowRight } from "@/components/sheet/icons";
 import { INDUSTRIES, PROJECTS } from "@/lib/site";
 import { img } from "@/lib/images";
 import { pageMeta, breadcrumbLd, JsonLd } from "@/lib/seo";
+import { collectionLd } from "@/lib/collection-ld";
 
 export const metadata: Metadata = pageMeta({
   title: "Industries: Clinics, Schools & Tuition Centres",
@@ -20,10 +21,17 @@ export default function IndustriesPage() {
   return (
     <>
       <JsonLd
-        data={breadcrumbLd([
-          { name: "Home", path: "/" },
-          { name: "Industries", path: "/industries" },
-        ])}
+        data={[
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: "Industries", path: "/industries" },
+          ]),
+          collectionLd({
+            path: "/industries",
+            name: "Industries DevIt International builds for",
+            items: INDUSTRIES.map((i) => ({ name: i.name, path: `/industries/${i.slug}` })),
+          }),
+        ]}
       />
 
       <PageHeader

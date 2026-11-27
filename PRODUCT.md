@@ -15,7 +15,7 @@ Inferred from the site, blog and case studies (confirm or correct):
 
 ## Product Purpose
 
-DevIt International is a software studio based in Malaysia. It serves clients in Malaysia, India and worldwide across four services: branding and marketing, web development, mobile apps, and SEO and analytics (including AEO). The website exists to turn qualified visitors into project briefs and discovery calls. Success means more qualified briefs and booked calls, with no loss of speed.
+DevIt International is a software studio based in Kuala Lumpur, Malaysia (confirmed by the owner, 2026-11-27). It serves businesses in Malaysia and India across four services: branding and marketing, web development, mobile apps, and SEO and analytics (including AEO). The website exists to turn qualified visitors into project briefs and discovery calls. Success means more qualified briefs and booked calls, with no loss of speed.
 
 ## Positioning
 

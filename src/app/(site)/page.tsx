@@ -8,14 +8,14 @@ import Notes from "@/components/home/notes";
 import Brief from "@/components/brief/brief";
 import { Sheet } from "@/components/sheet/primitives";
 import { SITE } from "@/lib/site";
-import { OG_IMAGE, TWITTER_IMAGE } from "@/lib/seo";
+import { OG_IMAGE, TWITTER_IMAGE, RSS_ALTERNATE } from "@/lib/seo";
 
 const HOME_TITLE = "Web & App Development Studio in Malaysia & India | DevIt";
 const HOME_DESCRIPTION =
   "DevIt designs and builds websites, web apps and mobile apps for businesses in Malaysia and India, with branding and SEO in-house. Replies within 24 hours.";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", types: RSS_ALTERNATE },
   title: HOME_TITLE,
   description: HOME_DESCRIPTION,
   // Set explicitly: the home page sits beside the root layout, so the
@@ -25,8 +25,9 @@ export const metadata: Metadata = {
     url: SITE.url,
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
-    siteName: SITE.name,
+    siteName: SITE.legalName,
     locale: "en_MY",
+    alternateLocale: ["en_IN"],
     images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: SITE.name }],
   },
   twitter: {

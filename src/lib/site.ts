@@ -12,11 +12,12 @@ export const SITE = {
   url: "https://www.devitinternational.com",
   tagline: "Limitless Hustle, Measured Mastery.",
   description:
-    "DevIt is a premium software development studio offering branding, web development, mobile apps, and SEO. We turn ideas into products people actually use.",
+    "DevIt International is a software studio in Kuala Lumpur, Malaysia, that designs, builds and ranks websites, web apps and mobile apps for businesses in Malaysia and India.",
   email: "tech@devitinternational.com",
   careersEmail: "careers@devitinternational.com",
   country: "MY",
-  locality: "Malaysia",
+  locality: "Kuala Lumpur",
+  region: "Wilayah Persekutuan Kuala Lumpur",
   brandColor: "#fcbd1c",
   /** Active colour scheme, stamped on <html data-palette>. "classic" restores
    *  the near-black + #fcbd1c look; tokens live in src/app/globals.css. */
@@ -545,9 +546,9 @@ export const FAQS: { category: string; question: string; answer: string }[] = [
   },
   {
     category: "Location",
-    question: "Where are you based, and do you work with clients outside Malaysia?",
+    question: "Where are you based, and do you work with clients in India?",
     answer:
-      "We're based in Malaysia and work with clients worldwide. Most of our process is async-friendly, so time zones rarely get in the way.",
+      "We're based in Kuala Lumpur, Malaysia, and work with businesses in both Malaysia and India, such as The Cradle, a Montessori school in Mysuru. Most of our process runs online, so distance rarely gets in the way.",
   },
   {
     category: "Support",
@@ -804,4 +805,33 @@ export const SERVICE_BRIEF_TYPE: Record<string, "website" | "web-app" | "mobile-
   "web-development": "website",
   "mobile-apps": "mobile-app",
   "seo-analytics": "seo",
+};
+
+/**
+ * Cornerstone guides pinned first on service and industry pages (the
+ * tag-based "newest" list buried the cost guides). Missing slugs are skipped,
+ * and tag matches fill any remaining slots.
+ */
+export const FEATURED_POSTS: Record<string, string[]> = {
+  branding: ["logo-design-cost-malaysia-india", "rebranding-cost-malaysia-india", "brand-guidelines-checklist"],
+  "web-development": [
+    "website-cost-malaysia-india",
+    "how-long-does-it-take-to-build-a-website",
+    "next-js-vs-wordpress",
+    "website-maintenance-cost-malaysia-india",
+  ],
+  "mobile-apps": ["app-development-cost-malaysia-india", "how-long-does-it-take-to-build-an-app", "flutter-vs-react-native"],
+  "seo-analytics": [
+    "seo-cost-malaysia-india",
+    "what-is-answer-engine-optimization",
+    "google-business-profile-malaysia-india",
+    "multilingual-seo-malaysia-india",
+  ],
+  clinics: ["website-cost-malaysia-india", "google-business-profile-malaysia-india", "multilingual-seo-malaysia-india"],
+  schools: ["website-cost-malaysia-india", "brand-guidelines-checklist", "google-business-profile-malaysia-india"],
+  "tuition-centres": [
+    "whatsapp-api-pricing-malaysia-india",
+    "payment-gateway-fees-malaysia-india",
+    "app-development-cost-malaysia-india",
+  ],
 };

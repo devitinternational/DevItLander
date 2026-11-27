@@ -11,7 +11,7 @@ export default function ContactChannels() {
       <h2 id="channels-title" className="drawing-title text-[clamp(1.75rem,3.4vw,2.75rem)] lg:col-span-4">
         Or reach us directly
       </h2>
-      <dl className="grid border-t-[1.5px] rule-ink sm:grid-cols-3 lg:col-span-8">
+      <dl className="grid border-t-[1.5px] rule-ink sm:grid-cols-2 lg:col-span-8">
         <div className="border-b rule-hair py-5 sm:border-r sm:pr-5">
           <dt className="annot text-[10px] text-muted-foreground">WhatsApp</dt>
           <dd className="mt-2">
@@ -20,13 +20,17 @@ export default function ContactChannels() {
             </a>
           </dd>
         </div>
-        <div className="border-b rule-hair py-5 sm:border-r sm:px-5">
+        <div className="border-b rule-hair py-5 sm:pl-5">
           <dt className="annot text-[10px] text-muted-foreground">Email</dt>
           <dd className="mt-2">
             <a href={`mailto:${SITE.email}`} onClick={() => track("email_click", { from: "contact" })} className="break-all font-display text-lg font-bold hover:underline">
               {SITE.email}
             </a>
           </dd>
+        </div>
+        <div className="border-b rule-hair py-5 sm:border-r sm:pr-5">
+          <dt className="annot text-[10px] text-muted-foreground">Based in</dt>
+          <dd className="mt-2 font-display text-lg font-bold">Kuala Lumpur, Malaysia</dd>
         </div>
         <div className="border-b rule-hair py-5 sm:pl-5">
           <dt className="annot text-[10px] text-muted-foreground">Reply time</dt>

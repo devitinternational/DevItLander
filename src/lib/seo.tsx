@@ -20,6 +20,11 @@ export const AREA_SERVED = [
 ];
 
 /** Build per-page metadata with sane DevIt defaults + canonical + social images. */
+/** RSS autodiscovery, repeated per page because page `alternates` replace the layout's. */
+export const RSS_ALTERNATE = {
+  "application/rss+xml": [{ url: "/blogs/feed.xml", title: "DevIt International guides" }],
+};
+
 export function pageMeta(opts: {
   title: string;
   description: string;
@@ -31,14 +36,16 @@ export function pageMeta(opts: {
     title: opts.title,
     description: opts.description,
     keywords: opts.keywords,
-    alternates: { canonical: opts.path },
+    alternates: { canonical: opts.path, types: RSS_ALTERNATE },
     openGraph: {
       type: "website",
       url,
       title: opts.title,
       description: opts.description,
-      siteName: SITE.name,
-      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: SITE.name }],
+      siteName: SITE.legalName,
+      locale: "en_MY",
+      alternateLocale: ["en_IN"],
+      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: SITE.legalName }],
     },
     twitter: {
       card: "summary_large_image",
@@ -89,12 +96,7 @@ export function serviceLd(opts: {
     description: opts.description,
     serviceType: opts.name,
     url: `${SITE.url}${opts.path}`,
-    provider: {
-      "@type": "Organization",
-      "@id": ORG_ID,
-      name: SITE.name,
-      url: SITE.url,
-    },
+    provider: { "@id": ORG_ID },
     areaServed: AREA_SERVED,
   };
 }

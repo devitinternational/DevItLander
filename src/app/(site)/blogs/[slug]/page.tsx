@@ -75,15 +75,9 @@ function articleLd(meta: PostMeta) {
     image: postImage(meta),
     author: meta.author
       ? { "@type": "Person", name: meta.author, worksFor: { "@id": ORG_ID } }
-      : { "@type": "Organization", "@id": ORG_ID, name: SITE.name, url: SITE.url },
-    publisher: {
-      "@type": "Organization",
-      "@id": ORG_ID,
-      name: SITE.name,
-      url: SITE.url,
-      logo: { "@type": "ImageObject", url: `${SITE.url}/logo.png` },
-    },
-    isPartOf: { "@type": "Blog", "@id": `${SITE.url}/blogs#blog`, name: "DevIt Blog", url: `${SITE.url}/blogs` },
+      : { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    isPartOf: { "@id": `${SITE.url}/blogs#blog` },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
   };
 }

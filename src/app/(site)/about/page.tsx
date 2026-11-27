@@ -9,9 +9,9 @@ import { PROJECTS, SERVICES, STATS, SITE } from "@/lib/site";
 import { pageMeta, breadcrumbLd, JsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "About Us: Software Studio in Malaysia",
+  title: "About Us: Software Studio in Kuala Lumpur",
   description:
-    "DevIt International is a software studio based in Malaysia, building websites, web apps, mobile apps and brands for businesses in Malaysia and India. How we work and what we commit to.",
+    "DevIt International is a software studio in Kuala Lumpur, Malaysia, building websites, web apps, mobile apps and brands for businesses in Malaysia and India. How we work and what we commit to.",
   path: "/about",
   keywords: [
     "about DevIt International",
@@ -23,7 +23,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 /** The one quotable definition of the business (reuse it, don't paraphrase it). */
-const DEFINITION = `${SITE.legalName} is a software studio based in Malaysia that designs, builds and ranks websites, web apps and mobile apps for businesses in Malaysia and India. One team covers brand, design, engineering and search. We also build and run our own products, including Duebox for tuition centres and karao in Bengaluru. Clients own the code and design once a project is delivered and paid.`;
+const DEFINITION = `${SITE.legalName} is a software studio based in Kuala Lumpur, Malaysia, that designs, builds and ranks websites, web apps and mobile apps for businesses in Malaysia and India. One team covers brand, design, engineering and search. We also build and run our own products, including Duebox for tuition centres and karao in Bengaluru. Clients own the code and design once a project is delivered and paid.`;
 
 const COMMITMENTS = [
   {
@@ -93,8 +93,8 @@ export default function AboutPage() {
             <TitleBlock
               rows={[
                 { label: "Name", value: SITE.legalName },
-                { label: "Based", value: "Malaysia" },
-                { label: "Clients in", value: "Malaysia, India and beyond" },
+                { label: "Based", value: "Kuala Lumpur, Malaysia" },
+                { label: "Clients in", value: "Malaysia and India" },
                 {
                   label: "Services",
                   value: SERVICES.map((s, i) => (

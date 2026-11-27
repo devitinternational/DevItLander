@@ -5,6 +5,7 @@ import CaseList from "@/components/sheet/case-list";
 import { Sheet } from "@/components/sheet/primitives";
 import { CLIENTS, PROJECTS } from "@/lib/site";
 import { pageMeta, breadcrumbLd, JsonLd } from "@/lib/seo";
+import { collectionLd } from "@/lib/collection-ld";
 
 export const metadata: Metadata = pageMeta({
   title: "Our Work: Web & App Case Studies",
@@ -21,10 +22,17 @@ export default function WorkPage() {
   return (
     <>
       <JsonLd
-        data={breadcrumbLd([
-          { name: "Home", path: "/" },
-          { name: "Work", path: "/work" },
-        ])}
+        data={[
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: "Work", path: "/work" },
+          ]),
+          collectionLd({
+            path: "/work",
+            name: "DevIt International case studies",
+            items: PROJECTS.map((p) => ({ name: p.title, path: `/work/${p.slug}` })),
+          }),
+        ]}
       />
 
       <PageHeader

@@ -110,3 +110,14 @@ export async function getRelatedPosts(slug: string, tags: string[], limit = 3): 
   );
   return rows.map(({ body, ...meta }) => ({ ...meta, readingTime: readingTimeOf(body) }));
 }
+
+/**
+ * Guides for a service or industry page: the pinned cornerstone slugs first
+ * (in order), then tag matches, de-duplicated, up to `limit`.
+ */
+export async function getFeaturedPosts(featured: string[], tags: string[], limit = 4): Promise<PostMeta[]> {
+  const all = await getAllPosts();
+  const pinned = featured.map((s) => all.find((p) => p.slug === s)).filter((p): p is PostMeta => !!p);
+  const byTag = all.filter((p) => !featured.includes(p.slug) && p.tags.some((t) => tags.includes(t)));
+  return [...pinned, ...byTag].slice(0, limit);
+}

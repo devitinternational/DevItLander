@@ -32,6 +32,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...PROJECTS.map((p) => entry(`/work/${p.slug}`)),
     entry("/about"),
     entry("/contact"),
+    entry("/privacy"),
+    entry("/terms"),
     entry("/blogs"),
     ...(await getAllPosts()).map((p) => entry(`/blogs/${p.slug}`, new Date(p.updated ?? p.date))),
   ];

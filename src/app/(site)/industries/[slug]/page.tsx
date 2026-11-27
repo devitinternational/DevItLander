@@ -8,8 +8,8 @@ import NoteList from "@/components/sheet/note-list";
 import BriefButton from "@/components/brief/brief-button";
 import { Sheet, TitleBlock, Balloon } from "@/components/sheet/primitives";
 import { ArrowRight } from "@/components/sheet/icons";
-import { INDUSTRIES, PROJECTS, SERVICES, getIndustry } from "@/lib/site";
-import { getRelatedPosts } from "@/lib/blogs";
+import { INDUSTRIES, PROJECTS, SERVICES, FEATURED_POSTS, getIndustry } from "@/lib/site";
+import { getFeaturedPosts } from "@/lib/blogs";
 import { pageMeta, breadcrumbLd, faqLd, serviceLd, JsonLd } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -41,7 +41,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
   const path = `/industries/${ind.slug}`;
   const cases = PROJECTS.filter((p) => ind.caseSlugs.includes(p.slug));
   const services = SERVICES.filter((s) => ind.serviceSlugs.includes(s.slug));
-  const posts = await getRelatedPosts("", ind.blogTags, 4);
+  const posts = await getFeaturedPosts(FEATURED_POSTS[ind.slug] ?? [], ind.blogTags, 4);
   const others = INDUSTRIES.filter((i) => i.slug !== ind.slug);
 
   return (

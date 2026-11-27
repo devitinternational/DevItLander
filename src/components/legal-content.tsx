@@ -1,68 +1,31 @@
-"use client";
+/**
+ * Legal text for /privacy and /terms (crawlable pages; the old modal dialog
+ * was retired in 2026-11 so search engines and visitors can link to them).
+ * Server-safe: no client hooks.
+ */
+import type { ReactNode } from "react";
 
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-} from "@/components/ui/dialog";
-import { ScrollArea } from "@/components/ui/scroll-area";
-
-export type PolicyType = "Privacy Policy" | "Terms of Service" | "Cookie Policy" | null;
-
-interface LegalDialogProps {
-  policy: PolicyType;
-  onClose: () => void;
+function SectionTitle({ children }: { children: ReactNode }) {
+  return <h2 className="mb-4 mt-12 font-display text-2xl font-bold text-foreground">{children}</h2>;
 }
 
-export function LegalDialog({ policy, onClose }: LegalDialogProps) {
-  return (
-    <Dialog open={!!policy} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-4xl max-h-[85vh] h-full flex flex-col p-0 bg-background/95 backdrop-blur-md border-border/50">
-        <DialogHeader className="px-6 py-6 sm:px-8 sm:py-8 border-b border-border/20">
-          <DialogTitle className="text-2xl sm:text-3xl font-display font-semibold text-foreground">
-            {policy === "Privacy Policy" && "Privacy Policy"}
-            {policy === "Terms of Service" && "Terms & Conditions"}
-            {policy === "Cookie Policy" && "Cookie Policy"}
-          </DialogTitle>
-          <DialogDescription className="text-sm sm:text-base text-muted-foreground mt-2">
-            DevIt International | Effective Date: 1 April 2025
-          </DialogDescription>
-        </DialogHeader>
-
-        <ScrollArea className="flex-1 px-6 py-6 sm:px-8 text-foreground/80">
-          <div className="max-w-none pb-8 text-sm sm:text-base leading-relaxed">
-            {policy === "Cookie Policy" && <CookiePolicyContent />}
-            {policy === "Terms of Service" && <TermsPolicyContent />}
-            {policy === "Privacy Policy" && <PrivacyPolicyContent />}
-          </div>
-        </ScrollArea>
-      </DialogContent>
-    </Dialog>
-  );
-}
-
-function SectionTitle({ children }: { children: React.ReactNode }) {
-  return <h3 className="text-lg sm:text-xl font-semibold text-foreground mt-8 mb-4">{children}</h3>;
-}
-
-function SectionText({ children }: { children: React.ReactNode }) {
+function SectionText({ children }: { children: ReactNode }) {
   return <p className="mb-4 leading-relaxed">{children}</p>;
 }
 
-function List({ children }: { children: React.ReactNode }) {
+function List({ children }: { children: ReactNode }) {
   return <ul className="list-disc pl-6 mb-4 space-y-2">{children}</ul>;
 }
 
-function ListItem({ children }: { children: React.ReactNode }) {
+function ListItem({ children }: { children: ReactNode }) {
   return <li className="pl-1 shrink-0">{children}</li>;
 }
 
 function ContactDetails() {
   return (
-    <div className="bg-muted/30 p-4 rounded-lg mt-4 w-fit">
+    <div className="mt-4 w-fit border-[1.5px] rule-ink bg-card p-4">
       <p className="font-semibold text-foreground mb-1">DevIt International</p>
+      <p>Kuala Lumpur, Malaysia</p>
       <p>
         Email:{" "}
         <a
@@ -88,7 +51,7 @@ function ContactDetails() {
 // ============================================================================
 // COOKIE POLICY TEXT
 // ============================================================================
-function CookiePolicyContent() {
+export function CookiePolicyContent() {
   return (
     <div className="animate-in fade-in duration-500">
       <SectionText>
@@ -214,7 +177,7 @@ function CookiePolicyContent() {
 // ============================================================================
 // TERMS & CONDITIONS TEXT
 // ============================================================================
-function TermsPolicyContent() {
+export function TermsPolicyContent() {
   return (
     <div className="animate-in fade-in duration-500">
       <SectionText>
@@ -348,7 +311,7 @@ function TermsPolicyContent() {
 // ============================================================================
 // PRIVACY POLICY TEXT
 // ============================================================================
-function PrivacyPolicyContent() {
+export function PrivacyPolicyContent() {
   return (
     <div className="animate-in fade-in duration-500">
       <SectionText>

@@ -17,9 +17,9 @@ export async function GET() {
   const posts = await getAllPosts();
 
   const lines = [
-    `# ${SITE.name}`,
+    `# ${SITE.legalName}`,
     "",
-    `> ${SITE.name} (${SITE.legalName}) is a software studio based in Malaysia that designs, builds and ranks websites, web apps and mobile apps for businesses in Malaysia and India. One team covers brand, design, engineering and search. It also builds and runs its own products, including Duebox for tuition centres and karao in Bengaluru.`,
+    `> ${SITE.name} (${SITE.legalName}) is a software studio based in Kuala Lumpur, Malaysia, that designs, builds and ranks websites, web apps and mobile apps for businesses in Malaysia and India. One team covers brand, design, engineering and search. It also builds and runs its own products, including Duebox for tuition centres and karao in Bengaluru.`,
     "",
     "Typical timelines: marketing websites 1 to 3 weeks, web applications 6 to 16 weeks, mobile apps 8 to 16 weeks, brand identities 2 to 4 weeks. Clients own all code and design once a project is delivered and paid. Median first reply: 24 hours.",
     "",

@@ -1,13 +1,6 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { NAV_LINKS, SERVICES, SITE } from "@/lib/site";
-import dynamic from "next/dynamic";
-import type { PolicyType } from "@/components/legal-dialog";
-
-const LegalDialog = dynamic(() => import("@/components/legal-dialog").then((m) => m.LegalDialog), { ssr: false });
 import ContactLinks from "@/components/contact-links";
 import logoInk from "@/assets/images/logo-ink.png";
 import logoYellow from "@/assets/images/logo-yellow.png";
@@ -17,7 +10,6 @@ import logoYellow from "@/assets/images/logo-yellow.png";
  * brief, the direct channels, and the drawing register.
  */
 export default function Footer() {
-  const [policy, setPolicy] = useState<PolicyType>(null);
   const year = new Date().getFullYear();
 
   return (
@@ -30,7 +22,7 @@ export default function Footer() {
             <Image src={logoInk} alt="DevIt" sizes="140px" className="h-10 w-auto classic:hidden" />
             <Image src={logoYellow} alt="DevIt" sizes="140px" className="hidden h-10 w-auto classic:block" />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
-              DevIt International designs, builds and ranks websites, web apps and mobile apps for businesses in Malaysia and
+              DevIt International, Kuala Lumpur, designs, builds and ranks websites, web apps and mobile apps for businesses in Malaysia and
               India.
             </p>
             <div className="mt-5">
@@ -78,15 +70,14 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t-[1.5px] rule-ink px-5 py-3 text-xs text-muted-foreground">
-          <span className="annot text-[10px]">© {year} DevIt International · Drawn and built in-house</span>
+          <span className="annot text-[10px]">© {year} DevIt International · Kuala Lumpur, Malaysia</span>
           <span className="flex gap-4">
-            <button type="button" onClick={() => setPolicy("Privacy Policy")} className="hover:underline">Privacy</button>
-            <button type="button" onClick={() => setPolicy("Terms of Service")} className="hover:underline">Terms</button>
-            <button type="button" onClick={() => setPolicy("Cookie Policy")} className="hover:underline">Cookies</button>
+            <Link href="/privacy" className="hover:underline">Privacy</Link>
+            <Link href="/terms" className="hover:underline">Terms</Link>
+            <Link href="/privacy#cookies" className="hover:underline">Cookies</Link>
           </span>
         </div>
       </div>
-      {policy && <LegalDialog policy={policy} onClose={() => setPolicy(null)} />}
     </footer>
   );
 }

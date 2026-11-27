@@ -15,9 +15,10 @@ import {
   PROJECTS,
   PROJECT_SERVICES,
   INDUSTRIES,
+  FEATURED_POSTS,
   getService,
 } from "@/lib/site";
-import { getRelatedPosts } from "@/lib/blogs";
+import { getFeaturedPosts } from "@/lib/blogs";
 import {
   pageMeta,
   breadcrumbLd,
@@ -64,7 +65,7 @@ export default async function ServiceDetailPage({
   if (!service) notFound();
 
   const path = `/services/${service.slug}`;
-  const posts = await getRelatedPosts("", SERVICE_BLOG_TAGS[service.slug] ?? [], 4);
+  const posts = await getFeaturedPosts(FEATURED_POSTS[service.slug] ?? [], SERVICE_BLOG_TAGS[service.slug] ?? [], 5);
   const work = PROJECTS.filter((p) => PROJECT_SERVICES[p.slug]?.includes(service.slug)).slice(0, 3);
   const industries = INDUSTRIES.filter((i) => i.serviceSlugs.includes(service.slug));
   const others = SERVICES.filter((s) => s.slug !== service.slug);

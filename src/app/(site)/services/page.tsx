@@ -6,6 +6,7 @@ import { Sheet, Balloon, TitleBlock } from "@/components/sheet/primitives";
 import { ArrowRight } from "@/components/sheet/icons";
 import { INDUSTRIES, SERVICES } from "@/lib/site";
 import { pageMeta, breadcrumbLd, JsonLd } from "@/lib/seo";
+import { collectionLd } from "@/lib/collection-ld";
 
 export const metadata: Metadata = pageMeta({
   title: "Web, App, Branding & SEO Services",
@@ -32,10 +33,17 @@ export default function ServicesPage() {
   return (
     <>
       <JsonLd
-        data={breadcrumbLd([
-          { name: "Home", path: "/" },
-          { name: "Services", path: "/services" },
-        ])}
+        data={[
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
+          ]),
+          collectionLd({
+            path: "/services",
+            name: "DevIt International services",
+            items: SERVICES.map((s) => ({ name: s.title, path: `/services/${s.slug}` })),
+          }),
+        ]}
       />
 
       <PageHeader
