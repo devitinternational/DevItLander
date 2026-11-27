@@ -8,6 +8,12 @@
         "value": "arial",
         "createdAt": "2026-11-27T07:16:30.375Z",
         "reason": "agent: Arial is the web-safe fallback in transactional email HTML (src/app/api/brief/route.ts); email clients do not load web fonts reliably"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "arial",
+        "createdAt": "2026-11-27T07:38:17.932Z",
+        "reason": "agent: Arial is the web-safe font in transactional email HTML (src/app/api/brief/route.ts); email clients cannot load the site's Archivo web font"
       }
     ]
   }
