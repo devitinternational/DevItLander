@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import Hero from "@/components/hero";
-import Marquee from "@/components/marquee";
-import Services from "@/components/services";
-import Portfolio from "@/components/portfolio";
-import Process from "@/components/process";
-import FAQ from "@/components/ui/faq";
+import Hero from "@/components/home/hero";
+import Register from "@/components/home/register";
+import Work from "@/components/home/work";
+import Services from "@/components/home/services";
+import Programme from "@/components/home/programme";
+import Notes from "@/components/home/notes";
+import Brief from "@/components/brief/brief";
+import { Sheet } from "@/components/sheet/primitives";
 import { SITE } from "@/lib/site";
 import { OG_IMAGE, TWITTER_IMAGE } from "@/lib/seo";
-import Contact from "@/components/contact";
-import LatestGuides from "@/components/latest-guides";
 
 const HOME_TITLE = "Web & App Development Studio in Malaysia & India | DevIt";
 const HOME_DESCRIPTION =
@@ -50,21 +50,23 @@ export const metadata: Metadata = {
 };
 
 /**
- * Home — composed from the section components. Navbar, Footer, the booking
- * modal and ScrollToTop now live in the root layout and are shared by every
- * route, so this page only renders the landing sections.
+ * Home: a drawing set. Cover (A-001) → register (A-101) → work (A-201) →
+ * services (A-301) → programme (A-401) → brief on canary trace (A-501) →
+ * notes and references (A-601). SheetMotion orchestrates the one motion
+ * grammar and the floating title block.
  */
 export default function Home() {
   return (
     <>
       <Hero />
-      <Marquee />
+      <Register />
+      <Work />
       <Services />
-      <Portfolio />
-      <Process />
-      <FAQ />
-      <LatestGuides />
-      <Contact />
+      <Programme />
+      <Sheet id="brief" number="A-501" title="Brief" tone="trace" labelledBy="brief-title">
+        <Brief />
+      </Sheet>
+      <Notes />
     </>
   );
 }

@@ -11,7 +11,7 @@ import { urlFor } from "@/sanity/lib/image";
  */
 const components: PortableTextComponents = {
   block: {
-    normal: ({ children }) => <p className="mt-5 text-lg text-[#ECECEC] leading-relaxed">{children}</p>,
+    normal: ({ children }) => <p className="mt-5 text-lg text-foreground/80 leading-relaxed">{children}</p>,
     h2: ({ children }) => (
       <h2 className="font-display font-bold text-2xl md:text-3xl tracking-tight mt-12 first:mt-0">{children}</h2>
     ),
@@ -19,15 +19,15 @@ const components: PortableTextComponents = {
       <h3 className="font-display font-semibold text-xl md:text-2xl tracking-tight mt-8">{children}</h3>
     ),
     blockquote: ({ children }) => (
-      <blockquote className="mt-6 border-l-2 border-[#fcbd1c] pl-6 text-foreground italic">{children}</blockquote>
+      <blockquote className="mt-6 border-l-2 border-brand pl-6 text-foreground italic">{children}</blockquote>
     ),
   },
   list: {
     bullet: ({ children }) => (
-      <ul className="mt-5 space-y-2 list-disc pl-6 text-lg text-[#ECECEC]">{children}</ul>
+      <ul className="mt-5 space-y-2 list-disc pl-6 text-lg text-foreground/80">{children}</ul>
     ),
     number: ({ children }) => (
-      <ol className="mt-5 space-y-2 list-decimal pl-6 text-lg text-[#ECECEC]">{children}</ol>
+      <ol className="mt-5 space-y-2 list-decimal pl-6 text-lg text-foreground/80">{children}</ol>
     ),
   },
   listItem: {
@@ -44,7 +44,7 @@ const components: PortableTextComponents = {
       const href: string = value?.href ?? "#";
       const external = /^https?:\/\//.test(href);
       const className =
-        "text-[#fcbd1c] underline underline-offset-4 hover:opacity-80 transition-opacity";
+        "text-brand-text underline underline-offset-4 hover:opacity-80 transition-opacity";
       return external ? (
         <a href={href} className={className} target="_blank" rel="noopener noreferrer">
           {children}
@@ -73,7 +73,7 @@ const components: PortableTextComponents = {
       </figure>
     ),
     callout: ({ value }) => (
-      <aside className="mt-8 rounded-lg border border-[#fcbd1c]/20 bg-[#fcbd1c]/[0.06] p-6 text-lg text-foreground leading-relaxed">
+      <aside className="mt-8 rounded-lg border border-brand/20 bg-brand/[0.06] p-6 text-lg text-foreground leading-relaxed">
         {value?.text}
       </aside>
     ),

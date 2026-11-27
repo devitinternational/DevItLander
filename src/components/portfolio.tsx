@@ -76,7 +76,7 @@ export default function Portfolio() {
               <DecodeText>Portfolio</DecodeText>
             </span>
             <h2 className="font-display font-[800] text-4xl sm:text-5xl md:text-6xl lg:text-7xl mt-4 tracking-[0.01em] leading-[1.05]" data-testid="text-work-title">
-              Things We&apos;ve <span className="text-[#fcbd1c]">Shipped</span>
+              Things We&apos;ve <span className="text-brand-text">Shipped</span>
             </h2>
           </div>
           <p className="text-[16px] lg:text-[18px] text-muted-foreground max-w-sm lg:justify-self-end lg:text-right lg:pb-2">
@@ -106,13 +106,13 @@ export default function Portfolio() {
                           on ? "opacity-100 scale-[1.04]" : "opacity-35 scale-100"
                         )}
                       >
-                        <Link href={`/work/${project.slug}`} className="before:absolute before:inset-0 outline-none focus-visible:ring-2 focus-visible:ring-[#fcbd1c]/50 focus-visible:rounded-md">
+                        <Link href={`/work/${project.slug}`} className="before:absolute before:inset-0 outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:rounded-md">
                           {project.title}
                         </Link>
                       </h3>
                       <span
                         className={cn(
-                          "text-xs font-mono text-[#fcbd1c] tracking-wider uppercase transition-opacity duration-300",
+                          "text-xs font-mono text-brand-text tracking-wider uppercase transition-opacity duration-300",
                           on ? "opacity-100" : "opacity-0"
                         )}
                       >
@@ -126,13 +126,13 @@ export default function Portfolio() {
                       )}
                     >
                       <div className="overflow-hidden">
-                        <p className="text-base text-[#ECECEC] max-w-md">{project.description}</p>
+                        <p className="text-base text-foreground/80 max-w-md">{project.description}</p>
                         <div className="flex flex-wrap gap-2 mt-3">
                           {project.tags.map((tag) => (
                             <Badge
                               key={tag}
                               variant="outline"
-                              className="bg-[#fcbd1c]/10 border-[#ffff00]/30 text-[#fcbd1c] text-xs no-default-hover-elevate no-default-active-elevate"
+                              className="bg-brand/10 border-[#ffff00]/30 text-brand-text text-xs no-default-hover-elevate no-default-active-elevate"
                             >
                               {tag}
                             </Badge>
@@ -185,7 +185,7 @@ export default function Portfolio() {
                   text unreadable. */}
               <Link
                 href={`/work/${project.slug}`}
-                className="block group outline-none focus-visible:ring-2 focus-visible:ring-[#fcbd1c]/50 focus-visible:rounded-md"
+                className="block group outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:rounded-md"
                 data-testid={`card-project-mobile-${i}`}
               >
                 <div className="overflow-hidden rounded-md border border-border/60">
@@ -200,7 +200,7 @@ export default function Portfolio() {
                     )}
                   />
                 </div>
-                <span className="block mt-4 text-xs font-mono text-[#fcbd1c] tracking-wider uppercase">{project.category}</span>
+                <span className="block mt-4 text-xs font-mono text-brand-text tracking-wider uppercase">{project.category}</span>
                 <span className="block font-display font-bold text-2xl text-foreground mt-1">
                   {project.title}
                 </span>

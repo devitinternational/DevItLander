@@ -18,6 +18,15 @@ export const SITE = {
   country: "MY",
   locality: "Malaysia",
   brandColor: "#fcbd1c",
+  /** Active colour scheme, stamped on <html data-palette>. "classic" restores
+   *  the near-black + #fcbd1c look; tokens live in src/app/globals.css. */
+  palette: "v2" as "classic" | "v2",
+  /** Issue date of the current drawing set (the 2026-11 revamp). */
+  issued: "27 Nov 2026",
+  whatsapp: "60122472506",
+  /** Cal.com "username/event" for the discovery call. Empty = request-a-slot fallback. */
+  calLink: "",
+  phoneDisplay: "+60 12-247 2506",
   social: {
     instagram: "https://instagram.com/devitintl",
     x: "https://x.com/devitintl",
@@ -67,7 +76,7 @@ export const SERVICES: Service[] = [
     title: "Branding & Marketing",
     excerpt:
       "Brands that stick and identities that speak. We craft visual systems, messaging, and marketing that make your company impossible to ignore.",
-    tagline: "Identities that speak before you do.",
+    tagline: "Logo, colours, type and a guidelines file your team can use without us.",
     intro:
       "A brand is the promise people remember. We build visual systems, voice, and go-to-market assets that make ambitious companies impossible to ignore, and easy to trust.",
     overview: [
@@ -120,8 +129,8 @@ export const SERVICES: Service[] = [
     number: "02",
     title: "Web Development",
     excerpt:
-      "Clean code and a seamless experience. We build fast, responsive websites and web apps engineered to scale as your business grows.",
-    tagline: "Fast, responsive, built to scale.",
+      "Clean code and fast pages. We build responsive websites and web apps engineered to scale as your business grows.",
+    tagline: "Marketing sites and web apps on Next.js, handed over with the code.",
     intro:
       "We design and engineer websites and web apps that load fast, rank well, and feel effortless, from marketing sites to complex, data-heavy platforms.",
     overview: [
@@ -175,7 +184,7 @@ export const SERVICES: Service[] = [
     title: "Mobile Apps",
     excerpt:
       "Mobile-first and user-obsessed. We design and develop native and cross-platform apps that people genuinely love to open every day.",
-    tagline: "Apps people love to open.",
+    tagline: "iOS and Android apps, from first screens to the store listing.",
     intro:
       "We design and build native and cross-platform mobile apps that feel fast, look sharp, and earn a place on the home screen.",
     overview: [
@@ -229,7 +238,7 @@ export const SERVICES: Service[] = [
     title: "SEO & Analytics",
     excerpt:
       "Less guessing and more knowing. We improve your search rankings and turn analytics into clear decisions that drive measurable growth.",
-    tagline: "Less guessing, more knowing.",
+    tagline: "Technical fixes, schema and content, with tracking so you can see what works.",
     intro:
       "We make your product easy to find and easy to measure, improving search and AI-engine visibility while turning analytics into decisions you can act on.",
     overview: [
@@ -294,90 +303,69 @@ export type Project = {
   year: string;
   image: string;
   imageClassName?: string;
+  /** Viewport captures of the live site (keys in src/lib/images.ts). */
+  shots?: { desktop: string; mobile?: string };
+  /** "product" = built and run by DevIt; "client" = built for a client. */
+  owner: "product" | "client";
+  /** Where the business operates, shown in the drawing title block. */
+  location: string;
+  /**
+   * Measured on the live site (mobile, emulated slow 4G, 4x CPU, 27 Nov 2026):
+   * transfer weight of the home page and cumulative layout shift.
+   */
+  measured?: { kb: number; cls: string };
 };
 
 /** Order matters: our own products lead, client work follows. */
 export const PROJECTS: Project[] = [
-  // {
-  //   slug: "codechoreo",
-  //   title: "CodeChoreo",
-  //   category: "Real-time Collaborative Platform",
-  //   description: "Built for teams who code together from different time zones.",
-  //   challenge:
-  //     "Distributed engineering teams needed a way to code together in real time, without the friction of fragile screen-sharing setups.",
-  //   approach:
-  //     "We built a real-time collaborative editor on Socket.IO with containerised infrastructure, designed for low-latency multi-user editing.",
-  //   result:
-  //     "A working platform that lets teams across time zones write and review code together as if they were in the same room.",
-  //   tags: ["React", "Node.js", "Socket.IO", "Render", "Docker"],
-  //   link: "https://codechoreo.onrender.com/",
-  //   year: "2026",
-  //   image: "codeChoreo",
-  // },
-  // {
-  //   slug: "gatepass",
-  //   title: "GatePass",
-  //   category: "Visitor Management Mobile App",
-  //   description: "Tighter security and less paperwork for visitor management on mobile.",
-  //   challenge:
-  //     "Manual visitor logbooks were slow, insecure, and impossible to audit. A real problem for sites that take security seriously.",
-  //   approach:
-  //     "We built a Flutter mobile app backed by Firebase, digitising check-in, host notifications, and visitor records end to end.",
-  //   result:
-  //     "A faster, more secure visitor experience that replaces paperwork with an auditable digital trail.",
-  //   tags: ["Flutter", "Firebase", "Dart"],
-  //   year: "2026",
-  //   image: "gatePass",
-  // },
   {
-    slug: "devit-learn",
-    title: "DevIt Learn",
-    category: "EdTech Platform",
-    description: "Project-based developer internships with real tasks and a verifiable certificate. Tracks in FDE, SDE, Frontend, Backend, GenAI and Rust.",
-    challenge: "We needed a platform to offer hands-on software engineering internships with practical project-based learning, moving away from theoretical-only approaches.",
-    approach: "We built a complete internship portal where students can enroll in tracks, complete tasks, take quizzes, and earn verifiable certificates.",
-    result: "A seamless learning experience that bridges the gap between academic learning and real-world development.",
-    tags: ["Next.js", "PostgreSQL", "TailwindCSS"],
-    link: "https://www.devitlearn.com/",
+    slug: "karao",
+    title: "karao",
+    category: "Errands marketplace",
+    description:
+      "Verified Taskers in Bengaluru stand in queues, check on flats and collect forms. Full price shown before you pay.",
+    challenge:
+      "Hours in bank, RTO and government-office queues are part of life in Bengaluru, and there was no trusted way to hand that time to someone nearby.",
+    approach:
+      "We built karao: verified Taskers, a reward you set with the full price shown upfront, start and finish codes for every task, and photos on record, in English and Kannada.",
+    result:
+      "A Tasker holds your place from opening time and messages you when you are five away. You walk in as your token is called.",
+    tags: ["Next.js", "English + Kannada", "Vercel"],
+    link: "https://karao.in/",
     year: "2026",
-    image: "devitlearn",
-    // Very wide screenshot (2.2:1): letterbox on its own cream instead of cropping.
-    imageClassName: "!object-contain !object-center bg-[#FFF6E5]",
+    image: "karaoDesktop",
+    shots: { desktop: "karaoDesktop", mobile: "karaoMobile" },
+    owner: "product",
+    location: "Bengaluru, India",
+    measured: { kb: 636, cls: "0.00" },
   },
   {
     slug: "duebox",
     title: "Duebox",
-    category: "Operations Platform",
-    description: "The operations platform for Malaysia's tuition centres. Billing, attendance, WhatsApp updates and compliance, handled in one place.",
-    challenge: "Tuition centres were struggling with fragmented tools for billing, attendance tracking, and parent communication, leading to administrative overhead.",
-    approach: "We built a unified platform that consolidates fee collection, attendance logging, automated WhatsApp notifications, and financial reconciliation.",
-    result: "A comprehensive operations hub that saves centre owners hours of manual work every week while improving parent communication.",
-    tags: ["Next.js", "PostgreSQL", "TailwindCSS"],
-    link: "https://duebox.my/",
+    category: "Operations platform",
+    description:
+      "The operations platform for India's tuition centres. Billing, attendance, WhatsApp updates and compliance, handled in one place.",
+    challenge:
+      "Tuition centres juggle fees, attendance and parent updates across spreadsheets and chat apps, and chasing payments takes up the week.",
+    approach:
+      "We built one platform for billing over WhatsApp, UPI and net-banking payments, attendance in a tap, and GST e-invoicing.",
+    result:
+      "Billing runs from invoice to receipt with nobody chasing, and parents get their updates on WhatsApp.",
+    tags: ["Next.js", "PostgreSQL", "WhatsApp Business"],
+    link: "https://www.duebox.in/",
     year: "2026",
-    image: "duebox",
-
-  },
-  {
-    slug: "sedge",
-    title: "Sedge",
-    category: "ESG Compliance Tool",
-    description: "Turn scattered paperwork into a number a stranger will trust.",
-    challenge: "Malaysian SMEs face increasing ESG data requests from public-listed buyers, but lack the tools to easily compile and share this data.",
-    approach: "We developed a platform that takes raw bills and operational data, processing them into a Simplified ESG Disclosure Guide pack that is fully verifiable.",
-    result: "A seamless compliance tool that allows SMEs to easily generate trusted ESG figures backed by their original documents.",
-    tags: ["Next.js", "PostgreSQL", "TailwindCSS"],
-    link: "https://sedge-web.vercel.app/",
-    year: "2026",
-    image: "sedge",
-
+    image: "dueboxDesktop",
+    shots: { desktop: "dueboxDesktop", mobile: "dueboxMobile" },
+    owner: "product",
+    location: "India",
+    measured: { kb: 379, cls: "0.00" },
   },
   {
     slug: "klinik-mediviron",
     title: "Klinik Mediviron",
     category: "Healthcare",
     description:
-      "Your health, our priority. General practice clinic in Taman Semarak, Nilai. Part of the Mediviron network.",
+      "A website for a general practice clinic in Taman Semarak, Nilai, part of the Mediviron network.",
     challenge:
       "A growing clinic needed a credible, fast website that patients could trust and find, without clinical jargon getting in the way of booking a visit.",
     approach:
@@ -387,7 +375,11 @@ export const PROJECTS: Project[] = [
     tags: ["Next.js", "PostgreSQL", "TailwindCSS"],
     link: "https://klinikmediviron.my/",
     year: "2026",
-    image: "mediviron",
+    image: "medivironDesktop",
+    shots: { desktop: "medivironDesktop", mobile: "medivironMobile" },
+    owner: "client",
+    location: "Nilai, Malaysia",
+    measured: { kb: 320, cls: "0.00" },
   },
   {
     slug: "the-cradle",
@@ -403,7 +395,113 @@ export const PROJECTS: Project[] = [
     tags: ["Next.js", "PostgreSQL", "TailwindCSS"],
     link: "https://thecradle.co.in/",
     year: "2026",
-    image: "cradle",
+    image: "cradleDesktop",
+    shots: { desktop: "cradleDesktop" },
+    owner: "client",
+    location: "Mysuru, India",
+  },
+  {
+    slug: "sedge",
+    title: "Sedge",
+    category: "ESG Compliance Tool",
+    description: "Turn scattered paperwork into a number a stranger will trust.",
+    challenge:
+      "Malaysian SMEs face increasing ESG data requests from public-listed buyers, but lack the tools to easily compile and share this data.",
+    approach:
+      "We developed a platform that takes raw bills and operational data, processing them into a Simplified ESG Disclosure Guide pack that is fully verifiable.",
+    result:
+      "SMEs generate ESG figures their buyers can check, each one backed by the original documents.",
+    tags: ["Next.js", "PostgreSQL", "TailwindCSS"],
+    link: "https://sedge-web.vercel.app/",
+    year: "2026",
+    image: "sedgeDesktop",
+    shots: { desktop: "sedgeDesktop", mobile: "sedgeMobile" },
+    owner: "product",
+    location: "Malaysia",
+    measured: { kb: 587, cls: "0.00" },
+  },
+  {
+    slug: "devit-learn",
+    title: "DevIt Learn",
+    category: "EdTech Platform",
+    description:
+      "Project-based developer internships with real tasks and a verifiable certificate. Tracks in FDE, SDE, Frontend, Backend, GenAI and Rust.",
+    challenge:
+      "We needed a platform to offer hands-on software engineering internships with practical project-based learning, moving away from theoretical-only approaches.",
+    approach:
+      "We built a complete internship portal where students can enroll in tracks, complete tasks, take quizzes, and earn verifiable certificates.",
+    result:
+      "Students finish with real project work and a certificate anyone can verify.",
+    tags: ["Next.js", "PostgreSQL", "TailwindCSS"],
+    link: "https://www.devitlearn.com/",
+    year: "2026",
+    image: "devitlearnDesktop",
+    shots: { desktop: "devitlearnDesktop", mobile: "devitlearnMobile" },
+    owner: "product",
+    location: "Malaysia & India",
+    measured: { kb: 743, cls: "0.00" },
+  },
+];
+
+/**
+ * Client register: every business on the books, including ones without a
+ * public case study yet. Shown as set type (no logo files supplied).
+ */
+export const CLIENTS: { name: string; sector: string; location: string; slug?: string }[] = [
+  { name: "Klinik Mediviron", sector: "GP clinic", location: "Nilai, MY", slug: "klinik-mediviron" },
+  { name: "The Cradle", sector: "Montessori school", location: "Mysuru, IN", slug: "the-cradle" },
+  { name: "TKO Malaysia", sector: "Shopify store", location: "Malaysia" },
+];
+
+export type Testimonial = {
+  quote: string;
+  name: string;
+  role: string;
+  company: string;
+  projectSlug?: string;
+  /**
+   * DRAFTS. A quote renders on the site only when `approved` is true, which
+   * means the named person has read and signed off these exact words.
+   * Never flip this without their written approval.
+   */
+  approved: boolean;
+};
+
+export const TESTIMONIALS: Testimonial[] = [
+  {
+    quote:
+      "Parents tell us the website feels like walking into our classrooms. DevIt understood what a Montessori school is about, and it shows on every page.",
+    name: "Hima Bindu",
+    role: "Directress",
+    company: "The Cradle",
+    projectSlug: "the-cradle",
+    approved: false,
+  },
+  {
+    quote:
+      "Patients find us, check our hours and services, and walk in already knowing what to expect. DevIt made the whole process easy for a busy clinic.",
+    name: "Dr. Chandran a/l Vengedason",
+    role: "Doctor and owner",
+    company: "Klinik Mediviron",
+    projectSlug: "klinik-mediviron",
+    approved: false,
+  },
+  {
+    quote:
+      "DevIt set up our Shopify store so we can run products and orders ourselves, and they were quick whenever we needed a change.",
+    name: "Lynn",
+    role: "Owner",
+    company: "TKO Malaysia",
+    approved: false,
+  },
+  {
+    quote:
+      "Fee reminders and receipts go out on WhatsApp without anyone chasing. It took over the part of the week we dreaded most.",
+    name: "Pranav",
+    role: "Duebox user",
+    company: "Duebox",
+    projectSlug: "duebox",
+    approved: false,
   },
 ];
 
@@ -420,28 +518,28 @@ export const PROCESS_STEPS: ProcessStep[] = [
     title: "Discovery",
     icon: "MessageSquare",
     description:
-      "Before we build anything, we make sure we understand everything. We dig into your goals, your users, and your constraints so the plan is right from day one.",
+      "A call and your brief cover goals, users, budget and deadlines. You get a written scope, a timeline and a quote before any work starts.",
   },
   {
     step: "02",
     title: "Design",
     icon: "PenTool",
     description:
-      "Nothing moves forward until every detail is signed off by you. You see the interface, the flows, and the look and feel long before a single line of production code is written.",
+      "We design the key screens and flows first. You review them and sign them off before any production code is written.",
   },
   {
     step: "03",
     title: "Develop",
     icon: "Code2",
     description:
-      "Clean code with no shortcuts, built to scale and easy to maintain. We test as we go so that everything we ship is stable, secure, and ready for real users.",
+      "We build against the signed-off designs in milestones and test each one, so you see working progress at every milestone.",
   },
   {
     step: "04",
     title: "Deploy",
     icon: "Rocket",
     description:
-      "Launch day is only the start, and we stay involved after you go live. We monitor performance, fix issues quickly, and keep improving the product over time.",
+      "We launch, hand over the code and accounts, and stay on for fixes, monitoring and changes after go-live.",
   },
 ];
 
@@ -456,7 +554,7 @@ export const FAQS: { category: string; question: string; answer: string }[] = [
     category: "Clients",
     question: "Do you work with early-stage startups or only established businesses?",
     answer:
-      "Both. Some of our favourite projects started as napkin ideas. If you've got a clear problem to solve, we can help build the solution.",
+      "Both. We scope first products for founders and rebuild sites for established businesses. What matters is a clear problem to solve.",
   },
   {
     category: "Ownership",
@@ -474,7 +572,7 @@ export const FAQS: { category: string; question: string; answer: string }[] = [
     category: "Support",
     question: "What happens after launch?",
     answer:
-      "Launch is the beginning, not the end. We offer ongoing support and maintenance, and stay available if things need tweaking post-go-live.",
+      "We offer support and maintenance after launch, and stay available for fixes and changes. You own the code either way.",
   },
 ];
 
@@ -532,7 +630,9 @@ export const PROJECT_META_DESCRIPTION: Record<string, string> = {
   "devit-learn":
     "Case study: DevIt Learn, a project-based internship platform where students complete real tasks, take quizzes and earn verifiable certificates.",
   duebox:
-    "Case study: Duebox, an operations platform for Malaysian tuition centres that handles billing, attendance, WhatsApp updates and compliance.",
+    "Case study: Duebox, an operations platform for India's tuition centres: billing over WhatsApp, UPI payments, attendance and GST e-invoicing.",
+  karao:
+    "Case study: karao, a Bengaluru errands marketplace where verified Taskers stand in queues, check on flats and collect forms, in English and Kannada.",
   sedge:
     "Case study: Sedge turns Malaysian SMEs' bills and operating data into a verifiable Simplified ESG Disclosure Guide pack for their buyers.",
 };

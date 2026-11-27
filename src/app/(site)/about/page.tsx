@@ -3,7 +3,6 @@ import PageHeader from "@/components/page-header";
 import Process from "@/components/process";
 import RevealCTA from "@/components/reveal-cta";
 import Reveal from "@/components/reveal";
-import StaggeredCountdown from "@/components/staggered-countdown";
 import { STATS, SITE } from "@/lib/site";
 import { pageMeta, breadcrumbLd, JsonLd } from "@/lib/seo";
 
@@ -71,18 +70,11 @@ export default function AboutPage() {
         >
           {STATS.map((s) => (
             <div key={s.label} className="border-l border-border/40 pl-5 lg:pl-6">
-              <StaggeredCountdown
-                targetNumber={s.value}
-                suffix={s.suffix}
-                suffixColor="#fcbd1c"
-                color="#fcbd1c"
-                duration={2}
-                easing="backOut"
-                direction="up"
-                fontSize="clamp(36px, 5vw, 48px)"
-                spacing={4}
-              />
-              <div className="text-xs font-mono uppercase tracking-wider text-muted-foreground mt-3 max-w-[16ch]">
+              <p className="font-display text-[clamp(2.25rem,5vw,3rem)] font-extrabold font-wide leading-none tabular-nums">
+                {s.value}
+                {s.suffix}
+              </p>
+              <div className="annot mt-3 max-w-[16ch] text-[10px] text-muted-foreground">
                 {s.label}
               </div>
             </div>
@@ -94,11 +86,11 @@ export default function AboutPage() {
         <Reveal className="grid lg:grid-cols-[1fr_auto] gap-8 lg:gap-16 items-end mb-14" stagger={0.08}>
           <div>
             <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground tracking-wider uppercase">
-              <span className="h-px w-8 bg-[#fcbd1c]" />
+              <span className="h-px w-8 bg-brand" />
               Principles
             </span>
             <h2 className="font-display font-[800] text-3xl md:text-5xl mt-4 tracking-[0.01em] leading-[1.05]">
-              What We <span className="font-serif italic font-medium text-[#fcbd1c]">Stand For</span>
+              What We <span className="mark">Stand For</span>
             </h2>
           </div>
           <p className="text-base lg:text-lg text-muted-foreground max-w-sm lg:text-right lg:pb-2">
@@ -111,7 +103,7 @@ export default function AboutPage() {
               <div className="flex items-baseline gap-5">
                 <span
                   aria-hidden="true"
-                  className="font-mono text-sm text-[#fcbd1c]/50 group-hover:text-[#fcbd1c] transition-colors tabular-nums"
+                  className="font-mono text-sm text-brand-text/50 group-hover:text-brand-text transition-colors tabular-nums"
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>

@@ -19,29 +19,32 @@ export default function PageTransition() {
   const mark = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
 
+  // Skip the very first mount: covering the page on first load hid the hero
+  // behind a solid panel for ~1.5s and made the loader logo the LCP element.
+  // The wipe now only plays on in-app navigation, and is kept short (~0.65s).
+  const firstRun = useRef(true);
+
   useGSAP(
     () => {
       if (!panel.current) return;
+      if (firstRun.current) {
+        firstRun.current = false;
+        return;
+      }
       if (prefersReducedMotion()) {
         gsap.set(panel.current, { scaleY: 0 });
         gsap.set(mark.current, { opacity: 0 });
         return;
       }
-      // Panel starts fully covering with the logo on top, holds briefly, then the
-      // logo fades as the panel wipes up to reveal the page.
       const tl = gsap.timeline();
       tl.set(panel.current, { scaleY: 1, transformOrigin: "top" })
         .fromTo(
           mark.current,
-          { opacity: 0, scale: 0.9 },
-          { opacity: 1, scale: 1, duration: 0.35, ease: "power2.out" }
+          { opacity: 0, scale: 0.94 },
+          { opacity: 1, scale: 1, duration: 0.2, ease: "power2.out" }
         )
-        .to(mark.current, { opacity: 0, scale: 1.04, duration: 0.4, ease: "power2.in" }, "+=0.2")
-        .to(
-          panel.current,
-          { scaleY: 0, duration: 0.7, ease: "power4.inOut" },
-          "<0.05"
-        );
+        .to(mark.current, { opacity: 0, duration: 0.15, ease: "power2.in" }, "+=0.05")
+        .to(panel.current, { scaleY: 0, duration: 0.45, ease: "power4.inOut" }, "<");
     },
     { dependencies: [pathname] }
   );
@@ -50,7 +53,7 @@ export default function PageTransition() {
     <div className="fixed inset-0 z-[60] pointer-events-none" aria-hidden="true">
       <div
         ref={panel}
-        className="absolute inset-0 bg-[#fcbd1c]"
+        className="absolute inset-0 bg-brand"
         style={{ transform: "scaleY(0)" }}
       />
       <div
@@ -58,7 +61,7 @@ export default function PageTransition() {
         className="absolute inset-0 flex items-center justify-center"
         style={{ opacity: 0 }}
       >
-        <Image src={logo} alt="DevIt Loading Logo" sizes="96px" loading="eager" className="h-24 w-auto object-contain" />
+        <Image src={logo} alt="" sizes="96px" loading="eager" className="h-24 w-auto object-contain" />
       </div>
     </div>
   );

@@ -45,7 +45,7 @@ export default function Services() {
               <DecodeText>What we do</DecodeText>
             </span>
             <h2 className="font-display font-[800] text-4xl md:text-6xl lg:text-7xl mt-4 tracking-[0.01em] leading-[1.05]" data-testid="text-services-title">
-              From Ideas To <span className="text-[#fcbd1c]">Impact</span>
+              From Ideas To <span className="text-brand-text">Impact</span>
             </h2>
           </div>
           <p className="text-[16px] lg:text-[18px] text-muted-foreground max-w-sm lg:text-right lg:pb-2">
@@ -71,7 +71,7 @@ export default function Services() {
                   aria-hidden="true"
                   className={cn(
                     "pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 font-display font-[900] leading-none text-[9rem] xl:text-[12rem] transition-all duration-700 ease-out",
-                    on ? "text-[#fcbd1c]/[0.10] translate-x-0" : "text-white/[0.03] translate-x-8"
+                    on ? "text-brand-text/[0.10] translate-x-0" : "text-white/[0.03] translate-x-8"
                   )}
                 >
                   {service.number}
@@ -81,7 +81,7 @@ export default function Services() {
                   <span
                     className={cn(
                       "font-mono text-sm tracking-wider transition-colors duration-500",
-                      on ? "text-[#fcbd1c]" : "text-muted-foreground"
+                      on ? "text-brand-text" : "text-muted-foreground"
                     )}
                     data-testid={`text-service-number-${i}`}
                   >
@@ -96,7 +96,7 @@ export default function Services() {
                   >
                     <Link
                       href={`/services/${service.slug}`}
-                      className="before:absolute before:inset-0 outline-none focus-visible:ring-2 focus-visible:ring-[#fcbd1c]/50 focus-visible:rounded-md"
+                      className="before:absolute before:inset-0 outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:rounded-md"
                       onFocus={() => setActiveIndex(i)}
                     >
                       {service.title}
@@ -170,11 +170,11 @@ export default function Services() {
                 style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.05) 30%, rgba(0,0,0,0.88) 100%)" }}
               />
               <div className="absolute bottom-0 left-0 right-0 p-6">
-                <span className="font-mono text-xs text-[#fcbd1c] tracking-wider" data-testid={`text-service-mobile-number-${i}`}>{`{${service.number}}`}</span>
+                <span className="font-mono text-xs text-brand-text tracking-wider" data-testid={`text-service-mobile-number-${i}`}>{`{${service.number}}`}</span>
                 <div className="font-display font-bold text-3xl text-white mt-1" data-testid={`text-service-mobile-title-${i}`}>
                   <Link
                     href={`/services/${service.slug}`}
-                    className="before:absolute before:inset-0 outline-none focus-visible:ring-2 focus-visible:ring-[#fcbd1c]/50 focus-visible:rounded-md"
+                    className="before:absolute before:inset-0 outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:rounded-md"
                   >
                     {service.title}
                   </Link>
@@ -188,7 +188,7 @@ export default function Services() {
         {/* Position: counter + tappable segments */}
         <div className="mt-6 px-6 flex items-center gap-4">
           <span className="font-mono text-xs text-muted-foreground tabular-nums tracking-wider">
-            <span className="text-[#fcbd1c]">{String(slide + 1).padStart(2, "0")}</span>
+            <span className="text-brand-text">{String(slide + 1).padStart(2, "0")}</span>
             {" / "}
             {String(SERVICES.length).padStart(2, "0")}
           </span>
@@ -205,7 +205,7 @@ export default function Services() {
                 <span
                   className={cn(
                     "block h-px w-full transition-colors duration-500",
-                    slide === i ? "bg-[#fcbd1c]" : "bg-border"
+                    slide === i ? "bg-brand" : "bg-border"
                   )}
                 />
               </button>

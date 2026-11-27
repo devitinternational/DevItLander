@@ -90,11 +90,12 @@ export default function Contact() {
     };
 
     try {
-      await fetch("/api/contact", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
+      if (!res.ok) throw new Error(`Contact API ${res.status}`);
 
       toast({
         title: "Message sent!",
@@ -119,7 +120,7 @@ export default function Contact() {
       data-testid="section-contact"
     >
       <DrawDivider />
-      <div className="absolute bottom-1/3 left-1/4 w-[500px] h-[500px] bg-[#fcbd1c] rounded-full opacity-[0.03] blur-[120px]" />
+      <div className="absolute bottom-1/3 left-1/4 w-[500px] h-[500px] bg-brand rounded-full opacity-[0.03] blur-[120px]" />
 
       {/* Decorative oversized outline wordmark */}
       <span
@@ -141,7 +142,7 @@ export default function Contact() {
               className="font-display font-[800] text-4xl md:text-6xl lg:text-7xl mt-4 tracking-[0.01em] leading-[1.05]"
               data-testid="text-contact-title"
             >
-              Let's Build <span className="text-[#fcbd1c]">Something Great</span>
+              Let's Build <span className="text-brand-text">Something Great</span>
             </h2>
           </div>
           <p className="text-[16px] lg:text-[18px] text-muted-foreground max-w-sm lg:text-right lg:pb-2">
@@ -159,11 +160,11 @@ export default function Contact() {
               >
                 <span
                   aria-hidden="true"
-                  className="absolute left-0 top-0 z-10 h-px w-full origin-left scale-x-0 bg-[#fcbd1c] transition-transform duration-500 ease-out group-hover:scale-x-100"
+                  className="absolute left-0 top-0 z-10 h-px w-full origin-left scale-x-0 bg-brand transition-transform duration-500 ease-out group-hover:scale-x-100"
                 />
                 <div className="flex items-start gap-4 p-6">
                   <div className="w-10 h-10 rounded-md bg-[#ffff00]/10 flex items-center justify-center flex-shrink-0">
-                    <Mail className="w-5 h-5 text-[#fcbd1c]" />
+                    <Mail className="w-5 h-5 text-brand-text" />
                   </div>
                   <div>
                     <h3 className="font-medium text-foreground mb-1">
@@ -171,7 +172,7 @@ export default function Contact() {
                     </h3>
                     <a
                       href={`mailto:${SITE.email}`}
-                      className="block text-base text-[#ECECEC] hover:text-[#fcbd1c] transition-colors break-all"
+                      className="block text-base text-foreground/80 hover:text-brand-text transition-colors break-all"
                       data-testid="link-contact-email"
                     >
                       {SITE.email}
@@ -181,7 +182,7 @@ export default function Contact() {
                     </p>
                     <a
                       href={`mailto:${SITE.careersEmail}`}
-                      className="block mt-1 text-base text-[#ECECEC] hover:text-[#fcbd1c] transition-colors break-all"
+                      className="block mt-1 text-base text-foreground/80 hover:text-brand-text transition-colors break-all"
                       data-testid="link-contact-careers"
                     >
                       {SITE.careersEmail}
@@ -198,18 +199,18 @@ export default function Contact() {
               >
                 <span
                   aria-hidden="true"
-                  className="absolute left-0 top-0 z-10 h-px w-full origin-left scale-x-0 bg-[#fcbd1c] transition-transform duration-500 ease-out group-hover:scale-x-100"
+                  className="absolute left-0 top-0 z-10 h-px w-full origin-left scale-x-0 bg-brand transition-transform duration-500 ease-out group-hover:scale-x-100"
                 />
                 <div className="flex items-start gap-4 p-6">
-                  <div className="w-10 h-10 rounded-md bg-[#fcbd1c]/10 flex items-center justify-center flex-shrink-0">
-                    <MapPin className="w-5 h-5 text-[#fcbd1c]" />
+                  <div className="w-10 h-10 rounded-md bg-brand/10 flex items-center justify-center flex-shrink-0">
+                    <MapPin className="w-5 h-5 text-brand-text" />
                   </div>
                   <div>
                     <h3 className="font-medium text-foreground mb-1">
                       Based In
                     </h3>
-                    <p className="text-base text-[#ECECEC]">Malaysia</p>
-                    <p className="text-base text-[#ECECEC] mt-1">
+                    <p className="text-base text-foreground/80">Malaysia</p>
+                    <p className="text-base text-foreground/80 mt-1">
                       Working with clients worldwide
                     </p>
                   </div>
@@ -239,7 +240,7 @@ export default function Contact() {
                 />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="text-base text-[#ECECEC] mb-2 block">
+                    <label className="text-base text-foreground/80 mb-2 block">
                       Name
                     </label>
                     <Input
@@ -251,7 +252,7 @@ export default function Contact() {
                     />
                   </div>
                   <div>
-                    <label className="text-base text-[#ECECEC] mb-2 block">
+                    <label className="text-base text-foreground/80 mb-2 block">
                       Email
                     </label>
                     <Input
@@ -265,7 +266,7 @@ export default function Contact() {
                   </div>
                 </div>
                 <div>
-                  <label className="text-base text-[#ECECEC] mb-2 block">
+                  <label className="text-base text-foreground/80 mb-2 block">
                     Project type
                   </label>
                   <Input
@@ -276,7 +277,7 @@ export default function Contact() {
                   />
                 </div>
                 <div>
-                  <label className="text-base text-[#ECECEC] mb-2 block">
+                  <label className="text-base text-foreground/80 mb-2 block">
                     Message
                   </label>
                   <Textarea
@@ -291,7 +292,7 @@ export default function Contact() {
                 <Button
                   type="submit"
                   disabled={sending}
-                  className="w-full bg-[#fcbd1c] border-0 text-black font-semibold"
+                  className="w-full bg-brand border-0 text-black font-semibold"
                   data-testid="button-send-message"
                 >
                   {sending ? (
@@ -309,12 +310,12 @@ export default function Contact() {
 
           {/* Book a Demo Section */}
           <Reveal className="mt-12 text-center" delay={0.1}>
-            <p className="text-[#ECECEC] mb-6">
+            <p className="text-foreground/80 mb-6">
               Prefer a quick chat?
             </p>
             <Button
               onClick={onBookDemoClick}
-              className="bg-transparent border-2 border-[#fcbd1c] text-[#fcbd1c] font-semibold px-8 py-3 hover:bg-[#fcbd1c] hover:text-black transition-all"
+              className="bg-transparent border-2 border-brand text-brand-text font-semibold px-8 py-3 hover:bg-brand hover:text-black transition-all"
               data-testid="button-contact-book-demo"
             >
               <Calendar className="w-4 h-4 mr-2" />

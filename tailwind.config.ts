@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 
 export default {
   darkMode: ["class"],
@@ -17,6 +18,18 @@ export default {
         sm: ".1875rem", /* 3px */
       },
       colors: {
+        brand: {
+          DEFAULT: "rgb(var(--brand) / <alpha-value>)",
+          ink: "rgb(var(--brand-ink) / <alpha-value>)",
+          /** Accent used as TEXT. Yellow on dark (classic); deep amber on the light sheet. */
+          text: "rgb(var(--brand-text) / <alpha-value>)",
+        },
+        /** Revision red: clouds, stamps, required marks, errors. */
+        redline: "rgb(var(--redline) / <alpha-value>)",
+        /** Dimension blue: measurements, focus rings, links on the sheet. */
+        dim: "rgb(var(--dim) / <alpha-value>)",
+        /** Linework = the ink colour; use with alpha for hairlines. */
+        line: "hsl(var(--foreground) / <alpha-value>)",
         // Flat / base colors (regular buttons)
         background: "hsl(var(--background) / <alpha-value>)",
         foreground: "hsl(var(--foreground) / <alpha-value>)",
@@ -89,11 +102,13 @@ export default {
         },
       },
       fontFamily: {
-        sans: ["'Geist'", "system-ui", "-apple-system", "sans-serif"],
-        serif: ["'Fraunces'", "Georgia", "serif"],
-        mono: ["'Geist Mono'", "ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "monospace"],
-        display: ["'Nohemi'", "system-ui", "sans-serif"],
-        body: ["'Geist'", "system-ui", "-apple-system", "sans-serif"],
+        sans: ["'Archivo'", "system-ui", "-apple-system", "sans-serif"],
+        // Serif accents were retired (2026-10-17); map to the display face so
+        // any leftover font-serif usage never downloads a serif.
+        serif: ["'Archivo'", "system-ui", "sans-serif"],
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "monospace"],
+        display: ["'Archivo'", "system-ui", "sans-serif"],
+        body: ["'Archivo'", "system-ui", "-apple-system", "sans-serif"],
       },
       keyframes: {
         "accordion-down": {
@@ -111,5 +126,21 @@ export default {
       },
     },
   },
-  plugins: [require("tailwindcss-animate"), require("@tailwindcss/typography")],
+  plugins: [
+    require("tailwindcss-animate"),
+    require("@tailwindcss/typography"),
+    // Palette variants: `classic:` / `v2:` style per <html data-palette>.
+    plugin(({ addVariant, addUtilities }) => {
+      addVariant("classic", '[data-palette="classic"] &');
+      addVariant("v2", '[data-palette="v2"] &');
+      // Archivo width axis (62–125). Expanded for drawing titles, condensed
+      // for annotations and title-block labels.
+      addUtilities({
+        ".font-condensed": { "font-stretch": "72%" },
+        ".font-semicondensed": { "font-stretch": "88%" },
+        ".font-wide": { "font-stretch": "112%" },
+        ".font-expanded": { "font-stretch": "125%" },
+      });
+    }),
+  ],
 } satisfies Config;

@@ -1,60 +1,68 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { gsap, useGSAP, ScrollSmoother, ScrollTrigger, prefersReducedMotion } from "@/lib/gsap";
+import Lenis from "lenis";
+import "lenis/dist/lenis.css";
+import { gsap, ScrollTrigger, prefersReducedMotion, setLenis, onIdle } from "@/lib/gsap";
 
 /**
- * ScrollSmoother wrapper. Renders the required #smooth-wrapper / #smooth-content
- * structure and creates a single smoother instance for the whole app.
+ * Lenis smooth scroll, driven by GSAP's ticker so ScrollTrigger and Lenis share
+ * one clock. Unlike the old ScrollSmoother there is no transformed wrapper:
+ * the window scrolls natively, so `position: sticky`, anchor links and
+ * find-in-page work, and fixed chrome can live anywhere.
  *
- * Fixed chrome (navbar, modals, scroll-to-top) must live OUTSIDE this component
- * so it isn't affected by the content transform.
+ * Touch devices keep native momentum (syncTouch off). Reduced motion skips
+ * Lenis entirely. Scrollable overlays opt out with `data-lenis-prevent`.
  */
 export default function SmoothScroller({ children }: { children: React.ReactNode }) {
-  const wrapper = useRef<HTMLDivElement>(null);
-  const content = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
 
-  useGSAP(
-    () => {
-      // Respect reduced-motion: skip the smoothing entirely.
-      if (prefersReducedMotion()) return;
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    let teardown = () => {};
+    // Start smoothing once the main thread is idle: never during hydration.
+    const cancel = onIdle(() => {
+      const lenis = new Lenis({ autoRaf: false, lerp: 0.11, wheelMultiplier: 1, allowNestedScroll: true });
+      setLenis(lenis);
+      lenis.on("scroll", ScrollTrigger.update);
+      const tick = (time: number) => lenis.raf(time * 1000);
+      gsap.ticker.add(tick);
+      gsap.ticker.lagSmoothing(0);
 
-      const smoother = ScrollSmoother.create({
-        wrapper: wrapper.current!,
-        content: content.current!,
-        smooth: 1.2,
-        effects: true, // enables data-speed / data-lag parallax attributes
-        // allowNestedScroll lets inner scrollables (legal dialog, modals)
-        // receive wheel/touch natively instead of the page hijacking them.
-        normalizeScroll: { debounce: true, allowNestedScroll: true },
-        smoothTouch: 0.1,
+      // [data-speed] parallax (replaces ScrollSmoother effects). 1 = static,
+      // <1 lags behind the scroll, >1 runs ahead. Transform only.
+      const tweens = gsap.utils.toArray<HTMLElement>("[data-speed]").map((el) => {
+        const speed = parseFloat(el.dataset.speed || "1");
+        return gsap.fromTo(
+          el,
+          { yPercent: (1 - speed) * -40 },
+          {
+            yPercent: (1 - speed) * 40,
+            ease: "none",
+            scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true },
+          }
+        );
       });
+      teardown = () => {
+        tweens.forEach((t) => t.scrollTrigger?.kill());
+        gsap.ticker.remove(tick);
+        lenis.destroy();
+        setLenis(null);
+      };
+    });
+    return () => {
+      cancel();
+      teardown();
+    };
+  }, []);
 
-      return () => smoother.kill();
-    },
-    { scope: wrapper }
-  );
+  // On route change: jump to top, then re-measure triggers once laid out.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    const id = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => cancelAnimationFrame(id);
+  }, [pathname]);
 
-  // On route change: jump to top and re-measure all triggers once the new
-  // content has painted.
-  useGSAP(
-    () => {
-      const smoother = ScrollSmoother.get();
-      if (smoother) smoother.scrollTo(0, false);
-      else window.scrollTo(0, 0);
-      // Defer refresh until layout settles for the freshly mounted route.
-      requestAnimationFrame(() => ScrollTrigger.refresh());
-    },
-    { dependencies: [pathname] }
-  );
-
-  return (
-    <div id="smooth-wrapper" ref={wrapper}>
-      <div id="smooth-content" ref={content}>
-        {children}
-      </div>
-    </div>
-  );
+  return <>{children}</>;
 }

@@ -52,7 +52,7 @@ interface AnimatedSVGUnderlineProps {
 
 export default function AnimatedSVGUnderline({
   children,
-  underlineColor = "#fcbd1c",
+  underlineColor = "rgb(var(--brand))",
   strokeWidth = 3,
   gap = 2,
   duration = 0.5,

@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState, useEffect } from "react";
 import { ArrowUp } from "lucide-react";
-import { gsap, useGSAP, ScrollSmoother, prefersReducedMotion } from "@/lib/gsap";
+import { gsap, useGSAP, prefersReducedMotion, scrollToSection } from "@/lib/gsap";
 
 export default function ScrollToTop() {
   const [visible, setVisible] = useState(false);
@@ -10,7 +10,7 @@ export default function ScrollToTop() {
   const face = useRef<HTMLSpanElement>(null);
   const ring = useRef<HTMLSpanElement>(null);
 
-  // Track scroll position via native scroll (ScrollSmoother keeps it in sync).
+  // Track scroll position via native scroll (Lenis drives native scroll).
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > 400);
     onScroll();
@@ -47,9 +47,7 @@ export default function ScrollToTop() {
   );
 
   const handleClick = () => {
-    const smoother = ScrollSmoother.get();
-    if (smoother) smoother.scrollTo(0, true);
-    else window.scrollTo({ top: 0, behavior: "smooth" });
+    scrollToSection(0);
   };
 
   const onEnter = () => {
@@ -76,17 +74,17 @@ export default function ScrollToTop() {
     >
       <span
         ref={ring}
-        className="absolute inset-0 rounded-full bg-[#fcbd1c] pointer-events-none opacity-0"
+        className="absolute inset-0 rounded-full bg-brand pointer-events-none opacity-0"
         aria-hidden
       />
       <span
         ref={pulse}
-        className="absolute inset-0 rounded-full bg-[#fcbd1c] pointer-events-none opacity-[0.12]"
+        className="absolute inset-0 rounded-full bg-brand pointer-events-none opacity-[0.12]"
         aria-hidden
       />
       <span
         ref={face}
-        className="relative flex items-center justify-center w-12 h-12 rounded-full border border-[#fcbd1c]/60 backdrop-blur-md overflow-hidden"
+        className="relative flex items-center justify-center w-12 h-12 rounded-full border border-brand/60 backdrop-blur-md overflow-hidden"
         style={{ backgroundColor: "rgba(252,189,28,0.12)" }}
       >
         <span
@@ -99,7 +97,7 @@ export default function ScrollToTop() {
           aria-hidden
         />
         <ArrowUp
-          className="relative z-10 w-4 h-4 text-[#fcbd1c] group-hover:text-black transition-colors duration-200"
+          className="relative z-10 w-4 h-4 text-brand-text group-hover:text-black transition-colors duration-200"
           strokeWidth={2.5}
         />
       </span>

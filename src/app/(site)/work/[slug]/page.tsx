@@ -103,13 +103,13 @@ export default async function CaseStudyPage({
 
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <span className="text-sm text-muted-foreground">
-            <span className="text-[#fcbd1c] font-mono">Year</span> · {project.year}
+            <span className="text-brand-text font-mono">Year</span> · {project.year}
           </span>
           <div className="flex flex-wrap gap-2">
             {project.tags.map((t) => (
               <span
                 key={t}
-                className="text-xs font-mono px-2.5 py-1 rounded-md bg-[#fcbd1c]/10 border border-[#fcbd1c]/20 text-[#fcbd1c]"
+                className="text-xs font-mono px-2.5 py-1 rounded-md bg-brand/10 border border-brand/20 text-brand-text"
               >
                 {t}
               </span>
@@ -120,7 +120,7 @@ export default async function CaseStudyPage({
               href={project.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm text-[#fcbd1c] hover:underline underline-offset-4 ml-auto"
+              className="inline-flex items-center gap-1.5 text-sm text-brand-text hover:underline underline-offset-4 ml-auto"
             >
               Visit live site
               <ExternalLink className="w-3.5 h-3.5" />
@@ -133,14 +133,14 @@ export default async function CaseStudyPage({
         {sections.map((s, i) => (
           <div key={s.label} className="grid md:grid-cols-[220px_1fr] gap-6 md:gap-12">
             <div className="md:sticky md:top-32 md:self-start">
-              <span aria-hidden="true" className="font-mono text-xs text-[#fcbd1c]/60">
+              <span aria-hidden="true" className="font-mono text-xs text-brand-text/60">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h2 className="font-display font-bold text-2xl md:text-3xl tracking-tight mt-2">
-                <span className="text-[#fcbd1c]">{s.label}</span>
+                <span className="text-brand-text">{s.label}</span>
               </h2>
             </div>
-            <p className="text-lg text-[#ECECEC] leading-relaxed md:pt-1">{s.body}</p>
+            <p className="text-lg text-foreground/80 leading-relaxed md:pt-1">{s.body}</p>
           </div>
         ))}
       </section>
@@ -152,7 +152,7 @@ export default async function CaseStudyPage({
             <Link
               key={p.slug}
               href={`/work/${p.slug}`}
-              className="inline-flex items-center gap-1 text-[#fcbd1c] hover:underline underline-offset-4"
+              className="inline-flex items-center gap-1 text-brand-text hover:underline underline-offset-4"
             >
               {p.title}
               <ArrowUpRight className="w-3 h-3" />

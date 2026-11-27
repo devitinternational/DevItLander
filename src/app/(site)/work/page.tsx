@@ -53,8 +53,8 @@ export default function WorkPage() {
               >
                 <Link
                   href={`/work/${p.slug}`}
-                  className="group block outline-none focus-visible:ring-2 focus-visible:ring-[#fcbd1c]/50 focus-visible:rounded-md"
-                  {...(!wide ? { "data-lag": "0.15" } : {})}
+                  className="group block outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:rounded-md"
+                  {...(!wide ? { "data-speed": "0.9" } : {})}
                 >
                   <div
                     data-skew
@@ -80,7 +80,7 @@ export default function WorkPage() {
                       <span className="text-xs font-mono text-muted-foreground tracking-wider uppercase">
                         {p.category}
                       </span>
-                      <h2 className="font-display font-[800] text-2xl md:text-3xl mt-1.5 tracking-tight group-hover:text-[#fcbd1c] transition-colors duration-300">
+                      <h2 className="font-display font-[800] text-2xl md:text-3xl mt-1.5 tracking-tight group-hover:text-brand-text transition-colors duration-300">
                         {p.title}
                       </h2>
                       <p className="mt-2 text-muted-foreground leading-relaxed max-w-lg">
@@ -90,7 +90,7 @@ export default function WorkPage() {
                         {p.tags.join("  ·  ")}
                       </p>
                     </div>
-                    <ArrowUpRight className="shrink-0 mt-1 w-6 h-6 text-muted-foreground transition-all duration-300 group-hover:text-[#fcbd1c] group-hover:translate-x-1 group-hover:-translate-y-1" />
+                    <ArrowUpRight className="shrink-0 mt-1 w-6 h-6 text-muted-foreground transition-all duration-300 group-hover:text-brand-text group-hover:translate-x-1 group-hover:-translate-y-1" />
                   </div>
                 </Link>
               </Reveal>

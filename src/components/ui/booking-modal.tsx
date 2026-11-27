@@ -75,11 +75,12 @@ function BookingForm({ onClose }: { onClose: () => void }) {
     };
 
     try {
-      await fetch("/api/contact", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
+      if (!res.ok) throw new Error(`Contact API ${res.status}`);
       toast({
         title: "Booking request sent!",
         description: "We'll confirm your slot within a few hours.",
@@ -109,7 +110,7 @@ function BookingForm({ onClose }: { onClose: () => void }) {
       />
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="text-sm font-medium text-[#ECECEC] mb-1.5 block">
+          <label className="text-sm font-medium text-foreground/80 mb-1.5 block">
             Name
           </label>
           <Input
@@ -120,7 +121,7 @@ function BookingForm({ onClose }: { onClose: () => void }) {
           />
         </div>
         <div>
-          <label className="text-sm font-medium text-[#ECECEC] mb-1.5 block">
+          <label className="text-sm font-medium text-foreground/80 mb-1.5 block">
             Email
           </label>
           <Input
@@ -134,14 +135,14 @@ function BookingForm({ onClose }: { onClose: () => void }) {
       </div>
 
       <div>
-        <label className="text-sm font-medium text-[#ECECEC] mb-1.5 block">
+        <label className="text-sm font-medium text-foreground/80 mb-1.5 block">
           Preferred time slot
         </label>
         <select
           name="slot"
           required
           defaultValue=""
-          className="w-full h-10 rounded-md border border-border/40 bg-background/60 px-3 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-[#fcbd1c]/50"
+          className="w-full h-10 rounded-md border border-border/40 bg-background/60 px-3 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-brand/50"
         >
           <option value="" disabled>
             Pick a time of day
@@ -155,7 +156,7 @@ function BookingForm({ onClose }: { onClose: () => void }) {
       </div>
 
       <div>
-        <label className="text-sm font-medium text-[#ECECEC] mb-1.5 block">
+        <label className="text-sm font-medium text-foreground/80 mb-1.5 block">
           What's your project about?
         </label>
         <Textarea
@@ -170,7 +171,7 @@ function BookingForm({ onClose }: { onClose: () => void }) {
       <Button
         type="submit"
         disabled={sending}
-        className="w-full bg-[#fcbd1c] text-black font-semibold border-0 h-11 mt-1"
+        className="w-full bg-brand text-black font-semibold border-0 h-11 mt-1"
       >
         {sending ? (
           <span className="w-4 h-4 border-2 border-black/30 border-t-black rounded-full animate-spin" />
@@ -259,8 +260,8 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
           onClick={(e) => e.stopPropagation()}
         >
               {/* Subtle gold glow top */}
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-gradient-to-r from-transparent via-[#fcbd1c]/60 to-transparent" />
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-16 bg-[#fcbd1c] opacity-[0.04] blur-2xl rounded-full" />
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-gradient-to-r from-transparent via-brand/60 to-transparent" />
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-16 bg-brand opacity-[0.04] blur-2xl rounded-full" />
 
               {/* Header */}
               <div className="relative px-6 pt-6 pb-5">
@@ -271,14 +272,14 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
                   <X className="w-4 h-4" />
                 </button>
 
-                <span className="text-xs font-mono text-[#fcbd1c] tracking-wider uppercase">
+                <span className="text-xs font-mono text-brand-text tracking-wider uppercase">
                   Free consultation
                 </span>
                 <h2 className="font-bold text-2xl mt-2 tracking-tight">
                   Let's talk about your{" "}
-                  <span className="text-[#fcbd1c]">project</span>
+                  <span className="text-brand-text">project</span>
                 </h2>
-                <p className="text-sm text-[#ECECEC] mt-1.5">
+                <p className="text-sm text-foreground/80 mt-1.5">
                   Book a free 30-minute call. No sales pitch, just honest
                   advice.
                 </p>
@@ -288,9 +289,9 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
                   {perks.map(({ icon: Icon, text }) => (
                     <div
                       key={text}
-                      className="flex items-center gap-1.5 text-xs text-[#ECECEC]"
+                      className="flex items-center gap-1.5 text-xs text-foreground/80"
                     >
-                      <Icon className="w-3.5 h-3.5 text-[#fcbd1c]" />
+                      <Icon className="w-3.5 h-3.5 text-brand-text" />
                       {text}
                     </div>
                   ))}

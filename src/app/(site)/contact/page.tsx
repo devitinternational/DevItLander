@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Contact from "@/components/contact";
-import FaqList from "@/components/faq-list";
-import PageHeader from "@/components/page-header";
+import Brief from "@/components/brief/brief";
+import { Sheet } from "@/components/sheet/primitives";
+import ContactChannels from "@/components/contact-channels";
 import { FAQS, SITE } from "@/lib/site";
 import { pageMeta, breadcrumbLd, faqLd, JsonLd } from "@/lib/seo";
 
@@ -32,24 +32,27 @@ export default function ContactPage() {
         ]}
       />
 
-      <PageHeader
-        eyebrow="Get in touch"
-        title="Ready When"
-        highlight="You Are"
-        crumbs={[
-          { name: "Home", path: "/" },
-          { name: "Contact", path: "/contact" },
-        ]}
-      />
+      <Sheet id="brief" number="A-500" title="Brief" tone="trace" labelledBy="brief-title" className="pt-[4.25rem] lg:pt-[4.75rem]">
+        <Brief heading="Tell us what you're building" />
+      </Sheet>
 
-      <Contact />
-
-      <section className="max-w-5xl mx-auto px-6 lg:px-8 pb-32">
-        <h2 className="font-display font-bold text-3xl md:text-4xl tracking-tight text-center mb-12">
-          Common <span className="text-[#fcbd1c]">questions</span>
-        </h2>
-        <FaqList faqs={FAQS} />
-      </section>
+      <Sheet number="A-501" title="Contact" labelledBy="channels-title">
+        <ContactChannels />
+        <div className="mt-16 border-t-[1.5px] rule-ink pt-10">
+          <h2 className="drawing-title text-[clamp(1.75rem,3.4vw,2.75rem)]">Before you write</h2>
+          <ol className="mt-8 grid gap-x-12 md:grid-cols-2">
+            {FAQS.map((f, i) => (
+              <li key={f.question} className="grid grid-cols-[2rem_1fr] border-b rule-hair py-5">
+                <span aria-hidden className="font-display font-extrabold text-muted-foreground">{i + 1}.</span>
+                <div>
+                  <h3 className="font-display text-lg font-bold leading-snug">{f.question}</h3>
+                  <p className="mt-1.5 leading-relaxed text-muted-foreground">{f.answer}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </Sheet>
     </>
   );
 }

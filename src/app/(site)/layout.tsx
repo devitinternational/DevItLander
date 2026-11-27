@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { type ReactNode } from "react";
 import "../globals.css";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Providers } from "@/components/providers";
 import SmoothScroller from "@/components/smooth-scroller";
 import SiteChrome from "@/components/site-chrome";
@@ -139,28 +141,28 @@ const websiteLd = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-palette={SITE.palette} suppressHydrationWarning>
       <head>
-        {/* Preload the two fonts on the critical render path — the Nohemi
-            display weight used by the hero headline (LCP) and the Geist body
-            sans. Cuts the swap flash and stabilises CLS. crossOrigin is
-            required so the preload matches the anonymous @font-face fetch. */}
+        {/* Preload the two faces on the critical path: Archivo is the only
+            face: drawing titles, annotations and body copy. crossOrigin must
+            match the anonymous @font-face fetch. */}
         <link
           rel="preload"
-          href="/fonts/Nohemi-ExtraBold.ttf"
-          as="font"
-          type="font/ttf"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preload"
-          href="/fonts/Geist-Variable.woff2"
+          href="/fonts/Archivo-Variable.woff2"
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"
         />
       </head>
       <body suppressHydrationWarning className="font-sans antialiased">
+        {/* Before paint: mark motion-allowed so decorative linework (stamps,
+            dimension lines, highlighter) starts in its pre-draw state instead
+            of flashing visible → hidden when SheetMotion wires up at idle. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion-ok')}catch(e){}`,
+          }}
+        />
         {/* Self-heal: a service worker from an earlier version of this site can
             cache stale JS/CSS chunks (wrong fonts, old layout, crashes). On load,
             unregister any SW, clear its caches, and if a SW was actually serving
@@ -186,6 +188,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <Footer />
           </SmoothScroller>
         </Providers>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

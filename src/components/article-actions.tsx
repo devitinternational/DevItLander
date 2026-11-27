@@ -13,7 +13,7 @@ import { SITE } from "@/lib/site";
  * analytics call if you ever want the numbers off-device.
  */
 const iconBtn =
-  "w-9 h-9 rounded-full border border-border/60 bg-white/[0.03] flex items-center justify-center text-muted-foreground hover:text-[#fcbd1c] hover:border-[#fcbd1c]/40 transition-colors";
+  "w-9 h-9 rounded-full border border-border/60 bg-white/[0.03] flex items-center justify-center text-muted-foreground hover:text-brand-text hover:border-brand/40 transition-colors";
 
 export default function ArticleActions({ slug, title }: { slug: string; title: string }) {
   const [vote, setVote] = useState<"yes" | "no" | null>(null);
@@ -53,7 +53,7 @@ export default function ArticleActions({ slug, title }: { slug: string; title: s
             <span className="text-sm text-foreground">Was this article helpful?</span>
             <button
               onClick={() => cast("yes")}
-              className="px-4 py-1.5 text-sm rounded-full border border-[#fcbd1c]/50 text-[#fcbd1c] hover:bg-[#fcbd1c]/10 transition-colors"
+              className="px-4 py-1.5 text-sm rounded-full border border-brand/50 text-brand-text hover:bg-brand/10 transition-colors"
             >
               Yes
             </button>
@@ -106,7 +106,7 @@ export default function ArticleActions({ slug, title }: { slug: string; title: s
           <FaLinkedinIn className="w-3.5 h-3.5" />
         </a>
         <button onClick={copy} aria-label="Copy link" className={iconBtn}>
-          {copied ? <Check className="w-4 h-4 text-[#fcbd1c]" /> : <Link2 className="w-4 h-4" />}
+          {copied ? <Check className="w-4 h-4 text-brand-text" /> : <Link2 className="w-4 h-4" />}
         </button>
       </div>
     </div>

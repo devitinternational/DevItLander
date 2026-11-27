@@ -128,7 +128,7 @@ export default async function PostPage({
 
       <article className="max-w-2xl mx-auto px-6 lg:px-8 pb-24">
         {/* Answer-first lede — the snippet engines lift. */}
-        <p className="text-xl text-foreground leading-relaxed border-l-2 border-[#fcbd1c] pl-6">
+        <p className="text-xl text-foreground leading-relaxed border-l-2 border-brand pl-6">
           {meta.lede}
         </p>
 
@@ -136,11 +136,11 @@ export default async function PostPage({
           {meta.author ? (
             <>
               <span>by {meta.author}</span>
-              <span className="text-[#fcbd1c]/50">·</span>
+              <span className="text-brand-text/50">·</span>
             </>
           ) : null}
           <time dateTime={meta.date}>{formatDate(meta.date)}</time>
-          <span className="text-[#fcbd1c]/50">·</span>
+          <span className="text-brand-text/50">·</span>
           <span>{meta.readingTime} read</span>
         </div>
 
@@ -157,7 +157,7 @@ export default async function PostPage({
               {meta.faqs.map((f) => (
                 <div key={f.question}>
                   <dt className="font-display font-semibold text-xl tracking-tight">{f.question}</dt>
-                  <dd className="mt-3 text-lg text-[#ECECEC] leading-relaxed">{f.answer}</dd>
+                  <dd className="mt-3 text-lg text-foreground/80 leading-relaxed">{f.answer}</dd>
                 </div>
               ))}
             </dl>
@@ -174,7 +174,7 @@ export default async function PostPage({
                     href={`/blogs/${r.slug}`}
                     className="group block transition-transform duration-300 hover:translate-x-1"
                   >
-                    <span className="font-display font-semibold text-lg group-hover:text-[#fcbd1c] transition-colors">
+                    <span className="font-display font-semibold text-lg group-hover:text-brand-text transition-colors">
                       {r.title}
                     </span>
                     <span className="block text-sm text-muted-foreground mt-1">{r.description}</span>
@@ -194,7 +194,7 @@ export default async function PostPage({
         <div className="mt-16 pt-8 border-t border-border/40">
           <Link
             href="/blogs"
-            className="inline-flex items-center gap-2 text-[#fcbd1c] hover:underline underline-offset-4"
+            className="inline-flex items-center gap-2 text-brand-text hover:underline underline-offset-4"
           >
             <ArrowLeft className="w-4 h-4" />
             All blogs

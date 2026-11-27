@@ -57,16 +57,16 @@ function FAQItem({
       >
         <span
           aria-hidden="true"
-          className="shrink-0 w-8 font-mono text-sm text-[#fcbd1c]/30 group-hover:text-[#fcbd1c]/70 transition-colors tabular-nums"
+          className="shrink-0 w-8 font-mono text-sm text-brand-text/30 group-hover:text-brand-text/70 transition-colors tabular-nums"
         >
           {String(index + 1).padStart(2, "0")}
         </span>
-        <span className="flex-1 font-display font-semibold text-base md:text-lg text-foreground leading-snug group-hover:text-[#fcbd1c] transition-colors duration-200">
+        <span className="flex-1 font-display font-semibold text-base md:text-lg text-foreground leading-snug group-hover:text-brand-text transition-colors duration-200">
           {faq.question}
         </span>
         <span className="shrink-0 w-7 h-7 flex items-center justify-center">
           <span ref={icon} className="flex">
-            <Plus className="w-4 h-4 text-[#fcbd1c]" />
+            <Plus className="w-4 h-4 text-brand-text" />
           </span>
         </span>
       </button>
@@ -112,7 +112,7 @@ export default function FAQ() {
     <section id="faq" className="relative pt-20 pb-32" data-testid="section-faq">
       <DrawDivider />
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] rounded-full bg-[#fcbd1c]/4 blur-[120px]" />
+        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] rounded-full bg-brand/[0.04] blur-[120px]" />
       </div>
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -125,7 +125,7 @@ export default function FAQ() {
               className="font-display font-[800] text-4xl md:text-6xl mt-4 tracking-[0.01em] leading-[1.05]"
               data-testid="text-faq-title"
             >
-              Got <span className="text-[#fcbd1c]">Questions?</span>
+              Got <span className="text-brand-text">Questions?</span>
             </h2>
             <p className="mt-6 text-[16px] lg:text-[18px] text-muted-foreground max-w-sm font-body">
               The things every client asks before we start, answered straight.
@@ -134,7 +134,7 @@ export default function FAQ() {
               Anything else?{" "}
               <button
                 onClick={onBookDemoClick}
-                className="text-[#fcbd1c] underline underline-offset-4 hover:opacity-80 transition-opacity duration-150 font-medium"
+                className="text-brand-text underline underline-offset-4 hover:opacity-80 transition-opacity duration-150 font-medium"
               >
                 Send an email
               </button>

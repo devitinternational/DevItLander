@@ -16,20 +16,20 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <section className="relative min-h-[80vh] flex items-center justify-center overflow-hidden px-6">
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-[#fcbd1c] rounded-full opacity-[0.05] blur-[120px] pointer-events-none" />
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-brand rounded-full opacity-[0.05] blur-[120px] pointer-events-none" />
       <div className="relative text-center max-w-xl">
-        <span className="font-mono text-sm text-[#fcbd1c] tracking-wider uppercase">
+        <span className="font-mono text-sm text-brand-text tracking-wider uppercase">
           Error 404
         </span>
         <h1 className="font-display font-bold text-6xl md:text-8xl tracking-tighter mt-4">
-          Lost the <span className="text-[#fcbd1c]">thread</span>
+          Lost the <span className="text-brand-text">thread</span>
         </h1>
-        <p className="mt-6 text-lg text-[#ECECEC]">
+        <p className="mt-6 text-lg text-foreground/80">
           This page doesn&apos;t exist or has moved. Let&apos;s get you back to something useful.
         </p>
 
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Button asChild size="lg" className="bg-[#fcbd1c] border-0 text-black font-semibold">
+          <Button asChild size="lg" className="bg-brand border-0 text-black font-semibold">
             <Link href="/">
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back home
@@ -44,7 +44,7 @@ export default function NotFound() {
           <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
             {NAV_LINKS.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="hover:text-[#fcbd1c] transition-colors">
+                <Link href={l.href} className="hover:text-brand-text transition-colors">
                   {l.label}
                 </Link>
               </li>

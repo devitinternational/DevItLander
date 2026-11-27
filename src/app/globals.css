@@ -2,7 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Editorial-contrast type system — all genuinely free / commercially licensed,
+/* Type system (2026-11 revamp: Archivo only; Nohemi/Fraunces/Geist retired).
+   Former notes kept for history: editorial-contrast type system — all genuinely free / commercially licensed,
    self-hosted from /public/fonts. Four voices:
      · Nohemi     — heavy geometric DISPLAY (headlines, hero, section titles)
      · Fraunces   — variable SERIF accent (pull-quotes, eyebrows, italics)
@@ -12,64 +13,82 @@
    Fraunces are SIL OFL. No trial fonts, no watermark glyphs — digits/symbols
    render natively, so the old Space-Grotesk unicode-range hack is gone. */
 
-/* ── Nohemi (display / headings) — TTF, universally supported ── */
+/* ── Archivo (display + annotations) — variable wdth 62–125, wght 100–900, OFL.
+   Expanded weights set drawing titles; condensed widths set annotations,
+   title-block labels and dimension text. ───────────────────────────── */
 @font-face {
-  font-family: "Nohemi";
-  src: url("/fonts/Nohemi-Medium.ttf") format("truetype");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Nohemi";
-  src: url("/fonts/Nohemi-ExtraBold.ttf") format("truetype");
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Nohemi";
-  src: url("/fonts/Nohemi-Black.ttf") format("truetype");
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* ── Fraunces (serif accent) — variable, optical, OFL ───────── */
-@font-face {
-  font-family: "Fraunces";
-  src: url("/fonts/Fraunces-Variable.woff2") format("woff2");
-  font-weight: 300 900;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Fraunces";
-  src: url("/fonts/Fraunces-Italic-Variable.woff2") format("woff2");
-  font-weight: 300 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-/* ── Geist (body) — variable, OFL ──────────────────────────── */
-@font-face {
-  font-family: "Geist";
-  src: url("/fonts/Geist-Variable.woff2") format("woff2");
+  font-family: "Archivo";
+  src: url("/fonts/Archivo-Variable.woff2") format("woff2-variations"),
+       url("/fonts/Archivo-Variable.woff2") format("woff2");
   font-weight: 100 900;
+  font-stretch: 62% 125%;
   font-style: normal;
   font-display: swap;
 }
 
-/* ── Geist Mono (labels / numbers) — variable, OFL ─────────── */
-@font-face {
-  font-family: "Geist Mono";
-  src: url("/fonts/GeistMono-Variable.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
+/* Geist and Geist Mono retired (2026-11): Archivo carries body copy too. */
+
+/* Palette switch. <html data-palette> comes from SITE.palette in src/lib/site.ts.
+   :root holds the "classic" scheme (near-black + #fcbd1c, 2026). Other palettes
+   override these tokens under their own [data-palette] selector, so switching
+   back is one config change. Components use bg-brand / text-brand, never hex. */
+:root,
+[data-palette="classic"] {
+  --brand: 252 189 28;
+  --brand-ink: 10 10 10;
+  --brand-text: 252 189 28;
+  --redline: 255 107 82;
+  --dim: 120 160 255;
+  color-scheme: dark;
 }
 
-/* LIGHT MODE - Dark theme by default for DevIt */
+
+/* "v2" — the Drawing Set palette (2026-11). Cool plotter-bond sheet, technical
+   pen ink, canary trace/highlighter, revision red, dimension blue. Yellow is a
+   FILL only (contrast 1.6:1 on the sheet); accent text uses --brand-text. */
+:root[data-palette="v2"] {
+  color-scheme: light;
+  --brand: 252 189 28;
+  --brand-ink: 20 22 25;
+  --brand-text: 138 93 0;
+  --redline: 196 48 31;
+  --dim: 43 89 195;
+  --button-outline: rgba(20, 22, 25, .14);
+  --badge-outline: rgba(20, 22, 25, .08);
+  --elevate-1: rgba(20, 22, 25, .035);
+  --elevate-2: rgba(20, 22, 25, .07);
+  --background: 75 13% 94%;
+  --foreground: 216 11% 9%;
+  --border: 86 6% 79%;
+  --card: 80 18% 97%;
+  --card-foreground: 216 11% 9%;
+  --card-border: 86 6% 79%;
+  --popover: 80 18% 97%;
+  --popover-foreground: 216 11% 9%;
+  --popover-border: 86 6% 79%;
+  --primary: 216 11% 9%;
+  --primary-foreground: 75 13% 94%;
+  --secondary: 80 11% 89%;
+  --secondary-foreground: 216 11% 9%;
+  --muted: 80 11% 89%;
+  --muted-foreground: 215 7% 34%;
+  --accent: 43 97% 55%;
+  --accent-foreground: 216 11% 9%;
+  --destructive: 5 68% 45%;
+  --destructive-foreground: 0 0% 100%;
+  --input: 87 4% 48%;
+  --ring: 222 64% 47%;
+  --sidebar: 80 18% 97%;
+  --sidebar-foreground: 216 11% 9%;
+  --sidebar-border: 86 6% 79%;
+  --sidebar-primary: 216 11% 9%;
+  --sidebar-primary-foreground: 75 13% 94%;
+  --sidebar-accent: 80 11% 89%;
+  --sidebar-accent-foreground: 216 11% 9%;
+  --sidebar-ring: 222 64% 47%;
+}
+
+/* Classic (dark) base tokens — also the default when no palette is set. */
 :root {
   --button-outline: rgba(255, 255, 255, .10);
   --badge-outline: rgba(255, 255, 255, .05);
@@ -110,10 +129,10 @@
   --chart-3: 0 0% 70%;
   --chart-4: 55 80% 40%;
   --chart-5: 45 90% 40%;
-  --font-sans: 'Geist', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --font-display: 'Nohemi', system-ui, sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: 'Archivo', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Archivo', system-ui, sans-serif;
+  --font-display: 'Archivo', system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --radius: .5rem;
   --shadow-2xs: 0px 2px 0px 0px hsl(0 0% 0% / 0.00);
   --shadow-xs: 0px 2px 0px 0px hsl(0 0% 0% / 0.00);
@@ -139,39 +158,43 @@
 
   html, body {
     @apply font-sans antialiased bg-background text-foreground;
-
-    /* Hide scrollbar for Chrome, Safari, Brave and Opera */
-    &::-webkit-scrollbar {
-      display: none !important;
-      width: 0 !important;
-      height: 0 !important;
-    }
-    /* Hide scrollbar for IE, Edge and Firefox */
-    scrollbar-width: none !important;
-    -ms-overflow-style: none !important;
   }
 
-  /* Extra assurance for the root element */
-  :root {
-    scrollbar-width: none !important;
+  html, body { overflow-x: clip; }
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--foreground) / 0.35) transparent;
+    -webkit-tap-highlight-color: transparent;
   }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--foreground) / 0.3);
+    border: 3px solid hsl(var(--background));
+    border-radius: 0;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: hsl(var(--foreground) / 0.55); }
+
+  body {
+    caret-color: rgb(var(--dim));
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* One focus treatment everywhere: a dimension-blue ring offset off the ink. */
+  :focus-visible {
+    outline: 2px solid rgb(var(--dim));
+    outline-offset: 3px;
+  }
+
+  a { text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
 
   ::selection {
-    background: hsl(60 100% 50% / 0.3);
-    color: black;
+    background: rgb(var(--brand) / 0.85);
+    color: rgb(var(--brand-ink));
   }
 }
 
 @layer utilities {
-  /* Nohemi (display) is a tight geometric face — negative letter-spacing
-     collides the glyphs. Neutralise any tracking-tight/tighter applied to
-     display headings site-wide (higher specificity wins over the single
-     utility class, so no per-file edits needed). */
-  .font-display.tracking-tight,
-  .font-display.tracking-tighter {
-    letter-spacing: 0.01em;
-  }
-
   /* Anchor landings clear the fixed navbar on the non-smoother
      (reduced-motion) path; ScrollSmoother jumps pass an offset instead. */
   section[id] {
@@ -208,12 +231,6 @@
     inset: -1px;
   }
 
-  .text-gradient {
-    background: linear-gradient(135deg, #fcbd1c, #fcbd1c);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
 
   .glow-orange {
     box-shadow: 0 0 40px hsl(60 100% 50% / 0.15), 0 0 80px hsl(60 100% 50% / 0.08);
@@ -242,4 +259,169 @@
       transform: translateY(0);
     }
   }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Drawing Set components (2026-11). The page is a set of drawing sheets:
+   ink linework on plotter bond, canary trace as the markup layer, revision
+   red for stamps and clouds, dimension blue for measurements.
+   ───────────────────────────────────────────────────────────────────────── */
+@layer components {
+  /* Annotation lettering: title-block labels, dimension text, callouts. */
+  .annot {
+    font-family: var(--font-display);
+    font-stretch: 72%;
+    font-weight: 600;
+    font-size: 0.6875rem;
+    line-height: 1.2;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  /* Drawing titles (H1/H2). Archivo expanded, heavy, tight. */
+  .drawing-title {
+    font-family: var(--font-display);
+    font-stretch: 112%;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+
+  /* Highlighter markup. Full by default (no-JS); SheetMotion sweeps it in. */
+  .mark {
+    background-image: linear-gradient(
+      100deg,
+      transparent 0.4em,
+      rgb(var(--brand) / 0.92) 0.5em,
+      rgb(var(--brand) / 0.92) calc(100% - 0.35em),
+      transparent calc(100% - 0.25em)
+    );
+    background-repeat: no-repeat;
+    background-size: 100% 0.62em;
+    background-position: 0 78%;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding: 0 0.08em;
+    margin: 0 -0.08em;
+  }
+  .classic .mark, [data-palette="classic"] .mark {
+    background-image: none;
+    color: rgb(var(--brand));
+  }
+
+  /* Pre-draw state for decorative linework (only when JS stamped motion-ok). */
+  .motion-ok [data-stamp] { visibility: hidden; }
+  .motion-ok [data-dim] .dim-line { transform: scale(0); }
+  .motion-ok [data-mark] { background-size: 0% 0.62em; }
+
+  /* Rubber stamp: revision red, double rule, slight rotation. */
+  .stamp {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15em;
+    padding: 0.35em 0.7em;
+    border: 2px solid rgb(var(--redline));
+    outline: 1px solid rgb(var(--redline));
+    outline-offset: 2px;
+    color: rgb(var(--redline));
+    font-family: var(--font-display);
+    font-stretch: 80%;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1;
+    transform: rotate(-6deg);
+    mix-blend-mode: multiply;
+  }
+  [data-palette="classic"] .stamp { mix-blend-mode: normal; }
+
+  /* Hairline linework helpers. */
+  .rule-ink { border-color: hsl(var(--foreground) / 0.85); }
+  .rule-hair { border-color: hsl(var(--foreground) / 0.18); }
+
+  /* Section-cut hatch (45° lines) for filled regions in drawings. */
+  .hatch {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      hsl(var(--foreground) / 0.16) 0 1px,
+      transparent 1px 7px
+    );
+  }
+
+  /* Buttons. Square corners, ink outline; primary is a canary trace fill. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    min-height: 2.875rem;
+    padding: 0 1.25rem;
+    font-family: var(--font-display);
+    font-stretch: 100%;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    letter-spacing: -0.005em;
+    border: 1.5px solid hsl(var(--foreground));
+    border-radius: 2px;
+    transition: background-color 160ms cubic-bezier(0.23, 1, 0.32, 1),
+      color 160ms cubic-bezier(0.23, 1, 0.32, 1),
+      transform 120ms cubic-bezier(0.23, 1, 0.32, 1),
+      box-shadow 160ms cubic-bezier(0.23, 1, 0.32, 1);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+  .btn-trace {
+    background: rgb(var(--brand));
+    color: rgb(var(--brand-ink));
+    box-shadow: 0 1px 0 hsl(var(--foreground)), 0 6px 14px -8px hsl(var(--foreground) / 0.45);
+  }
+  .btn-trace:hover { background: rgb(var(--brand) / 0.82); }
+  .btn-ink { background: hsl(var(--foreground)); color: hsl(var(--background)); }
+  .btn-ink:hover { background: hsl(var(--foreground) / 0.85); }
+  .btn-line { background: transparent; color: hsl(var(--foreground)); }
+  .btn-line:hover { background: hsl(var(--foreground) / 0.06); }
+
+  /* Chips (brief step 1, filters). */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    min-height: 2.75rem;
+    padding: 0 0.95rem;
+    border: 1.5px solid hsl(var(--foreground) / 0.8);
+    border-radius: 2px;
+    background: hsl(var(--card));
+    font-weight: 600;
+    font-size: 0.9375rem;
+    transition: background-color 140ms cubic-bezier(0.23, 1, 0.32, 1), border-color 140ms;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .chip:hover { background: rgb(var(--brand) / 0.35); }
+  .chip[aria-pressed="true"], .chip[aria-checked="true"], .chip[data-state="on"] {
+    background: rgb(var(--brand));
+    border-color: hsl(var(--foreground));
+    color: rgb(var(--brand-ink));
+  }
+
+  /* Form fields drawn as title-block cells. */
+  .field {
+    width: 100%;
+    min-height: 2.875rem;
+    padding: 0.7rem 0.85rem;
+    background: hsl(var(--card));
+    border: 1.5px solid hsl(var(--input));
+    border-radius: 2px;
+    font-size: 1rem;
+    color: hsl(var(--foreground));
+    transition: border-color 140ms;
+  }
+  .field::placeholder { color: hsl(var(--muted-foreground) / 0.85); }
+  .field:hover { border-color: hsl(var(--foreground) / 0.7); }
+  .field:focus-visible { outline: 2px solid rgb(var(--dim)); outline-offset: 1px; border-color: hsl(var(--foreground)); }
+  .field[aria-invalid="true"] { border-color: rgb(var(--redline)); }
 }

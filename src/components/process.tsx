@@ -71,7 +71,7 @@ export default function Process() {
               className="font-display font-[800] text-4xl md:text-6xl lg:text-7xl tracking-[0.01em] leading-[1.05]"
               data-testid="text-process-title"
             >
-              The <span className="text-[#fcbd1c]">Playbook</span>
+              The <span className="text-brand-text">Playbook</span>
             </h2>
             <p className="text-lg text-muted-foreground max-w-md lg:text-right">
               Four steps, no surprises. You always know what is happening and
@@ -82,7 +82,7 @@ export default function Process() {
           <span className="hidden lg:block relative mt-10 h-px w-full bg-border/60 overflow-hidden">
             <span
               ref={progress}
-              className="absolute inset-0 bg-[#fcbd1c] origin-left"
+              className="absolute inset-0 bg-brand origin-left"
               style={{ transform: "scaleX(0)" }}
             />
           </span>

@@ -76,7 +76,7 @@ export default async function ServiceDetailPage({
       <section className="max-w-3xl mx-auto px-6 lg:px-8 pb-20">
         <div className="space-y-5">
           {service.overview.map((p, i) => (
-            <p key={i} className="text-lg text-[#ECECEC] leading-relaxed">
+            <p key={i} className="text-lg text-foreground/80 leading-relaxed">
               {p}
             </p>
           ))}
@@ -92,10 +92,10 @@ export default async function ServiceDetailPage({
             <ul className="mt-8 space-y-4">
               {service.capabilities.map((c) => (
                 <li key={c} className="flex items-start gap-3">
-                  <span className="mt-1 w-5 h-5 rounded-md bg-[#fcbd1c]/15 flex items-center justify-center flex-shrink-0">
-                    <Check className="w-3 h-3 text-[#fcbd1c]" />
+                  <span className="mt-1 w-5 h-5 rounded-md bg-brand/15 flex items-center justify-center flex-shrink-0">
+                    <Check className="w-3 h-3 text-brand-text" />
                   </span>
-                  <span className="text-[#ECECEC]">{c}</span>
+                  <span className="text-foreground/80">{c}</span>
                 </li>
               ))}
             </ul>
@@ -109,7 +109,7 @@ export default async function ServiceDetailPage({
               {service.outcomes.map((o) => (
                 <li
                   key={o}
-                  className="rounded-xl border border-border/50 bg-card/40 p-5 text-[#ECECEC]"
+                  className="rounded-xl border border-border/50 bg-card/40 p-5 text-foreground/80"
                 >
                   {o}
                 </li>
@@ -119,7 +119,7 @@ export default async function ServiceDetailPage({
               {service.deliverables.map((d) => (
                 <span
                   key={d}
-                  className="text-xs font-mono px-2.5 py-1 rounded-md bg-[#fcbd1c]/10 border border-[#fcbd1c]/20 text-[#fcbd1c]"
+                  className="text-xs font-mono px-2.5 py-1 rounded-md bg-brand/10 border border-brand/20 text-brand-text"
                 >
                   {d}
                 </span>
@@ -131,7 +131,7 @@ export default async function ServiceDetailPage({
 
       <section className="max-w-5xl mx-auto px-6 lg:px-8 pb-24">
         <h2 className="font-display font-bold text-3xl md:text-4xl tracking-tight text-center mb-12">
-          Questions about <span className="text-[#fcbd1c]">{service.title}</span>
+          Questions about <span className="text-brand-text">{service.title}</span>
         </h2>
         <FaqList faqs={service.faqs} />
       </section>
@@ -148,7 +148,7 @@ export default async function ServiceDetailPage({
                   href={`/blogs/${p.slug}`}
                   className="group block py-6 transition-transform duration-300 hover:translate-x-1"
                 >
-                  <span className="font-display font-semibold text-lg group-hover:text-[#fcbd1c] transition-colors">
+                  <span className="font-display font-semibold text-lg group-hover:text-brand-text transition-colors">
                     {p.title}
                   </span>
                   <span className="block text-sm text-muted-foreground mt-1">{p.description}</span>
@@ -166,7 +166,7 @@ export default async function ServiceDetailPage({
             <Link
               key={s.slug}
               href={`/services/${s.slug}`}
-              className="inline-flex items-center gap-1 text-[#fcbd1c] hover:underline underline-offset-4"
+              className="inline-flex items-center gap-1 text-brand-text hover:underline underline-offset-4"
             >
               {s.title}
               <ArrowRight className="w-3 h-3" />

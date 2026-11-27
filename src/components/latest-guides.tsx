@@ -26,7 +26,7 @@ export default async function LatestGuides({ limit = 4 }: { limit?: number }) {
               id="guides-title"
               className="font-display font-[800] text-4xl md:text-6xl mt-4 tracking-[0.01em] leading-[1.05]"
             >
-              Read Before You <span className="text-[#fcbd1c]">Build</span>
+              Read Before You <span className="text-brand-text">Build</span>
             </h2>
             <p className="mt-6 text-[16px] lg:text-[18px] text-muted-foreground max-w-sm font-body">
               Plain answers on planning, building and growing websites and apps, written by the
@@ -35,7 +35,7 @@ export default async function LatestGuides({ limit = 4 }: { limit?: number }) {
             <p className="mt-8 text-sm">
               <Link
                 href="/blogs"
-                className="text-[#fcbd1c] underline underline-offset-4 hover:opacity-80 transition-opacity duration-150 font-medium"
+                className="text-brand-text underline underline-offset-4 hover:opacity-80 transition-opacity duration-150 font-medium"
               >
                 All blogs
               </Link>
@@ -50,12 +50,12 @@ export default async function LatestGuides({ limit = 4 }: { limit?: number }) {
                 className="group flex items-start justify-between gap-6 py-7 border-b border-border/40 transition-transform duration-300 hover:translate-x-1"
               >
                 <span>
-                  <span className="block font-display font-semibold text-xl md:text-2xl tracking-tight group-hover:text-[#fcbd1c] transition-colors">
+                  <span className="block font-display font-semibold text-xl md:text-2xl tracking-tight group-hover:text-brand-text transition-colors">
                     {p.title}
                   </span>
                   <span className="block mt-2 text-muted-foreground leading-relaxed">{p.description}</span>
                 </span>
-                <ArrowUpRight className="w-5 h-5 mt-1 shrink-0 text-muted-foreground group-hover:text-[#fcbd1c] transition-colors" />
+                <ArrowUpRight className="w-5 h-5 mt-1 shrink-0 text-muted-foreground group-hover:text-brand-text transition-colors" />
               </Link>
             ))}
           </Reveal>

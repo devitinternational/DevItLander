@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
+import "@/lib/gsap-plugins";
 
 /**
  * A hand-drawn underline/rule that strokes itself in via DrawSVG when it scrolls
@@ -10,7 +11,7 @@ import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
  */
 export default function DrawRule({
   className = "",
-  color = "#fcbd1c",
+  color = "rgb(var(--brand))",
   strokeWidth = 4,
   delay = 0.2,
   duration = 0.7,
@@ -55,7 +56,7 @@ export default function DrawRule({
     >
       <path
         d="M2 8C42 3 92 3 132 6C172 9 232 9 298 4"
-        stroke={color}
+        style={{ stroke: color }}
         strokeWidth={strokeWidth}
         strokeLinecap="round"
       />

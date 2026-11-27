@@ -31,7 +31,8 @@ Source of truth is `src/lib/site.ts`. If it changes, it wins over this file. Any
 | `klinik-mediviron` | Clinic website, Taman Semarak, Nilai. Part of the Mediviron network | Malaysia |
 | `the-cradle` | Montessori school website (thecradle.co.in) | India |
 | `devit-learn` | Project-based developer internship platform with verifiable certificates | Both |
-| `duebox` | Operations platform for tuition centres: billing, attendance, WhatsApp updates | Malaysia |
+| `duebox` | Operations platform for tuition centres: billing, UPI payments, attendance, WhatsApp updates, GST e-invoicing (duebox.in) | India |
+| `karao` | Errands marketplace: verified Taskers stand in queues, check on flats, collect forms. English + Kannada (karao.in) | Bengaluru, India |
 | `sedge` | ESG compliance tool turning bills into a Simplified ESG Disclosure Guide pack for SMEs | Malaysia |
 
 Describe these only as the case study pages do. No invented metrics ("increased bookings by 40%").

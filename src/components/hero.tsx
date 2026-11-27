@@ -75,7 +75,7 @@ export default function Hero() {
                   Without
                 </span>
               </span>
-              <span className="block font-[900] text-[#fcbd1c]">
+              <span className="block font-[900] text-brand-text">
                 <TextRotate
                   texts={["Limits", "Excuses", "Rework"]}
                   rotationInterval={3600}
@@ -112,7 +112,7 @@ export default function Hero() {
               <Button
                 size="lg"
                 onClick={() => scrollToSection("#contact")}
-                className="bg-[#fcbd1c] border-0 text-black font-semibold text-base px-8"
+                className="bg-brand border-0 text-black font-semibold text-base px-8"
                 data-testid="button-hero-start"
               >
                 Start a project
@@ -140,7 +140,7 @@ export default function Hero() {
       >
         Scroll
         <span className="relative h-10 w-px bg-border overflow-hidden">
-          <span className="absolute inset-x-0 top-0 h-4 bg-[#fcbd1c] animate-scroll-cue" />
+          <span className="absolute inset-x-0 top-0 h-4 bg-brand animate-scroll-cue" />
         </span>
       </div>
     </section>

@@ -35,7 +35,7 @@ const EASE_MAP: Record<string, string> = {
 export default function StaggeredCountdown({
   targetNumber = "1234",
   duration = 2,
-  color = "#fcbd1c",
+  color = "rgb(var(--brand))",
   prefix = "",
   suffix = "",
   prefixColor,

@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, useGSAP, SplitText, prefersReducedMotion } from "@/lib/gsap";
+import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
+import { SplitText } from "@/lib/gsap-plugins";
 
 /**
  * GSAP scroll-reveal wrapper. Animates the element (or its direct children when

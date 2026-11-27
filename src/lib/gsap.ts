@@ -9,20 +9,12 @@
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ScrollSmoother } from "gsap/ScrollSmoother";
-import { SplitText } from "gsap/SplitText";
-import { Flip } from "gsap/Flip";
-import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
+import type Lenis from "lenis";
 
 if (typeof window !== "undefined") {
-  gsap.registerPlugin(
-    useGSAP,
-    ScrollTrigger,
-    ScrollSmoother,
-    SplitText,
-    Flip,
-    DrawSVGPlugin
-  );
+  // Core + ScrollTrigger only. SplitText / DrawSVG live in gsap-plugins.ts so
+  // pages that never use them never download them.
+  gsap.registerPlugin(useGSAP, ScrollTrigger);
 }
 
 /** True when the user asked for reduced motion — gate every non-essential tween on this. */
@@ -34,30 +26,57 @@ export function prefersReducedMotion(): boolean {
 }
 
 /**
- * Scroll to an in-page target through ScrollSmoother when it's active.
- * Native scrollIntoView fights the smoother's transform (content can arrive
- * with its ScrollTriggers unfired, leaving sections invisible), so every
- * anchor jump must go through here. `offsetY` clears the fixed navbar.
+ * The single Lenis instance (created in SmoothScroller). Lenis drives native
+ * window scroll, so CSS sticky, anchors, find-in-page and ScrollTrigger all
+ * behave normally. Null under reduced motion or before mount.
  */
-export function scrollToSection(target: string | Element, offsetY = 110) {
-  const el =
-    typeof target === "string" ? document.querySelector(target) : target;
+let lenisInstance: Lenis | null = null;
+export function setLenis(instance: Lenis | null) {
+  lenisInstance = instance;
+}
+export function getLenis(): Lenis | null {
+  return lenisInstance;
+}
+
+/**
+ * Scroll to an in-page target (selector, element or y offset). Goes through
+ * Lenis when active so the jump eases instead of fighting the smoothing.
+ * `offsetY` clears the fixed navbar.
+ */
+export function scrollToSection(target: string | Element | number, offsetY = 96) {
+  if (typeof target === "number") {
+    if (lenisInstance) lenisInstance.scrollTo(target);
+    else window.scrollTo({ top: target, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+    return;
+  }
+  const el = typeof target === "string" ? document.querySelector(target) : target;
   if (!el) return;
-  const smoother = ScrollSmoother.get();
-  if (smoother) {
-    smoother.scrollTo(el, true, `top ${offsetY}px`);
+  if (lenisInstance) {
+    lenisInstance.scrollTo(el as HTMLElement, { offset: -offsetY });
   } else {
     const y = el.getBoundingClientRect().top + window.scrollY - offsetY;
-    window.scrollTo({ top: y, behavior: "smooth" });
+    window.scrollTo({ top: y, behavior: prefersReducedMotion() ? "auto" : "smooth" });
   }
+}
+
+/** Run after the browser is idle (or after `timeout` ms), so motion setup
+ *  never competes with hydration and first input. Returns a cancel fn. */
+export function onIdle(cb: () => void, timeout = 1200): () => void {
+  if (typeof window === "undefined") return () => {};
+  const w = window as Window & {
+    requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number;
+    cancelIdleCallback?: (id: number) => void;
+  };
+  if (w.requestIdleCallback) {
+    const id = w.requestIdleCallback(cb, { timeout });
+    return () => w.cancelIdleCallback?.(id);
+  }
+  const id = window.setTimeout(cb, 200);
+  return () => window.clearTimeout(id);
 }
 
 export {
   gsap,
   useGSAP,
   ScrollTrigger,
-  ScrollSmoother,
-  SplitText,
-  Flip,
-  DrawSVGPlugin,
 };

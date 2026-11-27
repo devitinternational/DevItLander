@@ -42,7 +42,7 @@ export default function Marquee() {
           <span className="font-mono text-xs md:text-sm uppercase tracking-[0.25em] text-muted-foreground whitespace-nowrap">
             {item}
           </span>
-          <span className="mx-6 md:mx-10 text-[#fcbd1c]/60 text-[10px]" aria-hidden="true">
+          <span className="mx-6 md:mx-10 text-brand-text/60 text-[10px]" aria-hidden="true">
             ✦
           </span>
         </span>
