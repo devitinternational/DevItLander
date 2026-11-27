@@ -377,7 +377,7 @@
   .btn-trace {
     background: rgb(var(--brand));
     color: rgb(var(--brand-ink));
-    box-shadow: 0 1px 0 hsl(var(--foreground)), 0 6px 14px -8px hsl(var(--foreground) / 0.45);
+    box-shadow: 0 6px 14px -8px hsl(var(--foreground) / 0.45);
   }
   .btn-trace:hover { background: rgb(var(--brand) / 0.82); }
   .btn-ink { background: hsl(var(--foreground)); color: hsl(var(--background)); }

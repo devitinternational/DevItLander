@@ -1,0 +1,544 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T07:36:43.241Z",
+  "title": "Design System: DevIt International",
+  "extensions": {
+    "colorMeta": {
+      "trace-canary": {
+        "role": "primary",
+        "displayName": "Canary Trace",
+        "canonical": "oklch(83.4% 0.166 83.4)",
+        "tonalRamp": [
+          "oklch(15% 0.166 83.4)",
+          "oklch(26% 0.166 83.4)",
+          "oklch(38% 0.166 83.4)",
+          "oklch(50% 0.166 83.4)",
+          "oklch(62% 0.166 83.4)",
+          "oklch(74% 0.166 83.4)",
+          "oklch(85% 0.166 83.4)",
+          "oklch(95% 0.166 83.4)"
+        ]
+      },
+      "trace-amber-text": {
+        "role": "primary",
+        "displayName": "Trace Amber Text",
+        "canonical": "oklch(51.4% 0.108 76.1)",
+        "tonalRamp": [
+          "oklch(15% 0.108 76.1)",
+          "oklch(26% 0.108 76.1)",
+          "oklch(38% 0.108 76.1)",
+          "oklch(50% 0.108 76.1)",
+          "oklch(62% 0.108 76.1)",
+          "oklch(74% 0.108 76.1)",
+          "oklch(85% 0.108 76.1)",
+          "oklch(95% 0.108 76.1)"
+        ]
+      },
+      "revision-red": {
+        "role": "secondary",
+        "displayName": "Revision Red",
+        "canonical": "oklch(54.1% 0.187 30.5)",
+        "tonalRamp": [
+          "oklch(15% 0.187 30.5)",
+          "oklch(26% 0.187 30.5)",
+          "oklch(38% 0.187 30.5)",
+          "oklch(50% 0.187 30.5)",
+          "oklch(62% 0.187 30.5)",
+          "oklch(74% 0.187 30.5)",
+          "oklch(85% 0.187 30.5)",
+          "oklch(95% 0.187 30.5)"
+        ]
+      },
+      "dimension-blue": {
+        "role": "tertiary",
+        "displayName": "Dimension Blue",
+        "canonical": "oklch(49.6% 0.174 263.6)",
+        "tonalRamp": [
+          "oklch(15% 0.174 263.6)",
+          "oklch(26% 0.174 263.6)",
+          "oklch(38% 0.174 263.6)",
+          "oklch(50% 0.174 263.6)",
+          "oklch(62% 0.174 263.6)",
+          "oklch(74% 0.174 263.6)",
+          "oklch(85% 0.174 263.6)",
+          "oklch(95% 0.174 263.6)"
+        ]
+      },
+      "pen-ink": {
+        "role": "neutral",
+        "displayName": "Pen Ink",
+        "canonical": "oklch(19.9% 0.007 258.4)",
+        "tonalRamp": [
+          "oklch(15% 0.007 258.4)",
+          "oklch(26% 0.007 258.4)",
+          "oklch(38% 0.007 258.4)",
+          "oklch(50% 0.007 258.4)",
+          "oklch(62% 0.007 258.4)",
+          "oklch(74% 0.007 258.4)",
+          "oklch(85% 0.007 258.4)",
+          "oklch(95% 0.007 258.4)"
+        ]
+      },
+      "plotter-bond": {
+        "role": "neutral",
+        "displayName": "Plotter Bond",
+        "canonical": "oklch(95.9% 0.005 117.9)",
+        "tonalRamp": [
+          "oklch(15% 0.005 117.9)",
+          "oklch(26% 0.005 117.9)",
+          "oklch(38% 0.005 117.9)",
+          "oklch(50% 0.005 117.9)",
+          "oklch(62% 0.005 117.9)",
+          "oklch(74% 0.005 117.9)",
+          "oklch(85% 0.005 117.9)",
+          "oklch(95% 0.005 117.9)"
+        ]
+      },
+      "bond-card": {
+        "role": "neutral",
+        "displayName": "Bond Card",
+        "canonical": "oklch(98.1% 0.004 121.6)",
+        "tonalRamp": [
+          "oklch(15% 0.004 121.6)",
+          "oklch(26% 0.004 121.6)",
+          "oklch(38% 0.004 121.6)",
+          "oklch(50% 0.004 121.6)",
+          "oklch(62% 0.004 121.6)",
+          "oklch(74% 0.004 121.6)",
+          "oklch(85% 0.004 121.6)",
+          "oklch(95% 0.004 121.6)"
+        ]
+      },
+      "bond-muted": {
+        "role": "neutral",
+        "displayName": "Bond Muted",
+        "canonical": "oklch(92.2% 0.008 121.6)",
+        "tonalRamp": [
+          "oklch(15% 0.008 121.6)",
+          "oklch(26% 0.008 121.6)",
+          "oklch(38% 0.008 121.6)",
+          "oklch(50% 0.008 121.6)",
+          "oklch(62% 0.008 121.6)",
+          "oklch(74% 0.008 121.6)",
+          "oklch(85% 0.008 121.6)",
+          "oklch(95% 0.008 121.6)"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "oklch(45.1% 0.013 256.7)",
+        "tonalRamp": [
+          "oklch(15% 0.013 256.7)",
+          "oklch(26% 0.013 256.7)",
+          "oklch(38% 0.013 256.7)",
+          "oklch(50% 0.013 256.7)",
+          "oklch(62% 0.013 256.7)",
+          "oklch(74% 0.013 256.7)",
+          "oklch(85% 0.013 256.7)",
+          "oklch(95% 0.013 256.7)"
+        ]
+      },
+      "hairline-border": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(84.4% 0.010 125.7)",
+        "tonalRamp": [
+          "oklch(15% 0.01 125.7)",
+          "oklch(26% 0.01 125.7)",
+          "oklch(38% 0.01 125.7)",
+          "oklch(50% 0.01 125.7)",
+          "oklch(62% 0.01 125.7)",
+          "oklch(74% 0.01 125.7)",
+          "oklch(85% 0.01 125.7)",
+          "oklch(95% 0.01 125.7)"
+        ]
+      },
+      "field-stroke": {
+        "role": "neutral",
+        "displayName": "Field Stroke",
+        "canonical": "oklch(59.0% 0.014 126.5)",
+        "tonalRamp": [
+          "oklch(15% 0.014 126.5)",
+          "oklch(26% 0.014 126.5)",
+          "oklch(38% 0.014 126.5)",
+          "oklch(50% 0.014 126.5)",
+          "oklch(62% 0.014 126.5)",
+          "oklch(74% 0.014 126.5)",
+          "oklch(85% 0.014 126.5)",
+          "oklch(95% 0.014 126.5)"
+        ]
+      },
+      "classic-sheet": {
+        "role": "neutral",
+        "displayName": "Classic Sheet (near-black)",
+        "canonical": "oklch(13.4% 0 0)",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(50% 0 0)",
+          "oklch(62% 0 0)",
+          "oklch(74% 0 0)",
+          "oklch(85% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "classic-card": {
+        "role": "neutral",
+        "displayName": "Classic Card",
+        "canonical": "oklch(16.8% 0 0)",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(50% 0 0)",
+          "oklch(62% 0 0)",
+          "oklch(74% 0 0)",
+          "oklch(85% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "classic-ink": {
+        "role": "neutral",
+        "displayName": "Classic Ink",
+        "canonical": "oklch(96.1% 0 0)",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(50% 0 0)",
+          "oklch(62% 0 0)",
+          "oklch(74% 0 0)",
+          "oklch(85% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "classic-ink-muted": {
+        "role": "neutral",
+        "displayName": "Classic Muted Ink",
+        "canonical": "oklch(64.0% 0 0)",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(50% 0 0)",
+          "oklch(62% 0 0)",
+          "oklch(74% 0 0)",
+          "oklch(85% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "classic-trace-ink": {
+        "role": "neutral",
+        "displayName": "Classic Trace Ink",
+        "canonical": "oklch(14.5% 0 0)",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(50% 0 0)",
+          "oklch(62% 0 0)",
+          "oklch(74% 0 0)",
+          "oklch(85% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "classic-revision-red": {
+        "role": "secondary",
+        "displayName": "Classic Revision Red",
+        "canonical": "oklch(70.8% 0.186 31.7)",
+        "tonalRamp": [
+          "oklch(15% 0.186 31.7)",
+          "oklch(26% 0.186 31.7)",
+          "oklch(38% 0.186 31.7)",
+          "oklch(50% 0.186 31.7)",
+          "oklch(62% 0.186 31.7)",
+          "oklch(74% 0.186 31.7)",
+          "oklch(85% 0.186 31.7)",
+          "oklch(95% 0.186 31.7)"
+        ]
+      },
+      "classic-dimension-blue": {
+        "role": "tertiary",
+        "displayName": "Classic Dimension Blue",
+        "canonical": "oklch(71.8% 0.146 265.6)",
+        "tonalRamp": [
+          "oklch(15% 0.146 265.6)",
+          "oklch(26% 0.146 265.6)",
+          "oklch(38% 0.146 265.6)",
+          "oklch(50% 0.146 265.6)",
+          "oklch(62% 0.146 265.6)",
+          "oklch(74% 0.146 265.6)",
+          "oklch(85% 0.146 265.6)",
+          "oklch(95% 0.146 265.6)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Drawing Title",
+        "purpose": "Cover H1 (.drawing-title); inner-page covers at clamp(2.5rem,6vw,5.5rem)."
+      },
+      "headline": {
+        "displayName": "Sheet Title",
+        "purpose": "Each sheet's H2; project names at 1.875–2.25rem."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Brief questions, notes, programme phases, register names."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Ledes and descriptions, max ~38rem, muted ink for ledes; tabular figures."
+      },
+      "label": {
+        "displayName": "Annotation",
+        "purpose": ".annot: title-block labels, dimension text, sheet numbers, zone ticks. Never above a heading."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": ".btn lettering."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet-overlap",
+        "value": "0 -18px 40px -28px hsl(var(--foreground) / 0.5)",
+        "purpose": "Every sheet face; visible when a stacked sheet slides over the previous one."
+      },
+      {
+        "name": "hud",
+        "value": "0 10px 30px -12px hsl(var(--foreground) / 0.45)",
+        "purpose": "Floating title block only."
+      },
+      {
+        "name": "trace-lift",
+        "value": "0 6px 14px -8px hsl(var(--foreground) / 0.45)",
+        "purpose": "Soft lift under the canary trace button."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-expo-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "GSAP expo.out equivalent; all UI transitions and draw tweens."
+      },
+      {
+        "name": "draw",
+        "value": "scale 0→1, 0.9s, expo.out, stagger 0.04s, start top 88%, once",
+        "purpose": "Dimension lines extend from their label ([data-dim] .dim-line); programme bars scaleX from week 0 (1.1s, stagger 0.08)."
+      },
+      {
+        "name": "sweep",
+        "value": "background-size 0%→100% 0.62em, 0.85s, power3.inOut, delay 0.15s, start top 85%, once",
+        "purpose": "Highlighter markup ([data-mark])."
+      },
+      {
+        "name": "stamp",
+        "value": "scale 1.6→1, rotate -14°→-6°, autoAlpha 0→1, 0.32s, power4.in, start top 82%, once",
+        "purpose": "Rubber stamp lands ([data-stamp])."
+      },
+      {
+        "name": "stack",
+        "value": "pin, pinSpacing false; covered face scrubs to scale 0.965, opacity 0.55; min-width 1024px",
+        "purpose": "Sheets marked data-stack pin and the next sheet slides over."
+      },
+      {
+        "name": "layer-isolation",
+        "value": "siblings opacity 0.4, 300ms ease-expo-out, CSS :has()",
+        "purpose": "Hover/focus one work project; others drop back like CAD layers off."
+      },
+      {
+        "name": "ui-state",
+        "value": "140–160ms ease-expo-out; press translateY(1px) 120ms",
+        "purpose": "Button, chip, field state changes."
+      },
+      {
+        "name": "gating",
+        "value": "onIdle (requestIdleCallback, 1200ms timeout); .motion-ok on <html> only when prefers-reduced-motion is not reduce",
+        "purpose": "Pre-draw states exist only under .motion-ok; reduced motion runs only HUD sheet tracking; services frame sequence also requires desktop and no Save-Data."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ],
+    "palettes": {
+      "switch": "SITE.palette in src/lib/site.ts → <html data-palette>; tokens in src/app/globals.css",
+      "active": "v2",
+      "restorable": "classic",
+      "variants": "Tailwind classic: / v2: variants"
+    }
+  },
+  "components": [
+    {
+      "name": "Trace Button (the one action)",
+      "kind": "button",
+      "refersTo": "button-trace",
+      "description": "Canary trace fill; reserved for the single 'Start your brief' action via useStartBrief.",
+      "html": "<button class=\"ds-btn-trace\">Start your brief <svg aria-hidden=\"true\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"square\"><path d=\"M2 8h11M9 4l4 4-4 4\"/></svg></button>",
+      "css": ".ds-btn-trace{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:2.875rem;padding:0 1.25rem;font-family:Archivo,system-ui,sans-serif;font-stretch:100%;font-weight:700;font-size:.9375rem;letter-spacing:-.005em;border:1.5px solid #141619;border-radius:2px;cursor:pointer;transition:background-color 160ms cubic-bezier(0.23, 1, 0.32, 1),color 160ms cubic-bezier(0.23, 1, 0.32, 1),transform 120ms cubic-bezier(0.23, 1, 0.32, 1);background:#fcbd1c;color:#141619;box-shadow:0 6px 14px -8px rgba(20,22,25,.45);} .ds-btn-trace:hover{background:rgba(252,189,28,.82);} .ds-btn-trace:active{transform:translateY(1px);} .ds-btn-trace:focus-visible{outline:2px solid #2b59c3;outline-offset:3px;}"
+    },
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Ink fill for in-sheet commitments (Read the case study, Send brief).",
+      "html": "<button class=\"ds-btn-ink\">Read the case study</button>",
+      "css": ".ds-btn-ink{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:2.875rem;padding:0 1.25rem;font-family:Archivo,system-ui,sans-serif;font-stretch:100%;font-weight:700;font-size:.9375rem;letter-spacing:-.005em;border:1.5px solid #141619;border-radius:2px;cursor:pointer;transition:background-color 160ms cubic-bezier(0.23, 1, 0.32, 1),color 160ms cubic-bezier(0.23, 1, 0.32, 1),transform 120ms cubic-bezier(0.23, 1, 0.32, 1);background:#141619;color:#f1f2ee;} .ds-btn-ink:hover{background:rgba(20,22,25,.85);} .ds-btn-ink:active{transform:translateY(1px);} .ds-btn-ink:focus-visible{outline:2px solid #2b59c3;outline-offset:3px;}"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Transparent with ink outline for secondary routes.",
+      "html": "<button class=\"ds-btn-line\">Visit site <svg aria-hidden=\"true\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"square\"><path d=\"M4.5 11.5l7-7M5.5 4.5h6v6\"/></svg></button>",
+      "css": ".ds-btn-line{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:2.875rem;padding:0 1.25rem;font-family:Archivo,system-ui,sans-serif;font-stretch:100%;font-weight:700;font-size:.9375rem;letter-spacing:-.005em;border:1.5px solid #141619;border-radius:2px;cursor:pointer;transition:background-color 160ms cubic-bezier(0.23, 1, 0.32, 1),color 160ms cubic-bezier(0.23, 1, 0.32, 1),transform 120ms cubic-bezier(0.23, 1, 0.32, 1);background:transparent;color:#141619;} .ds-btn-line:hover{background:rgba(20,22,25,.06);} .ds-btn-line:active{transform:translateY(1px);} .ds-btn-line:focus-visible{outline:2px solid #2b59c3;outline-offset:3px;}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Brief step answers and cover one-tap entry points; selected fills canary.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">Website</button><button class=\"ds-chip\">Web app</button><button class=\"ds-chip\">Mobile app</button></div>",
+      "css": ".ds-chips{display:flex;flex-wrap:wrap;gap:8px;} .ds-chip{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 .95rem;border:1.5px solid rgba(20,22,25,.8);border-radius:2px;background:#f8f9f6;color:#141619;font-family:Archivo,system-ui,sans-serif;font-weight:600;font-size:.9375rem;cursor:pointer;transition:background-color 140ms cubic-bezier(0.23, 1, 0.32, 1),border-color 140ms;} .ds-chip:hover{background:rgba(252,189,28,.35);} .ds-chip[aria-pressed=\"true\"]{background:#fcbd1c;border-color:#141619;} .ds-chip:focus-visible{outline:2px solid #2b59c3;outline-offset:3px;}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Text input drawn as a title-block cell; dimension-blue focus, revision-red invalid.",
+      "html": "<label class=\"ds-field-wrap\"><span class=\"ds-field-label\">Your name <span class=\"ds-req\">*</span></span><input class=\"ds-field\" placeholder=\"Aisha Rahman\"></label>",
+      "css": ".ds-field-wrap{display:grid;gap:8px;font-family:Archivo,system-ui,sans-serif;color:#141619;} .ds-field-label{font-weight:600;} .ds-req{color:#c4301f;} .ds-field{min-height:2.875rem;padding:.7rem .85rem;background:#f8f9f6;border:1.5px solid #7b7f76;border-radius:2px;font:inherit;font-size:1rem;color:#141619;transition:border-color 140ms;} .ds-field::placeholder{color:rgba(81,86,93,.85);} .ds-field:hover{border-color:rgba(20,22,25,.7);} .ds-field:focus-visible{outline:2px solid #2b59c3;outline-offset:1px;border-color:#141619;} .ds-field[aria-invalid=\"true\"]{border-color:#c4301f;}"
+    },
+    {
+      "name": "Register Strip (navigation)",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Bordered navbar: logo cell, sheet links with annotation sheet numbers, current sheet in canary, trace action cell.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-logo\">DevIt</a><a class=\"ds-nav-link\" aria-current=\"page\"><span class=\"ds-annot\">A-200</span>Work</a><a class=\"ds-nav-link\"><span class=\"ds-annot\">A-300</span>Services</a><a class=\"ds-nav-link\"><span class=\"ds-annot\">A-800</span>About</a><button class=\"ds-nav-cta\">Start your brief</button></nav>",
+      "css": ".ds-nav{display:flex;align-items:stretch;height:64px;border:1.5px solid rgba(20,22,25,.85);background:#f1f2ee;color:#141619;font-family:Archivo,system-ui,sans-serif;} .ds-nav-logo{display:flex;align-items:center;padding:0 16px;border-right:1.5px solid rgba(20,22,25,.85);font-weight:800;font-stretch:112%;font-size:1.25rem;} .ds-nav-link{display:flex;flex-direction:column;justify-content:center;padding:0 20px;border-right:1px solid rgba(20,22,25,.18);font-size:.9375rem;font-weight:600;line-height:1.2;cursor:pointer;transition:background-color 150ms;} .ds-nav-link:hover{background:rgba(20,22,25,.05);} .ds-nav-link[aria-current=\"page\"]{background:#fcbd1c;} .ds-annot{font-stretch:72%;font-weight:600;font-size:9px;letter-spacing:.07em;text-transform:uppercase;opacity:.6;} .ds-nav-cta{margin-left:auto;padding:0 20px;border:0;border-left:1.5px solid rgba(20,22,25,.85);background:#fcbd1c;color:#141619;font:inherit;font-weight:700;font-size:.9375rem;cursor:pointer;} .ds-nav-cta:hover{background:rgba(252,189,28,.8);} .ds-nav-cta:focus-visible,.ds-nav-link:focus-visible{outline:2px solid #2b59c3;outline-offset:3px;}"
+    },
+    {
+      "name": "Title Block",
+      "kind": "card",
+      "refersTo": "title-block-label",
+      "description": "Label/value hairline grid in an ink frame; the container for facts.",
+      "html": "<dl class=\"ds-tb\"><dt>Type</dt><dd>Clinic website</dd><dt>Location</dt><dd>Kuala Lumpur, Malaysia</dd><dt>Stack</dt><dd>Next.js · Sanity</dd><dt>Live</dt><dd>2025</dd></dl>",
+      "css": ".ds-tb{display:grid;grid-template-columns:minmax(5.5rem,auto) 1fr;margin:0;border:1.5px solid rgba(20,22,25,.85);background:#f8f9f6;color:#141619;font-family:Archivo,system-ui,sans-serif;} .ds-tb dt{padding:10px 12px;border-bottom:1px solid rgba(20,22,25,.18);border-right:1px solid rgba(20,22,25,.18);font-stretch:72%;font-weight:600;font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:#51565d;} .ds-tb dd{margin:0;padding:10px 12px;border-bottom:1px solid rgba(20,22,25,.18);font-size:.875rem;font-weight:500;line-height:1.375;}"
+    },
+    {
+      "name": "Dimension Line",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Ticked dimension in blue carrying a real measured fact; draws outward from its label.",
+      "html": "<div class=\"ds-dim\"><span class=\"ds-dim-tick\"></span><span class=\"ds-dim-line\"></span><span class=\"ds-dim-label\">Home page · 412 KB · layout shift 0.01</span><span class=\"ds-dim-line\"></span><span class=\"ds-dim-tick\"></span></div>",
+      "css": ".ds-dim{display:flex;align-items:center;gap:6px;color:#2b59c3;font-family:Archivo,system-ui,sans-serif;} .ds-dim-tick{width:1.5px;height:12px;background:currentColor;transform:rotate(45deg);} .ds-dim-line{flex:1;height:1px;background:currentColor;} .ds-dim-label{white-space:nowrap;font-stretch:72%;font-weight:600;font-size:10px;letter-spacing:.07em;text-transform:uppercase;}"
+    },
+    {
+      "name": "Callout Marker",
+      "kind": "custom",
+      "refersTo": "balloon-callout",
+      "description": "Dot on the feature + 1px ink leader + canary numbered balloon set into clear space.",
+      "html": "<div class=\"ds-mk-stage\"><span class=\"ds-mk\"><span class=\"ds-mk-dot\"></span><span class=\"ds-mk-leader\"></span><span class=\"ds-mk-balloon\">2</span></span></div>",
+      "css": ".ds-mk-stage{position:relative;width:240px;height:120px;border:1.5px solid rgba(20,22,25,.85);background:#f8f9f6;} .ds-mk{position:absolute;left:30%;top:30%;} .ds-mk-dot{position:absolute;width:8px;height:8px;transform:translate(-50%,-50%);border-radius:9999px;border:1px solid #f8f9f6;background:#141619;} .ds-mk-leader{position:absolute;left:0;top:0;width:72px;height:1px;background:#141619;transform-origin:left;transform:rotate(28deg);} .ds-mk-balloon{position:absolute;left:64px;top:34px;transform:translate(-50%,-50%);display:grid;place-items:center;width:24px;height:24px;border-radius:9999px;border:1.5px solid #141619;background:#fcbd1c;color:#141619;font-family:Archivo,system-ui,sans-serif;font-stretch:88%;font-weight:700;font-size:11px;}"
+    },
+    {
+      "name": "Stamp",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Revision-red double-rule rubber stamp, -6deg, multiply; status vocabulary only (As built / Our product).",
+      "html": "<span class=\"ds-stamp\"><span>As built</span><span class=\"ds-stamp-sub\">2025</span></span>",
+      "css": ".ds-stamp{display:inline-flex;flex-direction:column;align-items:center;gap:.15em;padding:.35em .7em;border:2px solid #c4301f;outline:1px solid #c4301f;outline-offset:2px;color:#c4301f;font-family:Archivo,system-ui,sans-serif;font-stretch:80%;font-weight:800;font-size:.875rem;letter-spacing:.08em;text-transform:uppercase;line-height:1;transform:rotate(-6deg);mix-blend-mode:multiply;} .ds-stamp-sub{font-size:.62em;font-weight:600;letter-spacing:.14em;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Drawing Set",
+    "overview": "Every page is a set of technical drawing sheets. Pen ink sits on cool plotter bond. Each section is a numbered sheet (A-001 Cover, A-101 Register, A-201 Work, A-301 Services, A-401 Programme, A-501 Brief, A-601 Notes), with an ink border, zone rulers (1–8 across, A–F down) and a sheet-number tab in the bottom-right corner. Content is drawn on top as real drawing furniture: title blocks hold facts, dimension lines hold measurements, numbered balloons key callouts to features in screenshots, and a rubber stamp marks a project's status. Canary trace paper is the markup layer. It is the highlighter behind a phrase, the selected chip, the primary button, and the whole brief sheet.\n\nDensity is high and orderly. Information sits in hairline grids, not in floating cards, and proof is real shipped sites framed like elevations. The system rejects the dark studio template: near-black, one glowing accent, giant uppercase, marquees and card grids. The palette can still be switched back to the earlier near-black \"classic\" scheme through one config value, so every surface must read in both schemes.\n\nMotion is a single grammar: lines draw, highlighters sweep, stamps land, sheets stack, and layers isolate. It is wired on idle after hydration and only runs when the visitor allows motion. Without JavaScript, or with reduced motion, every element is already complete.",
+    "keyCharacteristics": [
+      "Sheets, not sections: an ink border, zone rulers, a sheet-number tab, and a floating title block that tracks the current sheet.",
+      "One face, Archivo, used across its width axis: expanded for drawing titles, condensed for annotations.",
+      "Four ink colours with fixed jobs: pen ink for linework, canary for markup, revision red for stamps and errors, dimension blue for measurements and focus.",
+      "Square, pen-weight forms (1.5px rules, 2px corners). The only round shapes are balloons, the frame dots and the phone outline.",
+      "Complete without JavaScript. Motion only animates toward a state that already exists."
+    ],
+    "rules": [
+      {
+        "name": "The Fill-Only Canary Rule",
+        "body": "Canary is a fill under ink, never text on the sheet. Accent text uses `brand-text`.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Job Rule",
+        "body": "Red marks revisions and errors, blue marks measurements and focus, canary marks markup and the one action. A colour never borrows another colour's job.",
+        "section": "colors"
+      },
+      {
+        "name": "The Token-Only Rule",
+        "body": "Components reference palette tokens, never hex, so that switching `SITE.palette` back to `\"classic\"` restores the old scheme everywhere.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Face Rule",
+        "body": "Archivo is the only typeface. Change its width and weight, never its family.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Eyebrow Rule",
+        "body": "Nothing sits above a heading. No kicker, eyebrow label or hairline goes over an H1 or H2. Annotation lettering lives inside drawing furniture: title-block cells, dimension lines, the sheet tab, a caption row, or beside a heading on the same baseline (for example, \"Brief · step 1 of 5\"). The page-header `eyebrow` prop is rendered as the title block's \"Subject\" cell, never above the title.",
+        "section": "typography"
+      },
+      {
+        "name": "The Strict Grid Rule",
+        "body": "Facts go in hairline grid cells (title blocks, tables, keys), never in free-floating cards.",
+        "section": "layout"
+      },
+      {
+        "name": "The Paper-Overlap Rule",
+        "body": "Shadows are soft and come only from paper lying on paper. Rules, hatching (45°, 1px at 7px pitch) and tonal fills do every other job.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Action Rule",
+        "body": "The site has one CTA, \"Start your brief\". Every entry point calls `useStartBrief(from, type?)`, which presets the brief and scrolls to `#brief` or routes to `/contact#brief`. WhatsApp is the only secondary channel. No component invents a second conversion path.",
+        "section": "components"
+      },
+      {
+        "name": "The Complete-Without-Motion Rule",
+        "body": "Everything renders finished and readable without JavaScript. Motion only animates toward that finished state, it runs only after idle, and it never runs when reduced motion is requested.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "**Do** build every new section as a `Sheet` with a drawing number and a short title so the HUD can track it.",
+      "**Do** put facts in a `TitleBlock` and measurements on a `Dimension`, and use only real, measured values.",
+      "**Do** key screenshot callouts with `Marker` (dot, leader and balloon) and repeat each note as text.",
+      "**Do** route every call to action through `useStartBrief`, using the canary button style.",
+      "**Do** use palette tokens only, and check each new surface under `data-palette=\"classic\"` as well as `\"v2\"`.",
+      "**Do** gate any new motion behind `onIdle`, `prefersReducedMotion()` and a `.motion-ok` pre-state."
+    ],
+    "donts": [
+      "**Don't** set canary as text on the light sheet. Use `brand-text`.",
+      "**Don't** load a second typeface or a serif-italic accent.",
+      "**Don't** put an eyebrow, kicker or label hairline above a heading.",
+      "**Don't** add a second primary CTA or a magnetic or cursor-following button.",
+      "**Don't** use rounded cards, glows, or near-black-with-one-glowing-accent sections on the Drawing Set palette.",
+      "**Don't** hide content behind a motion pre-state outside `.motion-ok`."
+    ]
+  }
+}

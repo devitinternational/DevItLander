@@ -17,7 +17,7 @@ Constraints: no prices on main pages; palette switchable back to "classic"; no s
 
 THESIS: Every DevIt project is a drawing set, from scope sheet to "As built". The page refuses the dark studio template (near-black, one glowing accent, giant uppercase, marquee, card grid).
 
-OWN-WORLD: Cool plotter-bond sheet (#f1f2ee) with technical-pen ink (#141619). Canary trace paper (#fcbd1c) is the markup layer and the brief sheet. Revision red (#d7372a) is used for clouds and stamps, dimension blue (#2b59c3) for measurements. The sheet border carries zone ticks A–F/1–8. The page also uses title blocks, numbered callout balloons, highlighter sweeps, rubber stamps and square-cornered ink buttons. Type is Archivo (expanded for titles, condensed for annotations) with Geist for body.
+OWN-WORLD: Cool plotter-bond sheet (#f1f2ee) with technical-pen ink (#141619). Canary trace paper (#fcbd1c) is the markup layer and the brief sheet. Revision red (#d7372a) is used for clouds and stamps, dimension blue (#2b59c3) for measurements. The sheet border carries zone ticks A–F/1–8. The page also uses title blocks, numbered callout balloons, highlighter sweeps, rubber stamps and square-cornered ink buttons. Type is Archivo only (expanded for titles, condensed for annotations, normal width for body).
 
 STORY: The visitor sees real shipped work measured on the sheet, believes one team can draw, build and rank their project, and starts the brief from the cover sheet.
 
