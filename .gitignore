@@ -19,3 +19,10 @@ next-env.d.ts
 .playwright-mcp/
 # Sanity Studio local runtime artifacts
 .sanity/
+
+# Impeccable session artifacts (keep config + surface briefs tracked)
+.impeccable/review/
+.impeccable/questions/
+.impeccable/build/
+.impeccable/mocks/
+.impeccable/config.local.json
