@@ -102,7 +102,7 @@ export default function Process() {
             >
               <span
                 aria-hidden="true"
-                className="block font-display font-[900] leading-none text-[5rem] lg:text-[7rem] text-white/[0.06] select-none"
+                className="block font-display font-[900] leading-none text-[5rem] lg:text-[7rem] text-foreground/[0.06] select-none"
               >
                 {step.step}
               </span>

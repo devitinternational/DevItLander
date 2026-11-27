@@ -35,9 +35,10 @@ export default function Work() {
               className="layer grid gap-8 border-b rule-hair py-12 transition-[opacity,filter] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] lg:grid-cols-12 lg:gap-10 lg:py-16"
             >
               <div className={cn("relative lg:col-span-7", flip && "lg:order-2")}>
-                {p.measured && (
-                  <Dimension className="mb-3" label={`Home page · ${p.measured.kb} KB · layout shift ${p.measured.cls}`} />
-                )}
+                <Dimension
+                  className="mb-3"
+                  label={p.measured ? `Home page · ${p.measured.kb} KB · layout shift ${p.measured.cls}` : "Home page · not yet measured"}
+                />
                 <BrowserFrame
                   src={img(p.shots?.desktop ?? p.image)}
                   alt={`${p.title} website, home page`}

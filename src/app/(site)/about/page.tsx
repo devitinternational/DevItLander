@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/page-header";
-import Process from "@/components/process";
+import Programme from "@/components/home/programme";
 import RevealCTA from "@/components/reveal-cta";
 import Reveal from "@/components/reveal";
 import { STATS, SITE } from "@/lib/site";
@@ -119,7 +119,7 @@ export default function AboutPage() {
         </Reveal>
       </section>
 
-      <Process />
+      <Programme />
 
       <RevealCTA />
     </>

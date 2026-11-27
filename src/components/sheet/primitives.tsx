@@ -240,16 +240,39 @@ export function BrowserFrame({
   );
 }
 
-/** A callout balloon pinned to a point on a drawing (x/y in % of the image). */
-export function Marker({ n, x, y }: { n: number; x: number; y: number }) {
+/**
+ * A callout on a drawing: a dot on the feature (x/y in % of the image), a 1px
+ * ink leader, and the balloon set off into clear space by (dx, dy) px, so the
+ * feature itself stays readable. Offsets scale with the --mk custom property
+ * (set smaller on narrow frames).
+ */
+export function Marker({
+  n,
+  x,
+  y,
+  dx,
+  dy,
+  className,
+}: {
+  n: number;
+  x: number;
+  y: number;
+  dx: number;
+  dy: number;
+  className?: string;
+}) {
+  const len = Math.hypot(dx, dy);
+  const angle = (Math.atan2(dy, dx) * 180) / Math.PI;
   return (
-    <span
-      aria-hidden
-      className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
-      style={{ left: `${x}%`, top: `${y}%` }}
-    >
-      <span className="absolute inset-0 -m-1.5 rounded-full border-[1.5px] border-foreground/70 bg-brand/25" />
-      <Balloon n={n} className="relative bg-brand text-brand-ink" />
+    <span aria-hidden className={cn("absolute z-10", className)} style={{ left: `${x}%`, top: `${y}%` }}>
+      <span className="absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-card bg-foreground" />
+      <span
+        className="absolute left-0 top-0 h-px origin-left bg-foreground"
+        style={{ width: `calc(${len}px * var(--mk, 1))`, transform: `rotate(${angle}deg)` }}
+      />
+      <span className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `calc(${dx}px * var(--mk, 1))`, top: `calc(${dy}px * var(--mk, 1))` }}>
+        <Balloon n={n} className="bg-brand text-brand-ink" />
+      </span>
     </span>
   );
 }

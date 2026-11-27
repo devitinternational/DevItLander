@@ -33,7 +33,7 @@ export default function ContactPage() {
       />
 
       <Sheet id="brief" number="A-500" title="Brief" tone="trace" labelledBy="brief-title" className="pt-[4.25rem] lg:pt-[4.75rem]">
-        <Brief heading="Tell us what you're building" />
+        <Brief heading="Tell us what you're building" headingLevel="h1" />
       </Sheet>
 
       <Sheet number="A-501" title="Contact" labelledBy="channels-title">

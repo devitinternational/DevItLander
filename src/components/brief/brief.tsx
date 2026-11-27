@@ -77,7 +77,15 @@ const EMPTY: Data = {
   org: "",
 };
 
-export default function Brief({ heading = "Start your brief" }: { heading?: string }) {
+export default function Brief({
+  heading = "Start your brief",
+  headingLevel = "h2",
+}: {
+  heading?: string;
+  /** h1 when the brief is the page itself (/contact). */
+  headingLevel?: "h1" | "h2";
+}) {
+  const Heading = headingLevel;
   const [step, setStep] = useState(1);
   const [data, setData] = useState<Data>(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<keyof Data, string>>>({});
@@ -223,9 +231,9 @@ export default function Brief({ heading = "Start your brief" }: { heading?: stri
     <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
       {/* The form */}
       <div className="lg:col-span-7">
-        <h2 id="brief-title" className="drawing-title text-[clamp(2.25rem,5vw,4.5rem)]">
+        <Heading id="brief-title" className="drawing-title text-[clamp(2.25rem,5vw,4.5rem)]">
           {heading}
-        </h2>
+        </Heading>
         <p className="mt-4 max-w-xl text-lg leading-relaxed">
           Five short questions, about two minutes. We reply within 24 hours with a plan and a quote for your project, and you
           can pick a time for a call at the end.

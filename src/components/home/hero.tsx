@@ -53,7 +53,7 @@ export default function Hero() {
         </div>
 
         {/* Detail 1: a live product, drawn */}
-        <figure className="relative lg:col-span-5" aria-labelledby="hero-detail">
+        <figure className="relative [--mk:0.42] sm:[--mk:0.75] lg:col-span-5 lg:[--mk:1]" aria-labelledby="hero-detail">
           <figcaption id="hero-detail" className="mb-3 flex items-baseline justify-between gap-3 border-b-[1.5px] rule-ink pb-2">
             <span className="flex items-baseline gap-2">
               <Balloon n={1} />
@@ -76,13 +76,14 @@ export default function Hero() {
               priority
               sizes="(min-width: 1024px) 38vw, 92vw"
             >
-              <Marker n={2} x={81.5} y={4} />
-              <Marker n={4} x={76} y={39} />
+              <Marker n={2} x={81.5} y={4} dx={-44} dy={34} />
+              <Marker n={4} x={76} y={39} dx={22} dy={108} />
             </BrowserFrame>
             <div className="absolute -bottom-10 -left-3 w-[27%] min-w-[6rem] sm:-left-6">
-              <PhoneFrame src={img("karaoMobile")} alt="karao.in on a phone">
-                <Marker n={3} x={62} y={45} />
-              </PhoneFrame>
+              <PhoneFrame src={img("karaoMobile")} alt="karao.in on a phone" />
+              <Marker n={3} x={62} y={45} dx={-96} dy={-6} className="hidden sm:block" />
+              {/* Below sm the phone sits on the frame edge: drop the balloon under it. */}
+              <Marker n={3} x={62} y={45} dx={78} dy={80} className="[--mk:1] sm:hidden" />
             </div>
             <div className="absolute -bottom-7 right-2 sm:right-6">
               <Stamp sub="2026">Our product</Stamp>
