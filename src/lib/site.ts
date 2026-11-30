@@ -363,6 +363,27 @@ export const PROJECTS: Project[] = [
     measured: { kb: 379, cls: "0.00" },
   },
   {
+    slug: "devit-learn",
+    title: "DevIt Learn",
+    category: "EdTech Platform",
+    description:
+      "Project-based developer internships with real tasks and a verifiable certificate. Tracks in FDE, SDE, Frontend, Backend, GenAI and Rust.",
+    challenge:
+      "We needed a platform to offer hands-on software engineering internships with practical project-based learning, moving away from theoretical-only approaches.",
+    approach:
+      "We built a complete internship portal where students can enroll in tracks, complete tasks, take quizzes, and earn verifiable certificates.",
+    result:
+      "Students finish with real project work and a certificate anyone can verify.",
+    tags: ["Next.js", "PostgreSQL", "TailwindCSS"],
+    link: "https://www.devitlearn.com/",
+    year: "2026",
+    image: "devitlearnDesktop",
+    shots: { desktop: "devitlearnDesktop", mobile: "devitlearnMobile" },
+    owner: "product",
+    location: "Malaysia & India",
+    measured: { kb: 743, cls: "0.00" },
+  },
+  {
     slug: "klinik-mediviron",
     title: "Klinik Mediviron",
     category: "Healthcare",
@@ -401,27 +422,6 @@ export const PROJECTS: Project[] = [
     shots: { desktop: "cradleDesktop" },
     owner: "client",
     location: "Mysuru, India",
-  },
-  {
-    slug: "devit-learn",
-    title: "DevIt Learn",
-    category: "EdTech Platform",
-    description:
-      "Project-based developer internships with real tasks and a verifiable certificate. Tracks in FDE, SDE, Frontend, Backend, GenAI and Rust.",
-    challenge:
-      "We needed a platform to offer hands-on software engineering internships with practical project-based learning, moving away from theoretical-only approaches.",
-    approach:
-      "We built a complete internship portal where students can enroll in tracks, complete tasks, take quizzes, and earn verifiable certificates.",
-    result:
-      "Students finish with real project work and a certificate anyone can verify.",
-    tags: ["Next.js", "PostgreSQL", "TailwindCSS"],
-    link: "https://www.devitlearn.com/",
-    year: "2026",
-    image: "devitlearnDesktop",
-    shots: { desktop: "devitlearnDesktop", mobile: "devitlearnMobile" },
-    owner: "product",
-    location: "Malaysia & India",
-    measured: { kb: 743, cls: "0.00" },
   },
 ];
 
@@ -566,11 +566,6 @@ export const STATS: { value: string; suffix: string; label: string }[] = [
 ];
 
 /**
- * Blog tags surfaced on each service page. Posts link up to their service page;
- * this links back down, so every post sits in a two-way cluster with the page
- * it supports. Values must match TAGS in src/sanity/schemaTypes/blog.ts.
- */
-/**
  * Search titles and meta descriptions for the service pages. Kept separate
  * from the visible headings: the H1 stays short ("Web Development") while the
  * title tag carries the query buyers type ("web development company Malaysia").
@@ -617,6 +612,11 @@ export const PROJECT_META_DESCRIPTION: Record<string, string> = {
     "Case study: karao, a Bengaluru errands marketplace where verified Taskers stand in queues, check on flats and collect forms, in English and Kannada.",
 };
 
+/**
+ * Blog tags surfaced on each service page. Posts link up to their service page;
+ * this links back down, so every post sits in a two-way cluster with the page
+ * it supports. Values must match TAGS in src/sanity/schemaTypes/blog.ts.
+ */
 export const SERVICE_BLOG_TAGS: Record<string, string[]> = {
   branding: ["Branding", "Design"],
   "web-development": ["Web Development", "Performance"],
