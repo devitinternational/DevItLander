@@ -34,6 +34,22 @@ export default function Register() {
               </tr>
             </thead>
             <tbody>
+              {products.map((p) => (
+                <tr key={p.slug} className="border-b rule-hair">
+                  <th scope="row" className="py-4 pr-4 font-display text-lg font-bold md:text-xl">
+                    <Link href={`/work/${p.slug}`} className="hover:underline">
+                      {p.title}
+                    </Link>
+                  </th>
+                  <td className="hidden py-4 pr-4 text-muted-foreground sm:table-cell">{p.category}</td>
+                  <td className="py-4 pr-4 text-sm">{p.location}</td>
+                  <td className="py-4 text-right">
+                    <span className="annot whitespace-nowrap bg-brand px-1.5 py-0.5 text-[10px] text-brand-ink">
+                      <span className="hidden sm:inline">Our </span>product
+                    </span>
+                  </td>
+                </tr>
+              ))}
               {CLIENTS.map((c) => (
                 <tr key={c.name} className="border-b rule-hair">
                   <th scope="row" className="py-4 pr-4 font-display text-lg font-bold md:text-xl">
@@ -49,22 +65,6 @@ export default function Register() {
                   <td className="py-4 pr-4 text-sm">{c.location}</td>
                   <td className="py-4 text-right">
                     <span className="annot text-[10px]">Client</span>
-                  </td>
-                </tr>
-              ))}
-              {products.map((p) => (
-                <tr key={p.slug} className="border-b rule-hair">
-                  <th scope="row" className="py-4 pr-4 font-display text-lg font-bold md:text-xl">
-                    <Link href={`/work/${p.slug}`} className="hover:underline">
-                      {p.title}
-                    </Link>
-                  </th>
-                  <td className="hidden py-4 pr-4 text-muted-foreground sm:table-cell">{p.category}</td>
-                  <td className="py-4 pr-4 text-sm">{p.location}</td>
-                  <td className="py-4 text-right">
-                    <span className="annot whitespace-nowrap bg-brand px-1.5 py-0.5 text-[10px] text-brand-ink">
-                      <span className="hidden sm:inline">Our </span>product
-                    </span>
                   </td>
                 </tr>
               ))}

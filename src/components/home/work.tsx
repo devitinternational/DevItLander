@@ -3,7 +3,7 @@ import { Sheet } from "@/components/sheet/primitives";
 import CaseList from "@/components/sheet/case-list";
 import { PROJECTS } from "@/lib/site";
 
-const HOME_WORK = ["duebox", "klinik-mediviron", "the-cradle", "devit-learn"];
+const HOME_WORK = ["duebox", "devit-learn", "klinik-mediviron", "the-cradle"];
 
 /**
  * Sheet A-201 — shipped work. Each project is a detail with its own title
