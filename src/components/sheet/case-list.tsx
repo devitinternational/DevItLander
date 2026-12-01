@@ -18,8 +18,11 @@ export default function CaseList({
   headingLevel?: "h2" | "h3";
 }) {
   const H = headingLevel;
+  // Layer isolation is a pointer affordance only. On touch, :hover sticks to
+  // whatever was last tapped or scrolled over, which left every other project
+  // stranded at 40% opacity, so it is gated to devices that really hover.
   return (
-    <ol className="[&:has(.layer:hover)_.layer:not(:hover)]:opacity-40 [&:has(.layer:focus-within)_.layer:not(:focus-within)]:opacity-40">
+    <ol className="[@media(hover:hover)]:[&:has(.layer:hover)_.layer:not(:hover)]:opacity-40 [@media(hover:hover)]:[&:has(.layer:focus-within)_.layer:not(:focus-within)]:opacity-40">
       {projects.map((p, i) => {
         const flip = i % 2 === 1;
         const domain = (p.link ?? "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");

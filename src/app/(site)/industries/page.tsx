@@ -49,7 +49,7 @@ export default function IndustriesPage() {
         <h2 id="industries-list" className="sr-only">
           Industries
         </h2>
-        <ol className="[&:has(.layer:hover)_.layer:not(:hover)]:opacity-40">
+        <ol className="[@media(hover:hover)]:[&:has(.layer:hover)_.layer:not(:hover)]:opacity-40">
           {INDUSTRIES.map((ind) => {
             const p = PROJECTS.find((x) => x.slug === ind.caseSlugs[0]);
             return (
