@@ -18,6 +18,7 @@ import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 const FRAMES = 48;
 const frameUrl = (i: number) => `/sequences/stack/f${String(i).padStart(3, "0")}.webp`;
 const POSTER = "/sequences/stack/poster.webp";
+const ASSEMBLED = frameUrl(1);
 
 /** Service → the layer it lives on in the drawing. */
 const LAYER: Record<string, string> = {
@@ -37,6 +38,7 @@ export default function Services() {
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [sequence, setSequence] = useState(false);
+  const [drawn, setDrawn] = useState(false);
   const [active, setActive] = useState(0);
 
   // Decide once whether to stream the sequence.
@@ -66,9 +68,21 @@ export default function Services() {
       if (!ctx) return;
       const images: HTMLImageElement[] = [];
       let current = -1;
-      const draw = (i: number) => {
+      let painted = false;
+      const ready = (im?: HTMLImageElement) => !!im?.complete && !!im.naturalWidth;
+      /** The frame asked for, or the closest one that has actually decoded. */
+      const nearest = (i: number) => {
+        if (ready(images[i])) return i;
+        for (let d = 1; d < FRAMES; d++) {
+          if (ready(images[i - d])) return i - d;
+          if (ready(images[i + d])) return i + d;
+        }
+        return -1;
+      };
+      const draw = (want: number) => {
+        const i = nearest(want);
+        if (i < 0 || i === current) return;
         const im = images[i];
-        if (!im?.complete || !im.naturalWidth || i === current) return;
         const c = canvas.current!;
         if (c.width !== im.naturalWidth) {
           c.width = im.naturalWidth;
@@ -77,12 +91,21 @@ export default function Services() {
         ctx.clearRect(0, 0, c.width, c.height);
         ctx.drawImage(im, 0, 0);
         current = i;
+        c.dataset.frame = String(i + 1);
+        if (!painted) {
+          painted = true;
+          setDrawn(true);
+        }
       };
+      let wanted = 0;
       for (let i = 1; i <= FRAMES; i++) {
         const im = new Image();
         im.decoding = "async";
+        // A frame finishing late must still be able to correct the canvas,
+        // otherwise a fast scroll leaves it stuck on an early frame or blank.
+        im.onload = () => draw(wanted);
+        im.onerror = () => draw(wanted); // a gap must not strand the canvas
         im.src = frameUrl(i);
-        if (i === 1) im.onload = () => draw(0);
         images.push(im);
       }
       const state = { f: 0 };
@@ -90,16 +113,39 @@ export default function Services() {
         f: FRAMES - 1,
         ease: "none",
         snap: "f",
-        onUpdate: () => draw(Math.round(state.f)),
+        onUpdate: () => {
+          wanted = Math.round(state.f);
+          draw(wanted);
+        },
         scrollTrigger: {
+          // The stack arrives whole and holds while the first service reads;
+          // it only comes apart once the sticky figure has settled in view.
           trigger: root.current.querySelector("[data-services-list]"),
-          start: "top 70%",
-          end: "bottom 60%",
+          start: "top top",
+          end: "bottom 75%",
           scrub: 0.4,
         },
       });
     },
     { dependencies: [sequence], scope: root }
+  );
+
+  // The figure arrives whole: a short, non-scrubbed entrance before any explode.
+  useGSAP(
+    () => {
+      if (prefersReducedMotion()) return;
+      const fig = root.current?.querySelector("[data-stack-figure]");
+      if (!fig) return;
+      gsap.from(fig, {
+        opacity: 0,
+        y: 24,
+        duration: 0.7,
+        ease: "power2.out",
+        clearProps: "transform",
+        scrollTrigger: { trigger: fig, start: "top 85%", once: true },
+      });
+    },
+    { scope: root }
   );
 
   // Active service follows the reading position (all devices).
@@ -121,47 +167,54 @@ export default function Services() {
     <Sheet id="services" number="A-301" title="Services" labelledBy="services-title">
       <div ref={root} className="grid gap-12 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-6">
-          <div className="lg:sticky lg:top-24">
-            <h2 id="services-title" className="drawing-title text-[clamp(2.25rem,5vw,4.5rem)]">
-              One team, every layer
-            </h2>
-            <p className="mt-5 max-w-md text-lg leading-relaxed text-muted-foreground">
-              Brand, design, build and search are drawn up together, so nothing gets lost between agencies.
-            </p>
-            <figure className="relative mt-8 border-[1.5px] rule-ink bg-card">
-              <figcaption className="flex items-baseline justify-between border-b rule-hair px-3 py-2">
-                <span className="annot text-[10px]">Section through a DevIt project</span>
-                <span className="annot text-[10px] text-muted-foreground">Exploded axonometric · NTS</span>
-              </figcaption>
-              <div className="relative aspect-[5/4]">
-                {/* Poster always present: it is the no-JS, mobile and reduced-motion state. */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={POSTER}
-                  alt="Exploded line drawing of a project's layers: brand, website design, phone app, code and search"
-                  loading="lazy"
-                  decoding="async"
-                  className={`absolute inset-0 h-full w-full object-contain p-4 ${sequence ? "opacity-0" : ""}`}
-                />
-                <canvas
-                  ref={canvas}
-                  aria-hidden
-                  className={`absolute inset-0 h-full w-full object-contain p-4 ${sequence ? "" : "hidden"}`}
-                />
-              </div>
-              <ol aria-label="Key" className="grid grid-cols-2 border-t rule-hair">
-                {SERVICES.map((sv, i) => (
-                  <li
-                    key={sv.slug}
-                    className={`flex items-center gap-2 border-b border-r rule-hair px-3 py-2 text-xs even:border-r-0 ${active === i ? "bg-brand/40" : ""}`}
-                  >
-                    <Balloon n={i + 1} className="size-5 text-[10px]" />
-                    <span className="annot text-[10px]">{LAYER[sv.slug]}</span>
-                  </li>
-                ))}
-              </ol>
-            </figure>
-          </div>
+          <h2 id="services-title" className="drawing-title text-[clamp(2.25rem,5vw,4.5rem)]">
+            One team, every layer
+          </h2>
+          <p className="mt-5 max-w-md text-lg leading-relaxed text-muted-foreground">
+            Brand, design, build and search are drawn up together, so nothing gets lost between agencies.
+          </p>
+          {/* The title and intro read once and scroll away; only the drawing sticks,
+              so the whole box is in view before anything comes apart. */}
+          <figure
+            data-stack-figure
+            className="relative mt-8 border-[1.5px] rule-ink bg-card lg:sticky lg:top-24"
+          >
+            <figcaption className="flex items-baseline justify-between border-b rule-hair px-3 py-2">
+              <span className="annot text-[10px]">Section through a DevIt project</span>
+              <span className="annot text-[10px] text-muted-foreground">Exploded axonometric · NTS</span>
+            </figcaption>
+            <div className="relative aspect-[5/4] lg:aspect-auto lg:h-[clamp(260px,44vh,460px)]">
+              {/* Poster always present: it is the no-JS, mobile and reduced-motion state. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={sequence ? ASSEMBLED : POSTER}
+                alt={
+                  sequence
+                    ? "Line drawing of a project's layers stacked together: brand, website design, phone app, code and search"
+                    : "Exploded line drawing of a project's layers: brand, website design, phone app, code and search"
+                }
+                loading="lazy"
+                decoding="async"
+                className={`absolute inset-0 h-full w-full object-contain p-4 ${sequence && drawn ? "opacity-0" : ""}`}
+              />
+              <canvas
+                ref={canvas}
+                aria-hidden
+                className={`absolute inset-0 h-full w-full object-contain p-4 ${sequence ? "" : "hidden"}`}
+              />
+            </div>
+            <ol aria-label="Key" className="grid grid-cols-2 border-t rule-hair">
+              {SERVICES.map((sv, i) => (
+                <li
+                  key={sv.slug}
+                  className={`flex items-center gap-2 border-b border-r rule-hair px-3 py-2 text-xs even:border-r-0 ${active === i ? "bg-brand/40" : ""}`}
+                >
+                  <Balloon n={i + 1} className="size-5 text-[10px]" />
+                  <span className="annot text-[10px]">{LAYER[sv.slug]}</span>
+                </li>
+              ))}
+            </ol>
+          </figure>
         </div>
 
         <ol data-services-list className="lg:col-span-6 lg:pt-28">
